@@ -108,6 +108,26 @@ img{display:block;max-width:100%;height:auto}
 .case__cr{margin-top:clamp(.7rem,2vh,1rem);color:var(--faint);
   font-size:clamp(.74rem,1.2vw,.82rem);line-height:1.8}
 
+/* ===== 担当した14回 =====
+   箱に番号を入れて並べるのではなく、題名のある行として読ませる。
+   番号だけでは押す理由にならない。各回の題名が、何を描いた回かを示す */
+/* padding の短縮形は使わない。.col の padding-inline（段そろえ）が消えて
+   行が画面の端から始まってしまう。実際にそうなった */
+.eps{list-style:none;margin:clamp(1.4rem,4vh,2rem) 0 0;padding-block:0;
+  columns:2;column-gap:clamp(1.6rem,4vw,3.2rem)}
+.eps li{break-inside:avoid}
+.eps a{display:flex;gap:.9em;align-items:baseline;
+  padding:.5em 0;border-bottom:1px solid var(--line);
+  color:inherit;text-decoration:none;transition:color .2s ease}
+.eps a:hover{color:var(--burnt)}
+.eps a:focus-visible{outline:2px solid var(--burnt);outline-offset:2px}
+.eps__no{font-family:"Yusei Magic",sans-serif;font-size:.78rem;
+  color:var(--faint);flex:none;letter-spacing:.02em}
+.eps a:hover .eps__no{color:var(--burnt)}
+.eps__t{font-size:clamp(.82rem,1.4vw,.92rem);line-height:1.6}
+@media(max-width:700px){.eps{columns:1}}
+@media(prefers-reduced-motion:reduce){.eps a{transition:none}}
+
 /* ===== 結び。仕事ではないので、静かに置く ===== */
 .coda{padding-block:clamp(2rem,6vh,3.4rem) clamp(2.4rem,7vh,4rem);
   border-top:1.5px solid var(--line)}
@@ -121,10 +141,21 @@ img{display:block;max-width:100%;height:auto}
    .flow に display:contents を当てて、中の3枚も この方眼に直接置く */
 .vii{margin-top:clamp(1.8rem,5vh,2.8rem);
   display:grid;grid-template-columns:repeat(12,1fr);align-items:start}
-.flow{display:contents}
-/* ポスターは縦に長い（1080x1497）。大きくするほど右の写真列と高さが合わず、
-   下に空白が残る。5列に留めて、写真3枚をその高さの中に密に重ねる */
-.vii__poster{margin:0;grid-row:1;grid-column:1 / span 5;z-index:2}
+/* 写真3枚は入れ子のグリッドにして、高さを中身まかせにする。
+   .vii 側に直接置くと、ポスターと同じ行に入って行の高さが750pxになり、
+   次の行がその下から始まる。かといって % の下げ量では位置を決められない。
+   グリッド項目の % マージンは、親ではなく その項目自身の枠幅に対して効くため
+   （2列ぶん181pxの46% = 83px にしかならなかった）。
+   4列ぶん（361px）に収めると 481+232 でポスターの750pxとほぼ揃う */
+.flow{grid-row:1;grid-column:8 / span 4;
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(.5rem,1.4vh,.9rem);
+  align-content:start}
+/* 重ねて見せるのはやめた。外部の実例を調べたところ、
+   「サイトは作品の見えない額縁であるべき」「作品は切らずに全体を見せる」
+   が共通していて、重ね組みは作品を覆ってしまう（実際に覆っていた）。
+   並べただけに見えないようにするのは、重ねることではなく大小の差でやる。
+   ポスターが主、写真は裏づけの資料 */
+.vii__poster{margin:0;grid-row:1;grid-column:1 / span 6}
 .vii img{width:100%;border:1px solid var(--ink-12);box-shadow:0 .4rem 1.1rem rgba(20,17,15,.13)}
 /* 3枚を等間隔で横に並べ、01/02/03 の番号札を付けるのはやめた。
    番号で順番を説明しないと読めない並びは、並びが弱いということ。
@@ -137,26 +168,26 @@ img{display:block;max-width:100%;height:auto}
 /* 写真は作品ではなく、その日を裏づける資料。ポスターより小さくする。
    重ねるのは写真どうしだけ。ポスターは本人がデザインした物なので、
    上に載せると題字と日付が隠れる（実際に隠れた）。6列目から右に置く */
-/* 4枚とも同じ行に置く。行を分けると、次の行は前の行の下から始まるので、
-   引き上げでは詰めきれず下に空白が残る（7通り試して最小でも239px残った）。
-   同じ行なら1枚ずつ下げ量を直接決められるので、下端をポスターにそろえられる */
-.flow figure:nth-child(1){grid-row:1;grid-column:6 / span 4;z-index:3;margin-top:4%}
-.flow figure:nth-child(2){grid-row:1;grid-column:9 / span 4;z-index:4;margin-top:13%}
-.flow figure:nth-child(3){grid-row:1;grid-column:7 / span 3;z-index:5;margin-top:24%}
+/* 写真は重ねず、大小で差をつける。いちばん伝わる1枚（描いているところ）を
+   ポスターの隣に大きく、残り2枚はその下に小さく */
+/* いちばん伝わる1枚（描いているところ）は上段いっぱい、残り2枚は下段に半分ずつ */
+.flow figure:nth-child(1){grid-column:1 / -1}
 /* 重なる相手と地が同じなので、白フチを付けて1枚ずつ切り離して見せる */
-.flow img{border:4px solid var(--paper);
+/* 白フチは重ねるためのものだった。重ねないので細い罫に戻す */
+.flow img{border:1px solid var(--line);
   box-shadow:0 .5rem 1.3rem rgba(29,23,20,.22)}
 @media(max-width:600px){
-  .flow figure:nth-child(2){margin-top:-14%}
-  .flow figure:nth-child(3){margin-top:-16%}
+  /* さらに狭いと3枚横は小さすぎるので、1枚目を上に大きく、残り2枚を下に */
+  .flow{grid-template-columns:1fr 1fr}
+  .flow figure:nth-child(1){grid-column:1 / -1}
 }
 @media(max-width:860px){
-  /* 横に並べる幅が無いので、ポスターの下に写真を積む。
-     ここでもポスターには載せない（載せると題字が隠れる）*/
-  .vii__poster{grid-row:1;grid-column:1 / span 8}
-  .flow figure:nth-child(1){grid-row:2;grid-column:5 / span 7;margin-top:3%}
-  .flow figure:nth-child(2){grid-row:3;grid-column:1 / span 6;margin-top:-20%}
-  .flow figure:nth-child(3){grid-row:4;grid-column:6 / span 7;margin-top:-22%}
+  /* 横に並べる幅が無いので、ポスターを上に大きく、写真は下に3枚。
+     重ねない（作品を覆わない）*/
+  .vii__poster{grid-row:1;grid-column:1 / span 9}
+  .flow{grid-row:2;grid-column:1 / -1;margin-top:clamp(.8rem,2.4vh,1.3rem);
+    grid-template-columns:repeat(3,1fr)}
+  .flow figure:nth-child(1){grid-column:auto}
 }
 @media(max-width:600px){
 
@@ -167,36 +198,22 @@ img{display:block;max-width:100%;height:auto}
 .pv{padding-block:clamp(2.4rem,7vh,4.2rem) clamp(2.4rem,7vh,4rem);border-top:4px solid var(--ink)}
 /* 「PERSONAL」も消した。見出しの「個人作品」で足りる */
 /* 机に並べた紙のように、1枚ずつ傾けて置く。傾きと高さのずれは
-   マークアップ側の style="--r:…;--y:…" で与えている。
+   マークアップ側の で与えている。
    紙の縁をつけるのは、地色のちがう絵（白地のGIFなど）が浮かないようにするため */
 /* 同じ高さで横一列に並べるのをやめた。大きさを大きく変えて重ねる。
    列数で幅を決めるので、たて横比のちがいがそのまま効いて高さもばらける。
    傾きはマークアップ側の --r。重なりは負のマージン（親の横幅に対する%）*/
-.pv__row{margin-top:clamp(1.8rem,5vh,2.6rem);
-  display:grid;grid-template-columns:repeat(12,1fr);align-items:end;
-  padding-block:.8rem 1.4rem}
-.pv__row img{width:100%;height:auto;max-width:none;
-  background:var(--paper);padding:5px;
-  border:1px solid var(--line);box-shadow:0 .5rem 1.2rem rgba(29,23,20,.18);
-  transform:rotate(var(--r,0deg));
-  transition:transform .4s cubic-bezier(.2,.7,.25,1),box-shadow .4s ease}
-/* 1枚ずつ、何列目から何列ぶんか／どれだけ上に食い込むか */
-.pv__row img:nth-child(1){grid-area:1 / 1 / auto / span 3;z-index:2}
-.pv__row img:nth-child(2){grid-area:1 / 3 / auto / span 5;z-index:4;margin-bottom:-6%}
-.pv__row img:nth-child(3){grid-area:1 / 7 / auto / span 2;z-index:5;margin-bottom:4%}
-.pv__row img:nth-child(4){grid-area:1 / 8 / auto / span 5;z-index:3;margin-bottom:-3%}
-/* queue は 240w の GIF 1本しか無く、元の大きい素材も残っていない。
-   4列（361px）で出すとぼけるので3列（271px）に詰める */
-.pv__row img:nth-child(5){grid-area:2 / 4 / auto / span 3;z-index:6;margin-top:-14%}
-/* 狭い画面で5枚を12列に詰めると、1枚が60〜91pxしかなくなって絵が見えない。
-   2枚ずつに組み直して大きくする（重なりは残す）*/
-@media(max-width:700px){
-  .pv__row img:nth-child(1){grid-area:1 / 1 / auto / span 7;margin:0}
-  .pv__row img:nth-child(2){grid-area:2 / 6 / auto / span 7;margin-top:-8%}
-  .pv__row img:nth-child(3){grid-area:3 / 1 / auto / span 5;margin-top:-10%}
-  .pv__row img:nth-child(4){grid-area:4 / 5 / auto / span 8;margin-top:-14%}
-  .pv__row img:nth-child(5){grid-area:5 / 1 / auto / span 8;margin-top:-12%}
-}
+/* なおとさんの指定は「個人作品は下に小さく、キャプションなし」。
+   大きく重ねていたのは指定と逆だった（285〜464px まで大きくしていた）。
+   高さをそろえると、横幅は絵のかたちのままなので並びは自然にばらける。
+   重ねない・傾けない・切らない（外部の実例でも、作品は全体を見せるのが共通）*/
+.pv__row{margin-top:clamp(1.4rem,4vh,2rem);display:flex;flex-wrap:wrap;
+  align-items:flex-end;gap:clamp(.8rem,2.2vw,1.5rem)}
+.pv__row img{height:clamp(96px,10.5vw,148px);width:auto;max-width:none;
+  border:1px solid var(--line);
+  transition:transform .3s ease}
+@media(hover:hover){}
+@media(prefers-reduced-motion:reduce){.pv__row img{transition:none}}
 .pv__row img:hover{transform:rotate(0deg) scale(1.03);
   box-shadow:0 .8rem 1.7rem rgba(20,17,15,.2)}
 @media(prefers-reduced-motion:reduce){.pv__row img{transition:none}}
@@ -263,6 +280,25 @@ img{display:block;max-width:100%;height:auto}
       <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
     <p class="case__cr">博報堂Gravity　／　2026 Autumn &amp; Winter　／　全14回</p>
   </div>
+  <!-- 担当した14回へ、1回ずつ直接飛べるようにする。
+       ここを消すと、このページから大高成の絵に辿り着く道が無くなる。
+       箱に番号を入れて並べるのはやめ、題名のある「行」として読ませる -->
+  <ul class="eps col">
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener"><span class="eps__no">0019</span><span class="eps__t">家族の個性は6人</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=8" target="_blank" rel="noopener"><span class="eps__no">0117</span><span class="eps__t">花に出会ったのは親と離れてからだった。</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=9" target="_blank" rel="noopener"><span class="eps__no">0175</span><span class="eps__t">閉ざされた道で開いた小説</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=10" target="_blank" rel="noopener"><span class="eps__no">0214</span><span class="eps__t">便利よりも不便</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=11" target="_blank" rel="noopener"><span class="eps__no">0221</span><span class="eps__t">下駄箱にあった下駄</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=12" target="_blank" rel="noopener"><span class="eps__no">0247</span><span class="eps__t">コンプレックスとチャームポイント</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=13" target="_blank" rel="noopener"><span class="eps__no">0256</span><span class="eps__t">心を叩いたのは、言葉じゃなくドラムだった</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=14" target="_blank" rel="noopener"><span class="eps__no">0382</span><span class="eps__t">私の名前は蕎麦屋さん</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=15" target="_blank" rel="noopener"><span class="eps__no">0441</span><span class="eps__t">出会いを起動した古いゲーム</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=16" target="_blank" rel="noopener"><span class="eps__no">0535</span><span class="eps__t">三つ個</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=17" target="_blank" rel="noopener"><span class="eps__no">0554</span><span class="eps__t">いつも支えてくれたのは、いつものおじさんだった。</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=18" target="_blank" rel="noopener"><span class="eps__no">0803</span><span class="eps__t">そっくりは思いこみ</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=19" target="_blank" rel="noopener"><span class="eps__no">1156</span><span class="eps__t">大人になんてなってなかった</span></a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=20" target="_blank" rel="noopener"><span class="eps__no">1539</span><span class="eps__t">元カレのロードバイク</span></a></li>
+  </ul>
 </section>
 
 <section class="case" id="job-vii" aria-labelledby="vii-t">
@@ -277,19 +313,19 @@ img{display:block;max-width:100%;height:auto}
       <figure>
         <img src="../naoto-works/work/vii-draw@1100w.webp"
              srcset="../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
-             sizes="(min-width:1180px) 361px, (min-width:861px) 31vw, 55vw" width="1100" height="1466"
+             sizes="(min-width:1180px) 452px, (min-width:861px) 38vw, 52vw" width="1100" height="1466"
              alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
       </figure>
       <figure>
         <img src="../naoto-works/work/vii-piece@1100w.webp"
              srcset="../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
-             sizes="(min-width:1180px) 361px, (min-width:861px) 31vw, 55vw" width="1100" height="1467"
+             sizes="(min-width:1180px) 181px, (min-width:861px) 15vw, 45vw" width="1100" height="1467"
              alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
       </figure>
       <figure>
         <img src="../naoto-works/work/vii-guest-b@1100w.webp"
              srcset="../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
-             sizes="(min-width:1180px) 361px, (min-width:861px) 31vw, 55vw" width="1100" height="1467"
+             sizes="(min-width:1180px) 271px, (min-width:861px) 23vw, 52vw" width="1100" height="1467"
              alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
       </figure>
     </div>
@@ -307,22 +343,22 @@ img{display:block;max-width:100%;height:auto}
   <div class="pv__row">
     <img src="../naoto-works/work/pv-scotland@420w.webp"
          srcset="../naoto-works/work/pv-scotland@210w.webp 210w, ../naoto-works/work/pv-scotland@420w.webp 420w"
-         sizes="(min-width:1180px) 271px, (min-width:701px) 22.5vw, 52vw" width="420" height="525" style="--r:-2.4deg;--y:3px"
+         sizes="(min-width:1410px) 118px, (min-width:915px) 8.4vw, 77px" width="420" height="525"
          alt="バグパイプを吹く人のイラストを街の写真に重ねた一枚" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-table@720w.webp"
          srcset="../naoto-works/work/pv-table@360w.webp 360w, ../naoto-works/work/pv-table@720w.webp 720w"
-         sizes="(min-width:1180px) 452px, (min-width:701px) 37.5vw, 52vw" width="720" height="507" style="--r:1.6deg;--y:0px"
+         sizes="(min-width:1410px) 210px, (min-width:915px) 14.9vw, 136px" width="720" height="507"
          alt="料理の並ぶ大きなテーブルを囲む人々のイラスト" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-cross@360w.webp"
          srcset="../naoto-works/work/pv-cross@180w.webp 180w, ../naoto-works/work/pv-cross@360w.webp 360w"
-         sizes="(min-width:1180px) 181px, (min-width:701px) 15vw, 37vw" width="360" height="509" style="--r:-1.1deg;--y:5px"
+         sizes="(min-width:1410px) 105px, (min-width:915px) 7.4vw, 68px" width="360" height="509"
          alt="横断歩道をひとりで渡る人のイラスト" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-parasol@720w.webp"
          srcset="../naoto-works/work/pv-parasol@360w.webp 360w, ../naoto-works/work/pv-parasol@720w.webp 720w"
-         sizes="(min-width:1180px) 452px, (min-width:701px) 37.5vw, 59vw" width="720" height="509" style="--r:2.3deg;--y:0px"
+         sizes="(min-width:1410px) 209px, (min-width:915px) 14.9vw, 136px" width="720" height="509"
          alt="石壁の前に並ぶパラソルと腰かける人のイラスト" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-queue@240w.gif"
-         width="240" height="212" style="--r:-1.9deg;--y:4px"
+         width="240" height="212"
          alt="列に並ぶ人々の頭の上に思いがうかぶ、動くイラスト" loading="lazy" decoding="async">
   </div>
 </section>
