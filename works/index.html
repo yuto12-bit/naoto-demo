@@ -108,7 +108,18 @@ img{display:block;max-width:100%;height:auto}
 .crowd{--fh:clamp(146px,20vw,240px);margin-top:clamp(1.4rem,4vh,2.2rem);
   display:flex;flex-wrap:wrap;align-items:flex-end;
   gap:clamp(1.5rem,4.5vh,2.6rem) clamp(1rem,2.6vw,2.1rem)}
-.crowd img{height:var(--fh);width:auto;max-width:none}
+.crowd img{height:var(--fh);width:auto;max-width:none;
+  /* 箱が無いので、影は絵の形そのものに落とす（box-shadow だと四角が出る）。
+     であうにあうの特設サイトと同じく、起き上がりは1秒かけてゆっくり。
+     軸を足もとに置いているので、大きくなっても地面の線から浮かない */
+  filter:drop-shadow(0 .34rem .3rem rgba(20,17,15,.2));
+  transform-origin:50% 100%;
+  transition:transform 1s cubic-bezier(.2,.7,.25,1), filter 1s ease}
+@media(hover:hover){
+  .crowd img:hover{transform:scale(1.08);
+    filter:drop-shadow(0 .8rem .7rem rgba(20,17,15,.26))}
+}
+@media(prefers-reduced-motion:reduce){.crowd img{transition:none}}
 /* 1180px 以上は段の幅が 1084px で止まるので、高さも止めて4人ずつにそろえる */
 @media(min-width:1180px){.crowd{--fh:278px}}
 .crowd__no{margin-top:clamp(1.6rem,4.5vh,2.4rem);padding-top:.75rem;
@@ -246,18 +257,18 @@ img{display:block;max-width:100%;height:auto}
 
   <p class="crowd__k">ILLUSTRATIONS</p>
   <div class="crowd">
-    <img src="../naoto-works/work/niko-fig-0554@508w.webp" srcset="../naoto-works/work/niko-fig-0554@508w.webp 508w, ../naoto-works/work/niko-fig-0554@335w.webp 335w, ../naoto-works/work/niko-fig-0554@224w.webp 224w" sizes="(min-width:1180px) 298px, (min-width:861px) 21.4vw, 156px" width="508" height="474" alt="自転車の前で手をあげる2人の人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0019@432w.webp" srcset="../naoto-works/work/niko-fig-0019@432w.webp 432w, ../naoto-works/work/niko-fig-0019@285w.webp 285w, ../naoto-works/work/niko-fig-0019@190w.webp 190w" sizes="(min-width:1180px) 258px, (min-width:861px) 18.6vw, 136px" width="432" height="465" alt="6人が肩をよせて立つ人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0117@277w.webp" srcset="../naoto-works/work/niko-fig-0117@277w.webp 277w, ../naoto-works/work/niko-fig-0117@183w.webp 183w, ../naoto-works/work/niko-fig-0117@122w.webp 122w" sizes="(min-width:1180px) 161px, (min-width:861px) 11.6vw, 84px" width="277" height="479" alt="足もとに花を置いて立つ人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0247@180w.webp" srcset="../naoto-works/work/niko-fig-0247@180w.webp 180w, ../naoto-works/work/niko-fig-0247@119w.webp 119w, ../naoto-works/work/niko-fig-0247@79w.webp 79w" sizes="(min-width:1180px) 105px, (min-width:861px) 7.5vw, 55px" width="180" height="477" alt="ボーダーの服を着て立つ人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0214@447w.webp" srcset="../naoto-works/work/niko-fig-0214@447w.webp 447w, ../naoto-works/work/niko-fig-0214@295w.webp 295w, ../naoto-works/work/niko-fig-0214@197w.webp 197w" sizes="(min-width:1180px) 266px, (min-width:861px) 19.1vw, 139px" width="447" height="468" alt="猫のひげを描いた2人の人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0441@413w.webp" srcset="../naoto-works/work/niko-fig-0441@413w.webp 413w, ../naoto-works/work/niko-fig-0441@273w.webp 273w, ../naoto-works/work/niko-fig-0441@182w.webp 182w" sizes="(min-width:1180px) 237px, (min-width:861px) 17.1vw, 125px" width="413" height="484" alt="携帯ゲーム機を手にした人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0175@356w.webp" srcset="../naoto-works/work/niko-fig-0175@356w.webp 356w, ../naoto-works/work/niko-fig-0175@235w.webp 235w, ../naoto-works/work/niko-fig-0175@157w.webp 157w" sizes="(min-width:1180px) 202px, (min-width:861px) 14.5vw, 106px" width="356" height="491" alt="電車の座席で本を読む人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0803@193w.webp" srcset="../naoto-works/work/niko-fig-0803@193w.webp 193w, ../naoto-works/work/niko-fig-0803@127w.webp 127w, ../naoto-works/work/niko-fig-0803@85w.webp 85w" sizes="(min-width:1180px) 111px, (min-width:861px) 8.0vw, 58px" width="193" height="482" alt="よく似た2人が並んで立つ人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0221@382w.webp" srcset="../naoto-works/work/niko-fig-0221@382w.webp 382w, ../naoto-works/work/niko-fig-0221@252w.webp 252w, ../naoto-works/work/niko-fig-0221@168w.webp 168w" sizes="(min-width:1180px) 223px, (min-width:861px) 16.1vw, 117px" width="382" height="476" alt="下駄をはいて歩く人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0535@387w.webp" srcset="../naoto-works/work/niko-fig-0535@387w.webp 387w, ../naoto-works/work/niko-fig-0535@255w.webp 255w, ../naoto-works/work/niko-fig-0535@170w.webp 170w" sizes="(min-width:1180px) 227px, (min-width:861px) 16.3vw, 119px" width="387" height="474" alt="眼鏡をかけた3人の人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0256@356w.webp" srcset="../naoto-works/work/niko-fig-0256@356w.webp 356w, ../naoto-works/work/niko-fig-0256@235w.webp 235w, ../naoto-works/work/niko-fig-0256@157w.webp 157w" sizes="(min-width:1180px) 204px, (min-width:861px) 14.7vw, 107px" width="356" height="486" alt="スティックを両手に持つ人物イラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0382@334w.webp" srcset="../naoto-works/work/niko-fig-0382@334w.webp 334w, ../naoto-works/work/niko-fig-0382@220w.webp 220w, ../naoto-works/work/niko-fig-0382@147w.webp 147w" sizes="(min-width:1180px) 189px, (min-width:861px) 13.6vw, 100px" width="334" height="490" alt="のれんの前に立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0554@599w.webp" srcset="../naoto-works/work/niko-fig-0554@599w.webp 599w, ../naoto-works/work/niko-fig-0554@335w.webp 335w, ../naoto-works/work/niko-fig-0554@228w.webp 228w" sizes="(min-width:1180px) 300px, (min-width:861px) 21.6vw, 157px" width="1218" height="1130" alt="自転車の前で手をあげる2人の人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0019@522w.webp" srcset="../naoto-works/work/niko-fig-0019@522w.webp 522w, ../naoto-works/work/niko-fig-0019@292w.webp 292w, ../naoto-works/work/niko-fig-0019@198w.webp 198w" sizes="(min-width:1180px) 261px, (min-width:861px) 18.8vw, 137px" width="1041" height="1108" alt="6人が肩をよせて立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0117@337w.webp" srcset="../naoto-works/work/niko-fig-0117@337w.webp 337w, ../naoto-works/work/niko-fig-0117@189w.webp 189w, ../naoto-works/work/niko-fig-0117@128w.webp 128w" sizes="(min-width:1180px) 168px, (min-width:861px) 12.1vw, 88px" width="688" height="1136" alt="足もとに花を置いて立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0247@210w.webp" srcset="../naoto-works/work/niko-fig-0247@210w.webp 210w, ../naoto-works/work/niko-fig-0247@118w.webp 118w, ../naoto-works/work/niko-fig-0247@80w.webp 80w" sizes="(min-width:1180px) 105px, (min-width:861px) 7.6vw, 55px" width="430" height="1136" alt="ボーダーの服を着て立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0214@531w.webp" srcset="../naoto-works/work/niko-fig-0214@531w.webp 531w, ../naoto-works/work/niko-fig-0214@297w.webp 297w, ../naoto-works/work/niko-fig-0214@202w.webp 202w" sizes="(min-width:1180px) 266px, (min-width:861px) 19.1vw, 139px" width="1073" height="1123" alt="猫のひげを描いた2人の人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0441@479w.webp" srcset="../naoto-works/work/niko-fig-0441@479w.webp 479w, ../naoto-works/work/niko-fig-0441@268w.webp 268w, ../naoto-works/work/niko-fig-0441@182w.webp 182w" sizes="(min-width:1180px) 239px, (min-width:861px) 17.2vw, 126px" width="990" height="1150" alt="携帯ゲーム機を手にした人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0175@388w.webp" srcset="../naoto-works/work/niko-fig-0175@388w.webp 388w, ../naoto-works/work/niko-fig-0175@217w.webp 217w, ../naoto-works/work/niko-fig-0175@147w.webp 147w" sizes="(min-width:1180px) 194px, (min-width:861px) 14.0vw, 102px" width="776" height="1111" alt="電車の座席で本を読む人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0803@224w.webp" srcset="../naoto-works/work/niko-fig-0803@224w.webp 224w, ../naoto-works/work/niko-fig-0803@125w.webp 125w, ../naoto-works/work/niko-fig-0803@85w.webp 85w" sizes="(min-width:1180px) 112px, (min-width:861px) 8.1vw, 59px" width="462" height="1145" alt="よく似た2人が並んで立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0221@448w.webp" srcset="../naoto-works/work/niko-fig-0221@448w.webp 448w, ../naoto-works/work/niko-fig-0221@251w.webp 251w, ../naoto-works/work/niko-fig-0221@170w.webp 170w" sizes="(min-width:1180px) 224px, (min-width:861px) 16.1vw, 118px" width="915" height="1135" alt="下駄をはいて歩く人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0535@454w.webp" srcset="../naoto-works/work/niko-fig-0535@454w.webp 454w, ../naoto-works/work/niko-fig-0535@254w.webp 254w, ../naoto-works/work/niko-fig-0535@173w.webp 173w" sizes="(min-width:1180px) 227px, (min-width:861px) 16.3vw, 119px" width="932" height="1142" alt="眼鏡をかけた3人の人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0256@412w.webp" srcset="../naoto-works/work/niko-fig-0256@412w.webp 412w, ../naoto-works/work/niko-fig-0256@231w.webp 231w, ../naoto-works/work/niko-fig-0256@157w.webp 157w" sizes="(min-width:1180px) 206px, (min-width:861px) 14.8vw, 108px" width="855" height="1155" alt="スティックを両手に持つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0382@381w.webp" srcset="../naoto-works/work/niko-fig-0382@381w.webp 381w, ../naoto-works/work/niko-fig-0382@213w.webp 213w, ../naoto-works/work/niko-fig-0382@145w.webp 145w" sizes="(min-width:1180px) 191px, (min-width:861px) 13.7vw, 100px" width="802" height="1169" alt="のれんの前に立つ人物イラスト" loading="lazy" decoding="async">
   </div>
   <p class="crowd__no">EPISODE NO. 0019 / 0117 / 0175 / 0214 / 0221 / 0247 /
     0256 / 0382 / 0441 / 0535 / 0554 / 0803</p>
