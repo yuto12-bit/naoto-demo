@@ -96,13 +96,13 @@
   }
   /* 行き先。英字と日本語を組にする（メニューと同じ言い方に揃える） */
   var NAMES = {
-    HOME: 'トップ', WORKS: '作品', FAQ: 'ご依頼について',
+    HOME: 'トップ', WORK: '仕事', FAQ: 'ご依頼について',
     ABOUT: '大高成について', CONTACT: 'お問い合わせ'
   };
   function label(href) {
     try {
       var p = new URL(href, location.href).pathname;
-      if (/\/works\//.test(p)) return 'WORKS';
+      if (/\/works\//.test(p)) return 'WORK';
       if (/\/faq\//.test(p)) return 'FAQ';
       if (/\/about\//.test(p)) return 'ABOUT';
       if (/\/contact\//.test(p)) return 'CONTACT';

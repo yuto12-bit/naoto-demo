@@ -262,7 +262,7 @@ html.ready .nav{opacity:1}
     border-top:0;border-left:2px solid rgba(20,17,15,.18)}
 }
 
-/* ===== WORKSへの導線 ===== */
+/* ===== WORKへの導線 ===== */
 .togo{position:relative;border-top:4px solid var(--ink);
   padding:clamp(4rem,14vh,9rem) clamp(1.2rem,5vw,4rem);overflow:hidden}
 .togo__giant{position:absolute;left:-4%;top:50%;translate:0 -50%;z-index:0;
@@ -281,7 +281,7 @@ html.ready .nav{opacity:1}
   letter-spacing:.24em;opacity:.5;align-self:flex-end}
 
 
-/* ===== ABOUT / FAQ への導線：WORKSと同じ型。左右だけ振る ===== */
+/* ===== ABOUT / FAQ への導線：WORKと同じ型。左右だけ振る ===== */
 .pair{border-top:4px solid var(--ink)}
 .pair__row{position:relative;padding:clamp(3rem,10vh,6.5rem) clamp(1.2rem,5vw,4rem);
   overflow:hidden;display:block;text-decoration:none;color:inherit}
@@ -387,10 +387,10 @@ html.ready .nav{opacity:1}
 <script>try{var v=sessionStorage.getItem("sh-nav");if(v){sessionStorage.removeItem("sh-nav");var o=JSON.parse(v),d=document.documentElement;d.setAttribute("data-sh-nav",v);d.style.setProperty("--sh-to",'"'+o.k+'"');d.style.setProperty("--sh-jp",'"'+o.j+'"');d.classList.add("sh-arrive")}}catch(e){}</script>
 </head><body><header class="sh">
 <a class="sh__id" href="./" aria-label="OSUSHI JAPAN ART ホーム"><i class="sh__logo" aria-hidden="true"></i><b>OSUSHI JAPAN ART</b></a>
-<nav class="sh__nav" aria-label="メインナビゲーション"><a href="works/">WORKS</a><a href="faq/">FAQ</a><a href="about/">ABOUT</a><a href="contact/">CONTACT</a></nav>
+<nav class="sh__nav" aria-label="メインナビゲーション"><a href="works/">WORK</a><a href="faq/">FAQ</a><a href="about/">ABOUT</a><a href="contact/">CONTACT</a></nav>
 <button class="sh__btn" type="button" id="sh-btn" aria-expanded="false" aria-controls="sh-menu" aria-label="メニューを開く"><i aria-hidden="true"></i></button>
 </header>
-<div class="sh-menu" id="sh-menu" hidden><nav aria-label="サイト内（全体）"><a href="./" aria-current="page"><em>HOME</em><span>トップ</span></a><a href="works/"><em>WORKS</em><span>作品</span></a><a href="faq/"><em>FAQ</em><span>ご依頼について</span></a><a href="about/"><em>ABOUT</em><span>大高成について</span></a><a href="contact/"><em>CONTACT</em><span>お問い合わせ</span></a></nav>
+<div class="sh-menu" id="sh-menu" hidden><nav aria-label="サイト内（全体）"><a href="./" aria-current="page"><em>HOME</em><span>トップ</span></a><a href="works/"><em>WORK</em><span>仕事</span></a><a href="faq/"><em>FAQ</em><span>ご依頼について</span></a><a href="about/"><em>ABOUT</em><span>大高成について</span></a><a href="contact/"><em>CONTACT</em><span>お問い合わせ</span></a></nav>
 <p class="sh-menu__foot">OSUSHI JAPAN ART / NAOTO OTAKA<br>兵庫県加古郡</p></div>
 
 <div class="loader" aria-hidden="true">
@@ -570,18 +570,18 @@ figs.forEach(function(el){io.observe(el);});
 <div class="void"></div>
 
 <section class="togo">
-  <span class="togo__giant" aria-hidden="true">WORKS</span>
+  <span class="togo__giant" aria-hidden="true">WORK</span>
   <div class="togo__in">
     <a href="works/">
       <span>
-        <span class="togo__jp">すべての作品を見る</span>
-        <span class="togo__en" style="display:block">VIEW ALL WORKS</span>
+        <span class="togo__jp">これまでの仕事を見る</span>
+        <span class="togo__en" style="display:block">VIEW ALL WORK</span>
       </span>
       <svg class="togo__arw" viewBox="0 0 600 200" aria-hidden="true">
         <path d="M0 66h380V0l220 100-220 100v-66H0z" fill="currentColor"/>
       </svg>
     </a>
-    <span class="togo__cnt">70+ SKETCHES</span>
+    <span class="togo__cnt">2 PROJECTS, 2026</span>
   </div>
 </section>
 
@@ -624,7 +624,7 @@ figs.forEach(function(el){io.observe(el);});
 <footer class="foot">
   <span>© OSUSHI JAPAN ART / NAOTO OTAKA</span>
   <nav>
-    <a href="works/">WORKS</a><a href="faq/">FAQ</a>
+    <a href="works/">WORK</a><a href="faq/">FAQ</a>
     <a href="about/">ABOUT</a><a href="contact/">CONTACT</a>
   </nav>
   <span>HYOGO, JAPAN</span>
