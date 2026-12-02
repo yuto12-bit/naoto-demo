@@ -94,116 +94,44 @@ img{display:block;max-width:100%;height:auto}
 }
 
 /* 仕事の顔になる1枚 */
-/* キービジュアルは画面に入ったところで止め、イラストがその上を通り過ぎる。
-   「このキャンペーンのために描いた絵」だと、並びそのもので分かるようにする。
-   止めるのは .stage（KV＋イラスト）の中だけ。イラストが終わると一緒に流れる。
-   sticky は親のどこかに overflow:hidden があると効かないので、
-   効いているかは必ず測って確かめること */
-.stage{position:relative}
-.kv{margin-top:clamp(1.8rem,5vh,2.8rem);
-  position:sticky;top:calc(var(--sh-h) + clamp(.8rem,2.5vh,1.6rem));
-  z-index:1}
-/* 手前を通すのはイラストだけ。ILLUSTRATIONS の見出しと罫は写真の後ろに回す
-   （手前だと、細い罫がモデルの顔を横切ってしまう）*/
-.crowd{position:relative;z-index:2}
-.crowd__k{position:relative;z-index:0}
-@media(prefers-reduced-motion:reduce){.kv{position:static}}
+.kv{margin-top:clamp(1.8rem,5vh,2.8rem)}
 .kv img{width:100%;max-width:900px;margin-inline:auto;
   border:1px solid var(--ink-12);box-shadow:0 .5rem 1.5rem rgba(20,17,15,.13)}
 .kv figcaption{margin-top:.75rem;font-size:.7rem;letter-spacing:.05em;opacity:.5;text-align:center}
 
-/* 納品したイラスト。白い箱に入れず、切り抜いて紙の地にそのまま立たせる。
-   並びは均等にしない。特設サイトを実測すると、入れ物は display:block で、
-   大796px×1枚／中398px×5枚／小332px×14枚 を x=56〜1092 に散らし、
-   縦は 100〜400px 間隔（タイルの高さ 310〜670px より狭い＝重ねてある）だった。
-   ここも 12列×細かい横罫の方眼に1枚ずつ手で置き、前後に重ねている */
-.crowd__k{margin-top:clamp(2rem,5.5vh,3rem);padding-bottom:.7rem;
-  border-bottom:1.5px solid var(--ink-12);
-  font-family:Anton,sans-serif;font-size:.6rem;letter-spacing:.24em;color:var(--vermil)}
-/* であうにあうの特設サイトを実際に測ると、絵は「スクロールに連れて
-   ずっと上へ流れている」。1枚ごとに速さが違う（大きいタイルは scroll の
-   -0.10 倍、小さいタイルは -0.20／-0.25 倍。スマホはその4割）。
-   ホバーで大きくなるのとは別の動きで、こちらが「浮き出る」の正体。
-   先方は lenis（JSのスムーススクロール）を使っているが、こちらは入れない。
-   素のスクロールを乗っ取る作りは、キーボード操作や読み上げの邪魔になる。
-   同じことは CSS のスクロール連動アニメーションだけで書ける */
-.crowd{
-  /* 高さの基準。1枚ごとに --t 倍する（マークアップ側で指定）。
-     倍率は「見た目の面積」をそろえて出している。切り抜きは横幅がかたち任せ
-     なので、高さをそろえると細い絵だけ小さく見える（0247 は幅91pxしか
-     なかった）。面積比は特設サイトと同じ 大1 : 中0.27 : 小0.19 */
-  --fh:200px;
-  /* 流す量。大きい絵ほど遅い＝特設サイトと同じ（size-0 が -0.10、size-2 が -0.25）*/
-  --d1:28px;--d2:46px;--d3:64px;
-  margin-top:clamp(1.4rem,4vh,2.2rem);
-  /* 流れた絵が上の罫と下の番号行に当たらないよう、いちばん大きい流し量ぶん空ける。
-     これが無いと 35〜53px 食い込む */
-  padding-block:var(--d3);
-  /* 12列 × 細かい横罫の方眼に、1枚ずつ座標で置く。位置はマークアップ側の
-     --gr（何行目から）／--gs（何マスぶん）／--c（何列目から）／--s（何列ぶん）。
-     横罫は --fh の1/10きざみ（PCでは30px）。絵の高さは --fh×--t なので
-     ちょうど 10×--t マスになる。前の絵の下端より上から次を始めると重なる。
-     row-gap は 0。間はマス目の数で取る */
-  /* --u を上げると、絵の大きさはそのままで置き場所だけ縦に広がる＝重なりが減る */
-  --u:calc(var(--fh) / 10);
-  display:grid;grid-template-columns:repeat(12,1fr);
-  grid-auto-rows:var(--u);
-  column-gap:clamp(.5rem,1.3vw,.9rem);row-gap:0;
-  /* 特設サイトの figure に当たっている 1s のバネ。21%で1.163まで行き過ぎて
-     から戻る。この形をそのまま写している */
-  --spring:linear(0 0%,.2682 5%,.7242 10%,.9986 14%,1.1368 18%,1.163 21%,
-    1.1335 25%,1.0597 30%,1.0006 35%,.9734 42%,.9877 50%,1.004 60%,
-    1.0024 70%,.9993 85%,1 100%)}
-.crowd img{
-  grid-row:var(--gr) / span var(--gs);
-  grid-column:var(--c) / span var(--s);
-  justify-self:start;align-self:start;
-  /* 重なる順。小さい絵ほど速く流れるので、手前に来るようにする
-     （--z は 大1／中2／小3。filter を当てているので重なり順は z-index で決まる）*/
-  z-index:var(--z);
-  height:calc(var(--fh) * var(--t));width:auto;max-width:none;
-  /* 箱が無いので、影は絵の形そのものに落とす（box-shadow だと四角が出る）。
-     軸を足もとに置いているので、大きくなっても地面の線から浮かない */
-  filter:drop-shadow(0 .34rem .3rem rgba(20,17,15,.2));
-  transform-origin:50% 100%;
-  transition:transform 1s var(--spring), filter 1s ease}
-@media(hover:hover){
-  .crowd img:hover{transform:scale(1.08);
-    filter:drop-shadow(0 .8rem .7rem rgba(20,17,15,.26))}
-}
-
-/* 上へ流す本体。translate は transform とは別の性質なので、
-   ホバーの scale とぶつからずに重なる */
-@keyframes crowd-drift{
-  from{translate:0 var(--d)}
-  to{translate:0 calc(var(--d) * -1)}
-}
-@supports (animation-timeline:view()){
- @media(prefers-reduced-motion:no-preference){
-  /* 速さは段階ごと（--d）にマークアップで指定してある。
-     大きい絵ほど遅く流れるので、小さい絵が手前を速く通り過ぎて奥行きが出る */
-  .crowd img{animation:crowd-drift linear both;animation-timeline:view()}
- }
-}
-@media(prefers-reduced-motion:reduce){.crowd img{transition:none;animation:none}}
-/* 860px 以下は 12列ぶんの幅が無いので 6列に組み直す
-   （特設サイトもスマホでは x=15〜140 まで詰まる）。
-   流す量は特設サイトと同じく4割（絵が小さいので同じ量だと暴れる）*/
-@media(max-width:860px){
-  .crowd{grid-template-columns:repeat(6,1fr);--fh:200px;--d1:11px;--d2:18px;--d3:26px;
-    --u:calc(var(--fh) / 10 * 1.5)}
-  /* 横だけ 6列に組み直す。--mc はマークアップ側で1枚ずつ指定。
-     ただし横に詰まるぶん、PCと同じ縦の重なりだと埋もれる
-     （0019 が 61%、0535 と 0256 が 53% 隠れていた）。
-     --u を 1.5倍にして、絵の大きさは変えずに縦だけ広げる */
-  .crowd img{grid-column:var(--mc) / -1}
-}
-@media(min-width:861px){.crowd{--fh:21vw}}
-/* 1180px 以上は段の幅が 1084px で止まるので、高さも止める */
-@media(min-width:1180px){.crowd{--fh:300px}}
-.crowd__no{margin-top:clamp(1.6rem,4.5vh,2.4rem);padding-top:.75rem;
-  border-top:1.5px solid var(--ink-12);font-family:Anton,sans-serif;
-  font-size:.54rem;letter-spacing:.17em;line-height:1.9;opacity:.42}
+/* 絵は貼らず、載っている現物へ送る。1点ずつ取材相手の話と組みになっているので、
+   切り出して並べると そのつながりが落ちる。番号から各回へ直接飛べるようにする
+   （特設サイトは ?episode=7〜20 が大高成の担当。連番14回）*/
+.go{margin-top:clamp(2rem,5.5vh,3rem);padding-top:clamp(1.6rem,4vh,2.2rem);
+  border-top:1.5px solid var(--ink-12)}
+.go__p{margin:0;font-size:clamp(.85rem,1.5vw,.96rem);line-height:2;opacity:.78;max-width:32em}
+.go__a{margin:clamp(1.2rem,3vh,1.8rem) 0 0}
+.go__a a{display:inline-flex;align-items:center;gap:.7em;
+  padding:.85em 1.5em;background:var(--vermil);color:var(--paper);
+  font-family:Anton,sans-serif;font-size:.72rem;letter-spacing:.14em;
+  text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+/* 矢印は文字そのものを書く。CSS のエスケープ（u+2192）は、生成に使う
+   ヒアドキュメントがバックスラッシュを1つに潰すと JS の8進エスケープに
+   化けて制御文字が入る（実際に 0x11 が混入した）*/
+.go__a a::after{content:"→";font-size:1.1em;line-height:1}
+.go__a a:hover{transform:translateY(-2px);box-shadow:0 .5rem 1.1rem rgba(211,56,28,.3)}
+.go__a a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.go__a a{transition:none}}
+.go__k{margin:clamp(1.8rem,4.5vh,2.4rem) 0 0;font-family:Anton,sans-serif;
+  font-size:.58rem;letter-spacing:.2em;color:var(--vermil)}
+.go__k span{display:block;margin-top:.5em;font-family:"Shippori Mincho",serif;
+  font-size:.74rem;letter-spacing:.02em;color:var(--ink);opacity:.55}
+/* 番号は押せることが分かる形にする。細い字のままだと指標に見えない */
+.go__list{margin:clamp(.9rem,2.5vh,1.3rem) 0 0;padding:0;list-style:none;
+  display:flex;flex-wrap:wrap;gap:.5rem}
+.go__list a{display:block;padding:.5em .85em;
+  border:1px solid var(--ink-12);border-radius:2px;
+  font-family:Anton,sans-serif;font-size:.68rem;letter-spacing:.1em;
+  color:var(--ink);text-decoration:none;
+  transition:background .2s ease,border-color .2s ease,color .2s ease}
+.go__list a:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.go__list a:focus-visible{outline:2px solid var(--vermil);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.go__list a{transition:none}}
 
 /* 代官山：ポスターを扉にして、その日を「描く→仕上がる→渡す」の順に置く。
    四角く詰めると、同時に起きた4枚に見えてしまう */
@@ -326,7 +254,6 @@ img{display:block;max-width:100%;height:auto}
     </dl>
   </div>
 
-  <div class="stage">
   <figure class="kv">
     <img src="../naoto-works/work/niko-kv@1180w.webp"
          srcset="../naoto-works/work/niko-kv@590w.webp 590w, ../naoto-works/work/niko-kv@1180w.webp 1180w"
@@ -335,24 +262,28 @@ img{display:block;max-width:100%;height:auto}
     <figcaption>キャンペーン特設サイト（niko and &hellip;）より</figcaption>
   </figure>
 
-  <p class="crowd__k">ILLUSTRATIONS</p>
-  <div class="crowd">
-    <img src="../naoto-works/work/niko-fig-0554@905w.webp" srcset="../naoto-works/work/niko-fig-0554@905w.webp 905w, ../naoto-works/work/niko-fig-0554@652w.webp 652w, ../naoto-works/work/niko-fig-0554@471w.webp 471w, ../naoto-works/work/niko-fig-0554@335w.webp 335w" sizes="(min-width:1180px) 453px, (min-width:861px) 31.7vw, 302px" width="1218" height="1130" alt="自転車の前で手をあげる2人の人物イラスト" style="--t:1.4;--d:var(--d1);--gr:1;--gs:14;--c:1;--s:6;--mc:1;--z:1" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0247@258w.webp" srcset="../naoto-works/work/niko-fig-0247@258w.webp 258w, ../naoto-works/work/niko-fig-0247@186w.webp 186w, ../naoto-works/work/niko-fig-0247@134w.webp 134w, ../naoto-works/work/niko-fig-0247@95w.webp 95w" sizes="(min-width:1180px) 129px, (min-width:861px) 9.0vw, 86px" width="430" height="1136" alt="ボーダーの服を着て立つ人物イラスト" style="--t:1.137;--d:var(--d3);--gr:6;--gs:11;--c:5;--s:2;--mc:4;--z:3" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0019@466w.webp" srcset="../naoto-works/work/niko-fig-0019@466w.webp 466w, ../naoto-works/work/niko-fig-0019@336w.webp 336w, ../naoto-works/work/niko-fig-0019@242w.webp 242w, ../naoto-works/work/niko-fig-0019@172w.webp 172w" sizes="(min-width:1180px) 233px, (min-width:861px) 16.3vw, 155px" width="1041" height="1108" alt="6人が肩をよせて立つ人物イラスト" style="--t:0.827;--d:var(--d2);--gr:12;--gs:8;--c:6;--s:3;--mc:3;--z:2" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0214@470w.webp" srcset="../naoto-works/work/niko-fig-0214@470w.webp 470w, ../naoto-works/work/niko-fig-0214@338w.webp 338w, ../naoto-works/work/niko-fig-0214@244w.webp 244w, ../naoto-works/work/niko-fig-0214@174w.webp 174w" sizes="(min-width:1180px) 235px, (min-width:861px) 16.5vw, 157px" width="1073" height="1123" alt="猫のひげを描いた2人の人物イラスト" style="--t:0.82;--d:var(--d2);--gr:17;--gs:8;--c:8;--s:3;--mc:2;--z:2" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0803@266w.webp" srcset="../naoto-works/work/niko-fig-0803@266w.webp 266w, ../naoto-works/work/niko-fig-0803@192w.webp 192w, ../naoto-works/work/niko-fig-0803@138w.webp 138w, ../naoto-works/work/niko-fig-0803@98w.webp 98w" sizes="(min-width:1180px) 133px, (min-width:861px) 9.3vw, 89px" width="462" height="1145" alt="よく似た2人が並んで立つ人物イラスト" style="--t:1.1;--d:var(--d3);--gr:21;--gs:11;--c:10;--s:2;--mc:5;--z:3" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0117@327w.webp" srcset="../naoto-works/work/niko-fig-0117@327w.webp 327w, ../naoto-works/work/niko-fig-0117@235w.webp 235w, ../naoto-works/work/niko-fig-0117@170w.webp 170w, ../naoto-works/work/niko-fig-0117@121w.webp 121w" sizes="(min-width:1180px) 164px, (min-width:861px) 11.4vw, 109px" width="688" height="1136" alt="足もとに花を置いて立つ人物イラスト" style="--t:0.9;--d:var(--d3);--gr:23;--gs:9;--c:3;--s:2;--mc:1;--z:3" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0441@389w.webp" srcset="../naoto-works/work/niko-fig-0441@389w.webp 389w, ../naoto-works/work/niko-fig-0441@280w.webp 280w, ../naoto-works/work/niko-fig-0441@202w.webp 202w, ../naoto-works/work/niko-fig-0441@144w.webp 144w" sizes="(min-width:1180px) 194px, (min-width:861px) 13.6vw, 130px" width="990" height="1150" alt="携帯ゲーム機を手にした人物イラスト" style="--t:0.753;--d:var(--d3);--gr:28;--gs:8;--c:4;--s:3;--mc:2;--z:3" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0175@351w.webp" srcset="../naoto-works/work/niko-fig-0175@351w.webp 351w, ../naoto-works/work/niko-fig-0175@253w.webp 253w, ../naoto-works/work/niko-fig-0175@183w.webp 183w, ../naoto-works/work/niko-fig-0175@130w.webp 130w" sizes="(min-width:1180px) 175px, (min-width:861px) 12.3vw, 117px" width="776" height="1111" alt="電車の座席で本を読む人物イラスト" style="--t:0.837;--d:var(--d3);--gr:31;--gs:8;--c:2;--s:2;--mc:4;--z:3" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0535@436w.webp" srcset="../naoto-works/work/niko-fig-0535@436w.webp 436w, ../naoto-works/work/niko-fig-0535@314w.webp 314w, ../naoto-works/work/niko-fig-0535@227w.webp 227w, ../naoto-works/work/niko-fig-0535@161w.webp 161w" sizes="(min-width:1180px) 218px, (min-width:861px) 15.3vw, 145px" width="932" height="1142" alt="眼鏡をかけた3人の人物イラスト" style="--t:0.89;--d:var(--d2);--gr:33;--gs:9;--c:6;--s:3;--mc:1;--z:2" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0221@377w.webp" srcset="../naoto-works/work/niko-fig-0221@377w.webp 377w, ../naoto-works/work/niko-fig-0221@271w.webp 271w, ../naoto-works/work/niko-fig-0221@196w.webp 196w, ../naoto-works/work/niko-fig-0221@139w.webp 139w" sizes="(min-width:1180px) 189px, (min-width:861px) 13.2vw, 126px" width="915" height="1135" alt="下駄をはいて歩く人物イラスト" style="--t:0.78;--d:var(--d3);--gr:37;--gs:8;--c:2;--s:3;--mc:3;--z:3" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0256@415w.webp" srcset="../naoto-works/work/niko-fig-0256@415w.webp 415w, ../naoto-works/work/niko-fig-0256@299w.webp 299w, ../naoto-works/work/niko-fig-0256@216w.webp 216w, ../naoto-works/work/niko-fig-0256@154w.webp 154w" sizes="(min-width:1180px) 207px, (min-width:861px) 14.5vw, 138px" width="855" height="1155" alt="スティックを両手に持つ人物イラスト" style="--t:0.933;--d:var(--d2);--gr:38;--gs:9;--c:8;--s:3;--mc:1;--z:2" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/niko-fig-0382@347w.webp" srcset="../naoto-works/work/niko-fig-0382@347w.webp 347w, ../naoto-works/work/niko-fig-0382@250w.webp 250w, ../naoto-works/work/niko-fig-0382@180w.webp 180w, ../naoto-works/work/niko-fig-0382@128w.webp 128w" sizes="(min-width:1180px) 174px, (min-width:861px) 12.1vw, 116px" width="802" height="1169" alt="のれんの前に立つ人物イラスト" style="--t:0.843;--d:var(--d3);--gr:41;--gs:8;--c:3;--s:2;--mc:4;--z:3" loading="lazy" decoding="async">
+  <div class="go">
+    <p class="go__p">イラストは1点ずつ、取材を受けたご本人の話と組みで掲載されています。
+      絵だけ切り出すと そのつながりが落ちるので、現物をご覧ください。</p>
+    <p class="go__a"><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイトで見る</a></p>
+    <p class="go__k">EPISODE NO.<span>大高成が担当した14回。番号から各回へ飛べます</span></p>
+    <ol class="go__list">
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener">0019</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=8" target="_blank" rel="noopener">0117</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=9" target="_blank" rel="noopener">0175</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=10" target="_blank" rel="noopener">0214</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=11" target="_blank" rel="noopener">0221</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=12" target="_blank" rel="noopener">0247</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=13" target="_blank" rel="noopener">0256</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=14" target="_blank" rel="noopener">0382</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=15" target="_blank" rel="noopener">0441</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=16" target="_blank" rel="noopener">0535</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=17" target="_blank" rel="noopener">0554</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=18" target="_blank" rel="noopener">0803</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=19" target="_blank" rel="noopener">1156</a></li>
+      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=20" target="_blank" rel="noopener">1539</a></li>
+    </ol>
   </div>
-  </div>
-  <p class="crowd__no">EPISODE NO. 0019 / 0117 / 0175 / 0214 / 0221 / 0247 /
-    0256 / 0382 / 0441 / 0535 / 0554 / 0803</p>
 </section>
 
 
