@@ -37,17 +37,19 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95;
 img{display:block;max-width:100%;height:auto}
 
 /* 区切りの罫は画面の端まで引き、中身だけ 1084px の段にそろえる。
+   段そろえは padding でやること。子に margin-inline:auto を使うと、
+   段より狭い箱（読みやすさのために幅を詰めた本文など）だけが
+   中央に寄って左端がそろわなくなる。
    .col に padding の短縮形を当てると左右の余白が消えるので、
    節の上下は必ず padding-block で書くこと */
-.col{padding-inline:var(--pad)}
-.col>*{max-width:var(--col);margin-inline:auto}
+.col{padding-inline:max(var(--pad),(100% - var(--col)) / 2)}
+.col>*{max-width:var(--col)}
 
 /* ===== ページの頭 ===== */
 .lead{padding-block:clamp(2.2rem,7vh,4rem) clamp(2rem,6vh,3.2rem)}
 .lead__k{font-family:Anton,sans-serif;font-size:.7rem;letter-spacing:.34em;color:var(--vermil)}
 .lead h1{font-weight:800;font-size:clamp(1.7rem,5vw,2.9rem);line-height:1.35;margin-top:.75rem}
-/* .col>* の margin-inline:auto に段より狭い箱が引っぱられないよう、左は 0 で留める */
-.lead__p{margin:1rem auto 0 0;font-size:clamp(.85rem,1.5vw,.96rem);line-height:2;opacity:.78;max-width:32em}
+.lead__p{margin:1rem 0 0;font-size:clamp(.85rem,1.5vw,.96rem);line-height:2;opacity:.78;max-width:32em}
 
 /* 目次。このページの中身はこの2つ、と先に言ってしまう */
 .toc{list-style:none;margin-top:clamp(1.7rem,5vh,2.6rem);border-top:1.5px solid var(--ink-20)}
@@ -97,37 +99,79 @@ img{display:block;max-width:100%;height:auto}
   border:1px solid var(--ink-12);box-shadow:0 .5rem 1.5rem rgba(20,17,15,.13)}
 .kv figcaption{margin-top:.75rem;font-size:.7rem;letter-spacing:.05em;opacity:.5;text-align:center}
 
-/* 納品したイラスト。1点ずつ立てず、並べて量で見せる */
-.eps__k{margin-top:clamp(2rem,5.5vh,3rem);padding-bottom:.7rem;
+/* 納品したイラスト。白い箱に入れず、切り抜いて紙の地にそのまま立たせる。
+   高さをそろえると足もとが一本の線にのり、人がそこに「いる」ように見える。
+   横幅は絵のかたちのままなので、並びは自然にばらける */
+.crowd__k{margin-top:clamp(2rem,5.5vh,3rem);padding-bottom:.7rem;
   border-bottom:1.5px solid var(--ink-12);
   font-family:Anton,sans-serif;font-size:.6rem;letter-spacing:.24em;color:var(--vermil)}
-.eps{list-style:none;margin-top:clamp(1.1rem,3vh,1.6rem);
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.7rem,2.2vw,1.3rem)}
-.eps li{display:grid;gap:.5rem}
-.eps img{width:100%;background:#fff;border:1px solid var(--ink-12);
-  box-shadow:0 .3rem .85rem rgba(20,17,15,.1)}
-.eps span{font-family:Anton,sans-serif;font-size:.55rem;letter-spacing:.16em;opacity:.48}
-@media(max-width:620px){.eps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.crowd{--fh:clamp(146px,20vw,240px);margin-top:clamp(1.4rem,4vh,2.2rem);
+  display:flex;flex-wrap:wrap;align-items:flex-end;
+  gap:clamp(1.5rem,4.5vh,2.6rem) clamp(1rem,2.6vw,2.1rem)}
+.crowd img{height:var(--fh);width:auto;max-width:none}
+/* 1180px 以上は段の幅が 1084px で止まるので、高さも止めて4人ずつにそろえる */
+@media(min-width:1180px){.crowd{--fh:278px}}
+.crowd__no{margin-top:clamp(1.6rem,4.5vh,2.4rem);padding-top:.75rem;
+  border-top:1.5px solid var(--ink-12);font-family:Anton,sans-serif;
+  font-size:.54rem;letter-spacing:.17em;line-height:1.9;opacity:.42}
 
-/* 代官山：告知のポスターと、その日の写真 */
+/* 代官山：ポスターを扉にして、その日を「描く→仕上がる→渡す」の順に置く。
+   四角く詰めると、同時に起きた4枚に見えてしまう */
 .vii{margin-top:clamp(1.8rem,5vh,2.8rem);display:grid;align-items:start;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.9rem,2.4vw,1.4rem)}
-.vii__shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:clamp(.9rem,2.4vw,1.4rem)}
-.vii img{width:100%;border:1px solid var(--ink-12);box-shadow:0 .4rem 1.1rem rgba(20,17,15,.12)}
-@media(max-width:760px){.vii{grid-template-columns:1fr}}
+  grid-template-columns:minmax(0,.58fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem)}
+.vii__poster{margin:0}
+.vii img{width:100%;border:1px solid var(--ink-12);box-shadow:0 .4rem 1.1rem rgba(20,17,15,.13)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(.7rem,1.8vw,1.3rem);align-items:start}
+/* 1枚ずつ下へずらす。時間が流れたことが、位置で読めるようにする。
+   ポスターが縦に長いので、右上の空きもこれで埋まる */
+@media(min-width:861px){
+  .flow{--st:clamp(34px,6.4vw,92px)}
+  .flow figure:nth-child(2){margin-top:var(--st)}
+  .flow figure:nth-child(3){margin-top:calc(var(--st) * 2)}
+}
+.flow figure{margin:0;position:relative}
+.flow figcaption{margin-top:.6rem;display:flex;align-items:baseline;gap:.45rem}
+.flow figcaption b{font-family:Anton,sans-serif;font-weight:400;font-size:.58rem;
+  letter-spacing:.14em;color:var(--vermil);flex:none}
+.flow figcaption span{font-size:.74rem;opacity:.62}
+/* 順番の矢印。節と節のあいだ（gap）のまんなかに置く */
+.flow figure+figure::before{content:"→";position:absolute;z-index:1;top:40%;
+  left:calc(clamp(.7rem,1.8vw,1.3rem) / -2);transform:translate(-50%,-50%);
+  font-size:.78rem;opacity:.42}
+@media(max-width:860px){
+  .vii{grid-template-columns:1fr;gap:clamp(1.6rem,4vh,2.4rem)}
+  .vii__poster img{max-width:420px;margin-inline:auto}
+}
+@media(max-width:600px){
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem}
+  /* 「渡す」はその日の結びなので、下に大きく置く */
+  .flow figure:nth-child(3){grid-column:1/-1;margin-top:.5rem}
+  .flow figure:nth-child(3) img{max-width:72%;margin-inline:auto}
+  .flow figure:nth-child(3)::before{content:"↓";top:-.15rem;left:50%;
+    transform:translate(-50%,-100%)}
+  .flow figure:nth-child(3) figcaption{justify-content:center}
+}
 
 /* ===== 個人作品。下に小さく、名前も説明も付けない ===== */
 .pv{padding-block:clamp(2.4rem,7vh,4.2rem) clamp(2.4rem,7vh,4rem);border-top:4px solid var(--ink)}
 .pv__h{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
 .pv__h h2{font-weight:800;font-size:clamp(1rem,2.2vw,1.26rem)}
 .pv__h .en{font-family:Anton,sans-serif;font-size:.6rem;letter-spacing:.28em;color:var(--vermil)}
-.pv__p{margin:.85rem auto 0 0;font-size:.8rem;line-height:1.95;opacity:.6;max-width:28em}
-/* 高さだけ揃えて、横幅は絵のかたちのまま。机に並べた紙のように */
-.pv__row{margin-top:clamp(1.5rem,4vh,2.2rem);display:flex;flex-wrap:wrap;
-  gap:clamp(.7rem,2vw,1.1rem)}
-.pv__row img{height:clamp(130px,12vw,180px);width:auto;
-  border:1px solid var(--ink-12);box-shadow:0 .3rem .85rem rgba(20,17,15,.1)}
+.pv__p{margin:.85rem 0 0;font-size:.8rem;line-height:1.95;opacity:.6;max-width:28em}
+/* 机に並べた紙のように、1枚ずつ傾けて置く。傾きと高さのずれは
+   マークアップ側の style="--r:…;--y:…" で与えている。
+   紙の縁をつけるのは、地色のちがう絵（白地のGIFなど）が浮かないようにするため */
+.pv__row{margin-top:clamp(1.8rem,5vh,2.6rem);display:flex;flex-wrap:wrap;
+  align-items:flex-end;gap:clamp(.9rem,2.4vw,1.7rem);padding-block:.8rem 1.1rem}
+.pv__row img{height:clamp(104px,11.5vw,164px);width:auto;max-width:none;
+  background:var(--paper);padding:4px;
+  border:1px solid var(--ink-12);box-shadow:0 .4rem 1rem rgba(20,17,15,.15);
+  transform:rotate(var(--r,0deg)) translateY(var(--y,0px));
+  transition:transform .4s cubic-bezier(.2,.7,.25,1),box-shadow .4s ease}
+.pv__row img:hover{transform:rotate(0deg) translateY(-5px);
+  box-shadow:0 .8rem 1.7rem rgba(20,17,15,.2)}
+@media(prefers-reduced-motion:reduce){.pv__row img{transition:none}}
 
 /* ===== 次へ ===== */
 .next{position:relative;z-index:2;border-top:4px solid var(--ink);
@@ -200,21 +244,23 @@ img{display:block;max-width:100%;height:auto}
     <figcaption>キャンペーン特設サイト（niko and &hellip;）より</figcaption>
   </figure>
 
-  <p class="eps__k">ILLUSTRATIONS</p>
-  <ul class="eps">
-    <li><img src="../naoto-works/work/niko-ep-0019@683w.webp" srcset="../naoto-works/work/niko-ep-0019@342w.webp 342w, ../naoto-works/work/niko-ep-0019@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="6人が肩をよせて立つ人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0019</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0117@683w.webp" srcset="../naoto-works/work/niko-ep-0117@342w.webp 342w, ../naoto-works/work/niko-ep-0117@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="足もとに花を置いて立つ人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0117</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0175@683w.webp" srcset="../naoto-works/work/niko-ep-0175@342w.webp 342w, ../naoto-works/work/niko-ep-0175@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="電車の座席で本を読む人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0175</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0214@683w.webp" srcset="../naoto-works/work/niko-ep-0214@342w.webp 342w, ../naoto-works/work/niko-ep-0214@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="猫のひげを描いた2人の人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0214</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0221@683w.webp" srcset="../naoto-works/work/niko-ep-0221@342w.webp 342w, ../naoto-works/work/niko-ep-0221@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="下駄をはいて歩く人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0221</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0247@683w.webp" srcset="../naoto-works/work/niko-ep-0247@342w.webp 342w, ../naoto-works/work/niko-ep-0247@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="ボーダーの服を着て立つ人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0247</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0256@683w.webp" srcset="../naoto-works/work/niko-ep-0256@342w.webp 342w, ../naoto-works/work/niko-ep-0256@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="スティックを両手に持つ人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0256</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0382@683w.webp" srcset="../naoto-works/work/niko-ep-0382@342w.webp 342w, ../naoto-works/work/niko-ep-0382@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="のれんの前に立つ人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0382</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0441@683w.webp" srcset="../naoto-works/work/niko-ep-0441@342w.webp 342w, ../naoto-works/work/niko-ep-0441@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="携帯ゲーム機を手にした人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0441</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0535@683w.webp" srcset="../naoto-works/work/niko-ep-0535@342w.webp 342w, ../naoto-works/work/niko-ep-0535@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="眼鏡をかけた3人の人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0535</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0554@683w.webp" srcset="../naoto-works/work/niko-ep-0554@342w.webp 342w, ../naoto-works/work/niko-ep-0554@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="自転車の前で手をあげる2人の人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0554</span></li>
-    <li><img src="../naoto-works/work/niko-ep-0803@683w.webp" srcset="../naoto-works/work/niko-ep-0803@342w.webp 342w, ../naoto-works/work/niko-ep-0803@683w.webp 683w" sizes="(min-width:1180px) 348px, (min-width:621px) 30vw, 44vw" width="683" height="491" alt="よく似た2人が並んで立つ人物イラスト" loading="lazy" decoding="async"><span>EPISODE NO.0803</span></li>
-  </ul>
+  <p class="crowd__k">ILLUSTRATIONS</p>
+  <div class="crowd">
+    <img src="../naoto-works/work/niko-fig-0554@508w.webp" srcset="../naoto-works/work/niko-fig-0554@508w.webp 508w, ../naoto-works/work/niko-fig-0554@335w.webp 335w, ../naoto-works/work/niko-fig-0554@224w.webp 224w" sizes="(min-width:1180px) 298px, (min-width:861px) 21.4vw, 156px" width="508" height="474" alt="自転車の前で手をあげる2人の人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0019@432w.webp" srcset="../naoto-works/work/niko-fig-0019@432w.webp 432w, ../naoto-works/work/niko-fig-0019@285w.webp 285w, ../naoto-works/work/niko-fig-0019@190w.webp 190w" sizes="(min-width:1180px) 258px, (min-width:861px) 18.6vw, 136px" width="432" height="465" alt="6人が肩をよせて立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0117@277w.webp" srcset="../naoto-works/work/niko-fig-0117@277w.webp 277w, ../naoto-works/work/niko-fig-0117@183w.webp 183w, ../naoto-works/work/niko-fig-0117@122w.webp 122w" sizes="(min-width:1180px) 161px, (min-width:861px) 11.6vw, 84px" width="277" height="479" alt="足もとに花を置いて立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0247@180w.webp" srcset="../naoto-works/work/niko-fig-0247@180w.webp 180w, ../naoto-works/work/niko-fig-0247@119w.webp 119w, ../naoto-works/work/niko-fig-0247@79w.webp 79w" sizes="(min-width:1180px) 105px, (min-width:861px) 7.5vw, 55px" width="180" height="477" alt="ボーダーの服を着て立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0214@447w.webp" srcset="../naoto-works/work/niko-fig-0214@447w.webp 447w, ../naoto-works/work/niko-fig-0214@295w.webp 295w, ../naoto-works/work/niko-fig-0214@197w.webp 197w" sizes="(min-width:1180px) 266px, (min-width:861px) 19.1vw, 139px" width="447" height="468" alt="猫のひげを描いた2人の人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0441@413w.webp" srcset="../naoto-works/work/niko-fig-0441@413w.webp 413w, ../naoto-works/work/niko-fig-0441@273w.webp 273w, ../naoto-works/work/niko-fig-0441@182w.webp 182w" sizes="(min-width:1180px) 237px, (min-width:861px) 17.1vw, 125px" width="413" height="484" alt="携帯ゲーム機を手にした人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0175@356w.webp" srcset="../naoto-works/work/niko-fig-0175@356w.webp 356w, ../naoto-works/work/niko-fig-0175@235w.webp 235w, ../naoto-works/work/niko-fig-0175@157w.webp 157w" sizes="(min-width:1180px) 202px, (min-width:861px) 14.5vw, 106px" width="356" height="491" alt="電車の座席で本を読む人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0803@193w.webp" srcset="../naoto-works/work/niko-fig-0803@193w.webp 193w, ../naoto-works/work/niko-fig-0803@127w.webp 127w, ../naoto-works/work/niko-fig-0803@85w.webp 85w" sizes="(min-width:1180px) 111px, (min-width:861px) 8.0vw, 58px" width="193" height="482" alt="よく似た2人が並んで立つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0221@382w.webp" srcset="../naoto-works/work/niko-fig-0221@382w.webp 382w, ../naoto-works/work/niko-fig-0221@252w.webp 252w, ../naoto-works/work/niko-fig-0221@168w.webp 168w" sizes="(min-width:1180px) 223px, (min-width:861px) 16.1vw, 117px" width="382" height="476" alt="下駄をはいて歩く人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0535@387w.webp" srcset="../naoto-works/work/niko-fig-0535@387w.webp 387w, ../naoto-works/work/niko-fig-0535@255w.webp 255w, ../naoto-works/work/niko-fig-0535@170w.webp 170w" sizes="(min-width:1180px) 227px, (min-width:861px) 16.3vw, 119px" width="387" height="474" alt="眼鏡をかけた3人の人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0256@356w.webp" srcset="../naoto-works/work/niko-fig-0256@356w.webp 356w, ../naoto-works/work/niko-fig-0256@235w.webp 235w, ../naoto-works/work/niko-fig-0256@157w.webp 157w" sizes="(min-width:1180px) 204px, (min-width:861px) 14.7vw, 107px" width="356" height="486" alt="スティックを両手に持つ人物イラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/niko-fig-0382@334w.webp" srcset="../naoto-works/work/niko-fig-0382@334w.webp 334w, ../naoto-works/work/niko-fig-0382@220w.webp 220w, ../naoto-works/work/niko-fig-0382@147w.webp 147w" sizes="(min-width:1180px) 189px, (min-width:861px) 13.6vw, 100px" width="334" height="490" alt="のれんの前に立つ人物イラスト" loading="lazy" decoding="async">
+  </div>
+  <p class="crowd__no">EPISODE NO. 0019 / 0117 / 0175 / 0214 / 0221 / 0247 /
+    0256 / 0382 / 0441 / 0535 / 0554 / 0803</p>
 </section>
 
 
@@ -232,17 +278,34 @@ img{display:block;max-width:100%;height:auto}
   </div>
 
   <div class="vii">
-    <figure>
+    <figure class="vii__poster">
       <img src="../naoto-works/work/vii-poster@1080w.webp"
-           srcset="../naoto-works/work/vii-poster@540w.webp 540w, ../naoto-works/work/vii-poster@1080w.webp 1080w"
-           sizes="(min-width:1180px) 531px, (min-width:761px) 46vw, 92vw" width="1080" height="1497"
-           alt="MAISON DE VII. × NAOTO OTAKA ライブスケッチの告知ポスター" loading="lazy" decoding="async">
+           srcset="../naoto-works/work/vii-poster@540w.webp 540w, ../naoto-works/work/vii-poster@810w.webp 810w, ../naoto-works/work/vii-poster@1080w.webp 1080w"
+           sizes="(min-width:861px) 395px, (min-width:520px) 420px, 92vw" width="1080" height="1497"
+           alt="MAISON DE VII. &times; NAOTO OTAKA ライブスケッチの告知ポスター" loading="lazy" decoding="async">
     </figure>
-    <div class="vii__shots">
-      <img src="../naoto-works/work/vii-draw@1100w.webp" srcset="../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@1100w.webp 1100w" sizes="(min-width:1180px) 254px, (min-width:761px) 23vw, 45vw" width="1100" height="1466" alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
-      <img src="../naoto-works/work/vii-piece@1100w.webp" srcset="../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w" sizes="(min-width:1180px) 254px, (min-width:761px) 23vw, 45vw" width="1100" height="1467" alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
-      <img src="../naoto-works/work/vii-guest-a@1100w.webp" srcset="../naoto-works/work/vii-guest-a@550w.webp 550w, ../naoto-works/work/vii-guest-a@1100w.webp 1100w" sizes="(min-width:1180px) 254px, (min-width:761px) 23vw, 45vw" width="1100" height="1467" alt="描きあがったイラストを受け取った来場者と大高成" loading="lazy" decoding="async">
-      <img src="../naoto-works/work/vii-guest-b@1100w.webp" srcset="../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w" sizes="(min-width:1180px) 254px, (min-width:761px) 23vw, 45vw" width="1100" height="1467" alt="イラストを手に記念写真におさまる来場者と大高成" loading="lazy" decoding="async">
+    <div class="flow">
+      <figure>
+        <img src="../naoto-works/work/vii-draw@1100w.webp"
+             srcset="../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
+             sizes="(min-width:861px) 212px, (min-width:601px) 30vw, 43vw" width="1100" height="1466"
+             alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
+        <figcaption><b>01</b><span>描く</span></figcaption>
+      </figure>
+      <figure>
+        <img src="../naoto-works/work/vii-piece@1100w.webp"
+             srcset="../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
+             sizes="(min-width:861px) 212px, (min-width:601px) 30vw, 43vw" width="1100" height="1467"
+             alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
+        <figcaption><b>02</b><span>仕上がる</span></figcaption>
+      </figure>
+      <figure>
+        <img src="../naoto-works/work/vii-guest-b@1100w.webp"
+             srcset="../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
+             sizes="(min-width:861px) 212px, (min-width:601px) 30vw, 43vw" width="1100" height="1467"
+             alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
+        <figcaption><b>03</b><span>渡す</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -252,11 +315,25 @@ img{display:block;max-width:100%;height:auto}
   <div class="pv__h"><h2 id="pv-t">個人作品</h2><span class="en">PERSONAL</span></div>
   <p class="pv__p">仕事のあいまに描いているもの。線と色の手ざわりを見ていただくために、数点だけ置いています。</p>
   <div class="pv__row">
-    <img src="../naoto-works/work/pv-scotland@420w.webp" srcset="../naoto-works/work/pv-scotland@210w.webp 210w, ../naoto-works/work/pv-scotland@420w.webp 420w" sizes="150px" width="420" height="525" alt="バグパイプを吹く人のイラストを街の写真に重ねた一枚" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-table@720w.webp" srcset="../naoto-works/work/pv-table@360w.webp 360w, ../naoto-works/work/pv-table@720w.webp 720w" sizes="260px" width="720" height="507" alt="料理の並ぶ大きなテーブルを囲む人々のイラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-cross@360w.webp" srcset="../naoto-works/work/pv-cross@180w.webp 180w, ../naoto-works/work/pv-cross@360w.webp 360w" sizes="130px" width="360" height="509" alt="横断歩道をひとりで渡る人のイラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-parasol@720w.webp" srcset="../naoto-works/work/pv-parasol@360w.webp 360w, ../naoto-works/work/pv-parasol@720w.webp 720w" sizes="260px" width="720" height="509" alt="石壁の前に並ぶパラソルと腰かける人のイラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-queue.gif" width="439" height="388" alt="列に並ぶ人々の頭の上に思いがうかぶ、動くイラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/pv-scotland@420w.webp"
+         srcset="../naoto-works/work/pv-scotland@210w.webp 210w, ../naoto-works/work/pv-scotland@420w.webp 420w"
+         sizes="(min-width:1426px) 131px, (min-width:905px) 9.2vw, 83px" width="420" height="525" style="--r:-2.4deg;--y:3px"
+         alt="バグパイプを吹く人のイラストを街の写真に重ねた一枚" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/pv-table@720w.webp"
+         srcset="../naoto-works/work/pv-table@360w.webp 360w, ../naoto-works/work/pv-table@720w.webp 720w"
+         sizes="(min-width:1426px) 233px, (min-width:905px) 16.3vw, 148px" width="720" height="507" style="--r:1.6deg;--y:0px"
+         alt="料理の並ぶ大きなテーブルを囲む人々のイラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/pv-cross@360w.webp"
+         srcset="../naoto-works/work/pv-cross@180w.webp 180w, ../naoto-works/work/pv-cross@360w.webp 360w"
+         sizes="(min-width:1426px) 116px, (min-width:905px) 8.1vw, 74px" width="360" height="509" style="--r:-1.1deg;--y:5px"
+         alt="横断歩道をひとりで渡る人のイラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/pv-parasol@720w.webp"
+         srcset="../naoto-works/work/pv-parasol@360w.webp 360w, ../naoto-works/work/pv-parasol@720w.webp 720w"
+         sizes="(min-width:1426px) 232px, (min-width:905px) 16.3vw, 147px" width="720" height="509" style="--r:2.3deg;--y:0px"
+         alt="石壁の前に並ぶパラソルと腰かける人のイラスト" loading="lazy" decoding="async">
+    <img src="../naoto-works/work/pv-queue@240w.gif"
+         width="240" height="212" style="--r:-1.9deg;--y:4px"
+         alt="列に並ぶ人々の頭の上に思いがうかぶ、動くイラスト" loading="lazy" decoding="async">
   </div>
 </section>
 
