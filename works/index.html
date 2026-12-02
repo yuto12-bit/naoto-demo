@@ -95,10 +95,13 @@ img{display:block;max-width:100%;height:auto}
   line-height:2.05;max-width:34em}
 .job__meta{margin-top:clamp(1.2rem,3.4vh,1.7rem);display:grid;gap:.5rem;
   font-size:clamp(.73rem,1.3vw,.82rem);line-height:1.7}
-.job__meta>div{display:flex;gap:.9rem}
-.job__meta dt{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:.92em;
-  color:var(--vermil);min-width:6.6em;flex:none;padding-top:.15em}
-.job__meta dd{color:var(--ink)}
+/* 見出し語と値を等幅の2列でそろえると、UIの表に見える。
+   印刷のクレジットのように、見出し語を小さく前に置いて続けて読ませる */
+.job__meta>div{display:block}
+.job__meta dt{display:inline;font-family:"Yusei Magic",sans-serif;font-weight:400;
+  font-size:.82em;color:var(--faint)}
+.job__meta dt::after{content:"　"}
+.job__meta dd{display:inline;color:var(--ink)}
 .job__meta a{color:inherit;text-decoration:none;
   border-bottom:1.5px solid var(--vermil);padding-bottom:.1em}
 .job__meta a:hover,.job__meta a:focus-visible{color:var(--vermil)}
@@ -109,8 +112,9 @@ img{display:block;max-width:100%;height:auto}
   .job__no{grid-column:1/-1;grid-row:1}
   .job__t{grid-column:1/-1;grid-row:2}
   .job__p{grid-column:1;grid-row:3;margin-top:clamp(1.3rem,3vh,1.9rem)}
+  /* 縦罫で囲うと表に見えるので外した。位置だけで本文と分ける */
   .job__meta{grid-column:2;grid-row:3;margin-top:clamp(1.4rem,3vh,2rem);
-    padding-left:clamp(1.6rem,3vw,2.6rem);border-left:2px solid var(--ink-20)}
+    padding-left:clamp(1.6rem,3vw,2.6rem)}
 }
 
 /* 仕事の顔になる1枚 */
@@ -121,87 +125,69 @@ img{display:block;max-width:100%;height:auto}
   border:1px solid var(--line);box-shadow:0 .5rem 1.5rem rgba(29,23,20,.13)}
 .kv figcaption{margin-top:.75rem;font-size:.74rem;color:var(--faint);text-align:center}
 
-/* 絵は貼らず、載っている現物へ送る。1点ずつ取材相手の話と組みになっているので、
-   切り出して並べると そのつながりが落ちる。番号から各回へ直接飛べるようにする
-   （特設サイトは ?episode=7〜20 が大高成の担当。連番14回）*/
-/* 本文の右が丸ごと空いていたので、1000px 以上では番号を右に置いて
-   ひとかたまりに見せる。縦に積むだけだと右半分が死ぬ */
-.go{margin-top:clamp(2rem,5.5vh,3rem);padding-top:clamp(1.6rem,4vh,2.2rem);
-  border-top:1.5px solid var(--line)}
-@media(min-width:1000px){
-  .go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    column-gap:clamp(2rem,5vw,4rem);align-items:start}
-  .go__p{grid-column:1}
-  .go__a{grid-column:1}
-  .go__k{grid-column:2;grid-row:1;margin-top:0}
-  .go__list{grid-column:2;grid-row:2;margin-top:clamp(.9rem,2.5vh,1.3rem);align-self:start}
-}
-.go__p{margin:0;font-size:clamp(.88rem,1.5vw,.98rem);line-height:1.95;color:var(--sub);max-width:32em}
-.go__a{margin:clamp(1.2rem,3vh,1.8rem) 0 0}
-.go__a a{display:inline-flex;align-items:center;gap:.7em;
-  padding:.85em 1.5em;background:var(--vermil);color:var(--paper);
-  font-family:"Yusei Magic",sans-serif;font-size:.95rem;
-  text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
-/* 矢印は文字そのものを書く。CSS のエスケープ（u+2192）は、生成に使う
-   ヒアドキュメントがバックスラッシュを1つに潰すと JS の8進エスケープに
-   化けて制御文字が入る（実際に 0x11 が混入した）*/
-.go__a a::after{content:"→";font-size:1.1em;line-height:1}
-.go__a a:hover{transform:translateY(-2px);box-shadow:0 .5rem 1.1rem rgba(169,59,20,.32)}
-.go__a a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.go__a a{transition:none}}
-.go__k{margin:clamp(1.8rem,4.5vh,2.4rem) 0 0;font-family:"Yusei Magic",sans-serif;
-  font-size:.95rem;color:var(--burnt)}
-.go__k span{display:block;margin-top:.5em;font-family:"Shippori Mincho",serif;
-  font-size:.8rem;color:var(--sub)}
-/* 番号は押せることが分かる形にする。細い字のままだと指標に見えない */
-.go__list{margin:clamp(.9rem,2.5vh,1.3rem) 0 0;padding:0;list-style:none;
-  display:flex;flex-wrap:wrap;gap:.5rem}
-/* 地は本人の絵から拾った淡い黄緑。このページで唯一の彩り */
-.go__list a{display:block;padding:.5em .9em;
-  background:var(--lime);border:1px solid var(--green);border-radius:2px;
-  font-family:"Yusei Magic",sans-serif;font-size:.85rem;
-  color:var(--ink);text-decoration:none;
-  transition:background .2s ease,border-color .2s ease,color .2s ease}
-.go__list a:hover{background:var(--green);border-color:var(--ink);color:var(--ink)}
-.go__list a:focus-visible{outline:2px solid var(--vermil);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.go__list a{transition:none}}
+/* 絵は貼らず、載っている現物へ送る。
+   ボタン部品も、番号を入れた箱を並べるのもやめた。
+   4桁の番号は先方の内部の通し番号で、見る人には何の意味もない。
+   行き先はキービジュアルそのもの＝押せる絵にして、文章の中の言葉から飛ばす */
+.go__p{margin:clamp(1.4rem,3.5vh,2rem) 0 0;font-size:clamp(.88rem,1.5vw,.98rem);
+  line-height:1.95;color:var(--sub);max-width:34em}
+/* 文字のリンク。箱で囲わず、下線だけ引く。太さで押せることを示す */
+.go__p a{color:var(--ink);text-decoration:none;
+  background-image:linear-gradient(var(--burnt),var(--burnt));
+  background-repeat:no-repeat;background-position:0 100%;background-size:100% 2px;
+  padding-bottom:.1em;transition:background-size .2s ease}
+.go__p a:hover{background-size:100% .5em}
+.go__p a:focus-visible{outline:2px solid var(--burnt);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.go__p a{transition:none}}
+/* キービジュアルを扉にする。押せることは、持ち上がりと縁の色で示す */
+.kv a{display:block;transition:transform .3s ease,box-shadow .3s ease}
+.kv a:hover{transform:translateY(-3px)}
+.kv a:hover img{border-color:var(--burnt);box-shadow:0 .9rem 2rem rgba(29,23,20,.2)}
+.kv a:focus-visible{outline:2px solid var(--burnt);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.kv a{transition:none}}
 
 /* 代官山：ポスターを扉にして、その日を「描く→仕上がる→渡す」の順に置く。
    四角く詰めると、同時に起きた4枚に見えてしまう */
-.vii{margin-top:clamp(1.8rem,5vh,2.8rem);display:grid;align-items:start;
-  grid-template-columns:minmax(0,.58fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,2.6rem)}
-.vii__poster{margin:0}
+/* ポスターを左、写真3枚を右、という2段に割ると、写真の塊が縦に伸びたぶん
+   左が丸ごと空く（実際に空いた）。4枚まとめて1つの組みにする。
+   .flow に display:contents を当てて、中の3枚も この方眼に直接置く */
+.vii{margin-top:clamp(1.8rem,5vh,2.8rem);
+  display:grid;grid-template-columns:repeat(12,1fr);align-items:start}
+.flow{display:contents}
+.vii__poster{margin:0;grid-row:1;grid-column:1 / span 5;z-index:2}
 .vii img{width:100%;border:1px solid var(--ink-12);box-shadow:0 .4rem 1.1rem rgba(20,17,15,.13)}
-.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(.7rem,1.8vw,1.3rem);align-items:start}
-/* 1枚ずつ下へずらす。時間が流れたことが、位置で読めるようにする。
-   ポスターが縦に長いので、右上の空きもこれで埋まる */
-@media(min-width:861px){
-  .flow{--st:clamp(34px,6.4vw,92px)}
-  .flow figure:nth-child(2){margin-top:var(--st)}
-  .flow figure:nth-child(3){margin-top:calc(var(--st) * 2)}
-}
+/* 3枚を等間隔で横に並べ、01/02/03 の番号札を付けるのはやめた。
+   番号で順番を説明しないと読めない並びは、並びが弱いということ。
+   机に放った写真のように、大きさを変えて重ねる。
+   置き場所は細かいマス目（12列 × 1/10きざみ）で1枚ずつ決める */
+/* 行の高さをマス目で決めると画像の高さを押さえられず、次の節へはみ出す
+   （実際にはみ出した）。行は中身まかせにして、重なりは負のマージンで作る。
+   % は親の横幅に対してなので、幅に連れて重なりも縮む */
 .flow figure{margin:0;position:relative}
-.flow figcaption{margin-top:.6rem;display:flex;align-items:baseline;gap:.45rem}
-.flow figcaption b{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:.8rem;
-  letter-spacing:.14em;color:var(--vermil);flex:none}
-.flow figcaption span{font-size:.78rem;color:var(--sub)}
-/* 順番の矢印。節と節のあいだ（gap）のまんなかに置く */
-.flow figure+figure::before{content:"→";position:absolute;z-index:1;top:40%;
-  left:calc(clamp(.7rem,1.8vw,1.3rem) / -2);transform:translate(-50%,-50%);
-  font-size:.78rem;color:var(--faint)}
+/* 写真は作品ではなく、その日を裏づける資料。ポスターより小さくする。
+   重ねるのは写真どうしだけ。ポスターは本人がデザインした物なので、
+   上に載せると題字と日付が隠れる（実際に隠れた）。6列目から右に置く */
+.flow figure:nth-child(1){grid-row:1;grid-column:6 / span 4;z-index:3;margin-top:6%}
+.flow figure:nth-child(2){grid-row:1;grid-column:9 / span 4;z-index:4;margin-top:24%}
+.flow figure:nth-child(3){grid-row:2;grid-column:7 / span 4;z-index:5;margin-top:-22%}
+/* 重なる相手と地が同じなので、白フチを付けて1枚ずつ切り離して見せる */
+.flow img{border:4px solid var(--paper);
+  box-shadow:0 .5rem 1.3rem rgba(29,23,20,.22)}
+@media(max-width:600px){
+  .flow figure:nth-child(2){margin-top:-14%}
+  .flow figure:nth-child(3){margin-top:-16%}
+}
 @media(max-width:860px){
-  .vii{grid-template-columns:1fr;gap:clamp(1.6rem,4vh,2.4rem)}
-  .vii__poster img{max-width:420px;margin-inline:auto}
+  /* 横に並べる幅が無いので、ポスターの下に写真を積む。
+     ここでもポスターには載せない（載せると題字が隠れる）*/
+  .vii__poster{grid-row:1;grid-column:1 / span 8}
+  .flow figure:nth-child(1){grid-row:2;grid-column:5 / span 7;margin-top:3%}
+  .flow figure:nth-child(2){grid-row:3;grid-column:1 / span 6;margin-top:-20%}
+  .flow figure:nth-child(3){grid-row:4;grid-column:6 / span 7;margin-top:-22%}
 }
 @media(max-width:600px){
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem}
-  /* 「渡す」はその日の結びなので、下に大きく置く */
-  .flow figure:nth-child(3){grid-column:1/-1;margin-top:.5rem}
-  .flow figure:nth-child(3) img{max-width:72%;margin-inline:auto}
-  .flow figure:nth-child(3)::before{content:"↓";top:-.15rem;left:50%;
-    transform:translate(-50%,-100%)}
-  .flow figure:nth-child(3) figcaption{justify-content:center}
+
+  /* 重なりの指定は上の grid-area 側で持っている */
 }
 
 /* ===== 個人作品。下に小さく、名前も説明も付けない ===== */
@@ -213,14 +199,35 @@ img{display:block;max-width:100%;height:auto}
 /* 机に並べた紙のように、1枚ずつ傾けて置く。傾きと高さのずれは
    マークアップ側の style="--r:…;--y:…" で与えている。
    紙の縁をつけるのは、地色のちがう絵（白地のGIFなど）が浮かないようにするため */
-.pv__row{margin-top:clamp(1.8rem,5vh,2.6rem);display:flex;flex-wrap:wrap;
-  align-items:flex-end;gap:clamp(.9rem,2.4vw,1.7rem);padding-block:.8rem 1.1rem}
-.pv__row img{height:clamp(104px,11.5vw,164px);width:auto;max-width:none;
-  background:var(--paper);padding:4px;
-  border:1px solid var(--ink-12);box-shadow:0 .4rem 1rem rgba(20,17,15,.15);
-  transform:rotate(var(--r,0deg)) translateY(var(--y,0px));
+/* 同じ高さで横一列に並べるのをやめた。大きさを大きく変えて重ねる。
+   列数で幅を決めるので、たて横比のちがいがそのまま効いて高さもばらける。
+   傾きはマークアップ側の --r。重なりは負のマージン（親の横幅に対する%）*/
+.pv__row{margin-top:clamp(1.8rem,5vh,2.6rem);
+  display:grid;grid-template-columns:repeat(12,1fr);align-items:end;
+  padding-block:.8rem 1.4rem}
+.pv__row img{width:100%;height:auto;max-width:none;
+  background:var(--paper);padding:5px;
+  border:1px solid var(--line);box-shadow:0 .5rem 1.2rem rgba(29,23,20,.18);
+  transform:rotate(var(--r,0deg));
   transition:transform .4s cubic-bezier(.2,.7,.25,1),box-shadow .4s ease}
-.pv__row img:hover{transform:rotate(0deg) translateY(-5px);
+/* 1枚ずつ、何列目から何列ぶんか／どれだけ上に食い込むか */
+.pv__row img:nth-child(1){grid-area:1 / 1 / auto / span 3;z-index:2}
+.pv__row img:nth-child(2){grid-area:1 / 3 / auto / span 5;z-index:4;margin-bottom:-6%}
+.pv__row img:nth-child(3){grid-area:1 / 7 / auto / span 2;z-index:5;margin-bottom:4%}
+.pv__row img:nth-child(4){grid-area:1 / 8 / auto / span 5;z-index:3;margin-bottom:-3%}
+/* queue は 240w の GIF 1本しか無く、元の大きい素材も残っていない。
+   4列（361px）で出すとぼけるので3列（271px）に詰める */
+.pv__row img:nth-child(5){grid-area:2 / 4 / auto / span 3;z-index:6;margin-top:-14%}
+/* 狭い画面で5枚を12列に詰めると、1枚が60〜91pxしかなくなって絵が見えない。
+   2枚ずつに組み直して大きくする（重なりは残す）*/
+@media(max-width:700px){
+  .pv__row img:nth-child(1){grid-area:1 / 1 / auto / span 7;margin:0}
+  .pv__row img:nth-child(2){grid-area:2 / 6 / auto / span 7;margin-top:-8%}
+  .pv__row img:nth-child(3){grid-area:3 / 1 / auto / span 5;margin-top:-10%}
+  .pv__row img:nth-child(4){grid-area:4 / 5 / auto / span 8;margin-top:-14%}
+  .pv__row img:nth-child(5){grid-area:5 / 1 / auto / span 8;margin-top:-12%}
+}
+.pv__row img:hover{transform:rotate(0deg) scale(1.03);
   box-shadow:0 .8rem 1.7rem rgba(20,17,15,.2)}
 @media(prefers-reduced-motion:reduce){.pv__row img{transition:none}}
 
@@ -288,35 +295,18 @@ img{display:block;max-width:100%;height:auto}
   </div>
 
   <figure class="kv">
+    <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener" aria-label="キャンペーン特設サイトを開く">
     <img src="../naoto-works/work/niko-kv@1180w.webp"
          srcset="../naoto-works/work/niko-kv@590w.webp 590w, ../naoto-works/work/niko-kv@1180w.webp 1180w"
-         sizes="(min-width:1050px) 900px, 92vw" width="1180" height="769"
+         sizes="(min-width:1180px) 1084px, 92vw" width="1180" height="769"
          alt="niko and … のキャンペーン「であうにあう」のキービジュアル" decoding="async">
+    </a>
     <figcaption>キャンペーン特設サイト（niko and &hellip;）より</figcaption>
   </figure>
 
-  <div class="go">
-    <p class="go__p">イラストは1点ずつ、取材を受けたご本人の話と組みで掲載されています。
-      絵だけ切り出すと そのつながりが落ちるので、現物をご覧ください。</p>
-    <p class="go__a"><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイトで見る</a></p>
-    <p class="go__k">掲載された回<span>大高成が担当した14回。番号から各回へ飛べます</span></p>
-    <ol class="go__list">
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener">0019</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=8" target="_blank" rel="noopener">0117</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=9" target="_blank" rel="noopener">0175</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=10" target="_blank" rel="noopener">0214</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=11" target="_blank" rel="noopener">0221</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=12" target="_blank" rel="noopener">0247</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=13" target="_blank" rel="noopener">0256</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=14" target="_blank" rel="noopener">0382</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=15" target="_blank" rel="noopener">0441</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=16" target="_blank" rel="noopener">0535</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=17" target="_blank" rel="noopener">0554</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=18" target="_blank" rel="noopener">0803</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=19" target="_blank" rel="noopener">1156</a></li>
-      <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=20" target="_blank" rel="noopener">1539</a></li>
-    </ol>
-  </div>
+  <p class="go__p">イラストは1点ずつ、取材を受けたご本人の話と組みで掲載されています。
+    絵だけ切り出すと そのつながりが落ちるので、担当した14回ぶんは
+    <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
 </section>
 
 
@@ -337,30 +327,27 @@ img{display:block;max-width:100%;height:auto}
     <figure class="vii__poster">
       <img src="../naoto-works/work/vii-poster@1080w.webp"
            srcset="../naoto-works/work/vii-poster@540w.webp 540w, ../naoto-works/work/vii-poster@810w.webp 810w, ../naoto-works/work/vii-poster@1080w.webp 1080w"
-           sizes="(min-width:861px) 395px, (min-width:520px) 420px, 92vw" width="1080" height="1497"
+           sizes="(min-width:1180px) 452px, (min-width:861px) 38vw, 62vw" width="1080" height="1497"
            alt="MAISON DE VII. &times; NAOTO OTAKA ライブスケッチの告知ポスター" loading="lazy" decoding="async">
     </figure>
     <div class="flow">
       <figure>
         <img src="../naoto-works/work/vii-draw@1100w.webp"
              srcset="../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
-             sizes="(min-width:861px) 212px, (min-width:601px) 30vw, 43vw" width="1100" height="1466"
+             sizes="(min-width:1180px) 361px, (min-width:861px) 31vw, 55vw" width="1100" height="1466"
              alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
-        <figcaption><b>01</b><span>描く</span></figcaption>
       </figure>
       <figure>
         <img src="../naoto-works/work/vii-piece@1100w.webp"
              srcset="../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
-             sizes="(min-width:861px) 212px, (min-width:601px) 30vw, 43vw" width="1100" height="1467"
+             sizes="(min-width:1180px) 361px, (min-width:861px) 31vw, 55vw" width="1100" height="1467"
              alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
-        <figcaption><b>02</b><span>仕上がる</span></figcaption>
       </figure>
       <figure>
         <img src="../naoto-works/work/vii-guest-b@1100w.webp"
              srcset="../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
-             sizes="(min-width:861px) 212px, (min-width:601px) 30vw, 43vw" width="1100" height="1467"
+             sizes="(min-width:1180px) 361px, (min-width:861px) 31vw, 55vw" width="1100" height="1467"
              alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
-        <figcaption><b>03</b><span>渡す</span></figcaption>
       </figure>
     </div>
   </div>
@@ -373,19 +360,19 @@ img{display:block;max-width:100%;height:auto}
   <div class="pv__row">
     <img src="../naoto-works/work/pv-scotland@420w.webp"
          srcset="../naoto-works/work/pv-scotland@210w.webp 210w, ../naoto-works/work/pv-scotland@420w.webp 420w"
-         sizes="(min-width:1426px) 131px, (min-width:905px) 9.2vw, 83px" width="420" height="525" style="--r:-2.4deg;--y:3px"
+         sizes="(min-width:1180px) 271px, (min-width:701px) 22.5vw, 52vw" width="420" height="525" style="--r:-2.4deg;--y:3px"
          alt="バグパイプを吹く人のイラストを街の写真に重ねた一枚" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-table@720w.webp"
          srcset="../naoto-works/work/pv-table@360w.webp 360w, ../naoto-works/work/pv-table@720w.webp 720w"
-         sizes="(min-width:1426px) 233px, (min-width:905px) 16.3vw, 148px" width="720" height="507" style="--r:1.6deg;--y:0px"
+         sizes="(min-width:1180px) 452px, (min-width:701px) 37.5vw, 52vw" width="720" height="507" style="--r:1.6deg;--y:0px"
          alt="料理の並ぶ大きなテーブルを囲む人々のイラスト" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-cross@360w.webp"
          srcset="../naoto-works/work/pv-cross@180w.webp 180w, ../naoto-works/work/pv-cross@360w.webp 360w"
-         sizes="(min-width:1426px) 116px, (min-width:905px) 8.1vw, 74px" width="360" height="509" style="--r:-1.1deg;--y:5px"
+         sizes="(min-width:1180px) 181px, (min-width:701px) 15vw, 37vw" width="360" height="509" style="--r:-1.1deg;--y:5px"
          alt="横断歩道をひとりで渡る人のイラスト" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-parasol@720w.webp"
          srcset="../naoto-works/work/pv-parasol@360w.webp 360w, ../naoto-works/work/pv-parasol@720w.webp 720w"
-         sizes="(min-width:1426px) 232px, (min-width:905px) 16.3vw, 147px" width="720" height="509" style="--r:2.3deg;--y:0px"
+         sizes="(min-width:1180px) 452px, (min-width:701px) 37.5vw, 59vw" width="720" height="509" style="--r:2.3deg;--y:0px"
          alt="石壁の前に並ぶパラソルと腰かける人のイラスト" loading="lazy" decoding="async">
     <img src="../naoto-works/work/pv-queue@240w.gif"
          width="240" height="212" style="--r:-1.9deg;--y:4px"
