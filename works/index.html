@@ -65,86 +65,54 @@ img{display:block;max-width:100%;height:auto}
 .col{padding-inline:max(var(--pad),(100% - var(--col)) / 2)}
 .col>*{max-width:var(--col)}
 
-/* ===== ページの頭 ===== */
-.lead{padding-block:clamp(2.2rem,7vh,4rem) clamp(2rem,6vh,3.2rem)}
-/* 「WORK」の小ラベルは消した。見出しの「これまでの仕事」が同じことを言っている */
-.lead h1{font-family:"Yusei Magic",sans-serif;font-weight:400;
-  font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.38;margin-top:0}
-.lead__p{margin:1rem 0 0;font-size:clamp(.88rem,1.5vw,.98rem);line-height:1.95;color:var(--sub);max-width:32em}
+/* ===== 頭。見出し＋リード＋目次 ではなく、言い切りひとつ =====
+   2件しかないものに目次は要らない。番号を振ると「並んだ項目」に見える。
+   このページが言いたいのは「規模の仕事も、目の前の一人も、どちらもやる」
+   ということなので、それを先に言う */
+.open{padding-block:clamp(2.6rem,9vh,5rem) clamp(1.6rem,5vh,2.6rem)}
+.open__h{font-family:"Yusei Magic",sans-serif;font-weight:400;
+  font-size:clamp(1.6rem,5.2vw,3.1rem);line-height:1.5;letter-spacing:.01em}
+.open__p{margin-top:clamp(1rem,2.6vh,1.5rem);color:var(--sub);
+  font-size:clamp(.88rem,1.5vw,.98rem);line-height:1.95;max-width:30em}
 
-/* 目次。このページの中身はこの2つ、と先に言ってしまう */
-.toc{list-style:none;margin-top:clamp(1.7rem,5vh,2.6rem);border-top:1.5px solid var(--ink-20)}
-.toc a{display:flex;align-items:baseline;gap:clamp(.9rem,3vw,2rem);
-  padding:clamp(.85rem,2.4vh,1.15rem) 0;border-bottom:1.5px solid var(--ink-12);
-  color:inherit;text-decoration:none;transition:color .2s ease}
-.toc__no{font-family:"Yusei Magic",sans-serif;font-size:1.05rem;color:var(--burnt);flex:none}
-.toc__t{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1rem,2.2vw,1.24rem);line-height:1.55}
-.toc__t em{display:block;font-style:normal;font-family:"Shippori Mincho",serif;
-  font-size:.76em;color:var(--sub);margin-top:.4em}
-.toc a:hover,.toc a:focus-visible{color:var(--vermil)}
-
-/* ===== 仕事ひとつ分 ===== */
-.job{padding-block:clamp(2.4rem,7vh,4.4rem) clamp(2.8rem,8vh,5rem);
-  border-top:4px solid var(--ink);scroll-margin-top:calc(var(--sh-h,62px) + .5rem)}
-.job__no{font-family:"Yusei Magic",sans-serif;font-size:clamp(2.6rem,8vw,4.6rem);line-height:.95;
-  color:var(--burnt)}
-.job__t{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1.45rem,4vw,2.35rem);line-height:1.42;margin-top:.3rem}
-.job__t span{display:block;font-weight:400;font-size:.52em;line-height:1.6;
-  color:var(--sub);margin-top:.8em}
-.job__p{margin-top:clamp(1.1rem,3vh,1.5rem);font-size:clamp(.86rem,1.5vw,.96rem);
-  line-height:2.05;max-width:34em}
-.job__meta{margin-top:clamp(1.2rem,3.4vh,1.7rem);display:grid;gap:.5rem;
-  font-size:clamp(.73rem,1.3vw,.82rem);line-height:1.7}
-/* 見出し語と値を等幅の2列でそろえると、UIの表に見える。
-   印刷のクレジットのように、見出し語を小さく前に置いて続けて読ませる */
-.job__meta>div{display:block}
-.job__meta dt{display:inline;font-family:"Yusei Magic",sans-serif;font-weight:400;
-  font-size:.82em;color:var(--faint)}
-.job__meta dt::after{content:"　"}
-.job__meta dd{display:inline;color:var(--ink)}
-.job__meta a{color:inherit;text-decoration:none;
-  border-bottom:1.5px solid var(--vermil);padding-bottom:.1em}
-.job__meta a:hover,.job__meta a:focus-visible{color:var(--vermil)}
-/* 広い画面では、説明を左・内訳を右に。HOME の実績と同じ組み方 */
-@media(min-width:861px){
-  .job__hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.58fr);
-    column-gap:clamp(2.4rem,5vw,4.4rem);align-items:start}
-  .job__no{grid-column:1/-1;grid-row:1}
-  .job__t{grid-column:1/-1;grid-row:2}
-  .job__p{grid-column:1;grid-row:3;margin-top:clamp(1.3rem,3vh,1.9rem)}
-  /* 縦罫で囲うと表に見えるので外した。位置だけで本文と分ける */
-  .job__meta{grid-column:2;grid-row:3;margin-top:clamp(1.4rem,3vh,2rem);
-    padding-left:clamp(1.6rem,3vw,2.6rem)}
-}
-
-/* 仕事の顔になる1枚 */
-.kv{margin-top:clamp(1.8rem,5vh,2.8rem)}
-/* 900px に収めず段いっぱい（1084px）まで使う。元が1180pxなので引き伸ばしにならない。
-   本文と同じ幅のものばかり並ぶと、全部が同じ調子に見える */
-.kv img{width:100%;max-width:none;
-  border:1px solid var(--line);box-shadow:0 .5rem 1.5rem rgba(29,23,20,.13)}
-.kv figcaption{margin-top:.75rem;font-size:.74rem;color:var(--faint);text-align:center}
-
-/* 絵は貼らず、載っている現物へ送る。
-   ボタン部品も、番号を入れた箱を並べるのもやめた。
-   4桁の番号は先方の内部の通し番号で、見る人には何の意味もない。
-   行き先はキービジュアルそのもの＝押せる絵にして、文章の中の言葉から飛ばす */
-.go__p{margin:clamp(1.4rem,3.5vh,2rem) 0 0;font-size:clamp(.88rem,1.5vw,.98rem);
-  line-height:1.95;color:var(--sub);max-width:34em}
-/* 文字のリンク。箱で囲わず、下線だけ引く。太さで押せることを示す */
-.go__p a{color:var(--ink);text-decoration:none;
+/* ===== 仕事ひとつ分 =====
+   絵を先に、説明をあとに置く。もとは 番号→題→副題→説明→クレジット→絵 の順で、
+   見る人が絵にたどり着くまでに文字を5つ超えなければならなかった */
+.case{padding-block:clamp(1.6rem,5vh,2.8rem) clamp(2.4rem,8vh,4.6rem)}
+.case+.case{border-top:1.5px solid var(--line)}
+/* 絵は本文の段（1084px）より外へ出す。原寸を超えて引き伸ばさない。
+   画面が原寸より狭いときは端まで届くので、そこで段の囲いが切れる */
+.case__art{margin:0}
+.case__art--kv img{width:100%;max-width:1180px;margin-inline:auto;
+  border:0;box-shadow:0 .6rem 1.8rem rgba(29,23,20,.16)}
+.case__art--kv a{display:block;transition:transform .3s ease,box-shadow .3s ease}
+.case__art--kv a:hover{transform:translateY(-3px)}
+.case__art--kv a:hover img{box-shadow:0 1rem 2.4rem rgba(29,23,20,.24)}
+.case__art--kv a:focus-visible{outline:2px solid var(--burnt);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.case__art--kv a{transition:none}}
+/* 絵のあとに来る言葉。段の幅に戻す */
+.case__say{margin-top:clamp(1.4rem,4vh,2.2rem)}
+.case__t{font-family:"Yusei Magic",sans-serif;font-weight:400;
+  font-size:clamp(1.25rem,3.2vw,1.9rem);line-height:1.45}
+.case__p{margin-top:clamp(.8rem,2.2vh,1.1rem);color:var(--sub);
+  font-size:clamp(.88rem,1.5vw,.98rem);line-height:1.95;max-width:34em}
+/* 本文の中の行き先。箱で囲わず、下線の太さで押せることを示す */
+.case__p a{color:var(--ink);text-decoration:none;
   background-image:linear-gradient(var(--burnt),var(--burnt));
   background-repeat:no-repeat;background-position:0 100%;background-size:100% 2px;
   padding-bottom:.1em;transition:background-size .2s ease}
-.go__p a:hover{background-size:100% .5em}
-.go__p a:focus-visible{outline:2px solid var(--burnt);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.go__p a{transition:none}}
-/* キービジュアルを扉にする。押せることは、持ち上がりと縁の色で示す */
-.kv a{display:block;transition:transform .3s ease,box-shadow .3s ease}
-.kv a:hover{transform:translateY(-3px)}
-.kv a:hover img{border-color:var(--burnt);box-shadow:0 .9rem 2rem rgba(29,23,20,.2)}
-.kv a:focus-visible{outline:2px solid var(--burnt);outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.kv a{transition:none}}
+.case__p a:hover{background-size:100% .5em}
+.case__p a:focus-visible{outline:2px solid var(--burnt);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.case__p a{transition:none}}
+/* クレジットは表に組まず、1行で流す */
+.case__cr{margin-top:clamp(.7rem,2vh,1rem);color:var(--faint);
+  font-size:clamp(.74rem,1.2vw,.82rem);line-height:1.8}
+
+/* ===== 結び。仕事ではないので、静かに置く ===== */
+.coda{padding-block:clamp(2rem,6vh,3.4rem) clamp(2.4rem,7vh,4rem);
+  border-top:1.5px solid var(--line)}
+.coda__t{font-family:"Yusei Magic",sans-serif;font-weight:400;
+  font-size:clamp(1rem,2.2vw,1.3rem);line-height:1.5;color:var(--sub)}
 
 /* 代官山：ポスターを扉にして、その日を「描く→仕上がる→渡す」の順に置く。
    四角く詰めると、同時に起きた4枚に見えてしまう */
@@ -154,6 +122,8 @@ img{display:block;max-width:100%;height:auto}
 .vii{margin-top:clamp(1.8rem,5vh,2.8rem);
   display:grid;grid-template-columns:repeat(12,1fr);align-items:start}
 .flow{display:contents}
+/* ポスターは縦に長い（1080x1497）。大きくするほど右の写真列と高さが合わず、
+   下に空白が残る。5列に留めて、写真3枚をその高さの中に密に重ねる */
 .vii__poster{margin:0;grid-row:1;grid-column:1 / span 5;z-index:2}
 .vii img{width:100%;border:1px solid var(--ink-12);box-shadow:0 .4rem 1.1rem rgba(20,17,15,.13)}
 /* 3枚を等間隔で横に並べ、01/02/03 の番号札を付けるのはやめた。
@@ -167,9 +137,12 @@ img{display:block;max-width:100%;height:auto}
 /* 写真は作品ではなく、その日を裏づける資料。ポスターより小さくする。
    重ねるのは写真どうしだけ。ポスターは本人がデザインした物なので、
    上に載せると題字と日付が隠れる（実際に隠れた）。6列目から右に置く */
-.flow figure:nth-child(1){grid-row:1;grid-column:6 / span 4;z-index:3;margin-top:6%}
-.flow figure:nth-child(2){grid-row:1;grid-column:9 / span 4;z-index:4;margin-top:24%}
-.flow figure:nth-child(3){grid-row:2;grid-column:7 / span 4;z-index:5;margin-top:-22%}
+/* 4枚とも同じ行に置く。行を分けると、次の行は前の行の下から始まるので、
+   引き上げでは詰めきれず下に空白が残る（7通り試して最小でも239px残った）。
+   同じ行なら1枚ずつ下げ量を直接決められるので、下端をポスターにそろえられる */
+.flow figure:nth-child(1){grid-row:1;grid-column:6 / span 4;z-index:3;margin-top:4%}
+.flow figure:nth-child(2){grid-row:1;grid-column:9 / span 4;z-index:4;margin-top:13%}
+.flow figure:nth-child(3){grid-row:1;grid-column:7 / span 3;z-index:5;margin-top:24%}
 /* 重なる相手と地が同じなので、白フチを付けて1枚ずつ切り離して見せる */
 .flow img{border:4px solid var(--paper);
   box-shadow:0 .5rem 1.3rem rgba(29,23,20,.22)}
@@ -192,10 +165,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* ===== 個人作品。下に小さく、名前も説明も付けない ===== */
 .pv{padding-block:clamp(2.4rem,7vh,4.2rem) clamp(2.4rem,7vh,4rem);border-top:4px solid var(--ink)}
-.pv__h{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
-.pv__h h2{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1.08rem,2.3vw,1.36rem)}
 /* 「PERSONAL」も消した。見出しの「個人作品」で足りる */
-.pv__p{margin:.85rem 0 0;font-size:.84rem;line-height:1.95;color:var(--sub);max-width:28em}
 /* 机に並べた紙のように、1枚ずつ傾けて置く。傾きと高さのずれは
    マークアップ側の style="--r:…;--y:…" で与えている。
    紙の縁をつけるのは、地色のちがう絵（白地のGIFなど）が浮かないようにするため */
@@ -269,61 +239,34 @@ img{display:block;max-width:100%;height:auto}
 
 <main>
 
-<section class="lead col">
-  
-  <h1>これまでの仕事</h1>
-  <p class="lead__p">人を描く仕事をしています。2026年に手がけた2件を、どんな現場で、何を納めたのかが分かるようにまとめました。</p>
-  <ol class="toc">
-    <li><a href="#job-niko"><span class="toc__no">01</span><span class="toc__t">niko and &hellip;<em>キャンペーンイラスト／博報堂Gravity</em></span></a></li>
-    <li><a href="#job-vii"><span class="toc__no">02</span><span class="toc__t">MAISON DE VII.<em>東京・代官山 ライブスケッチ</em></span></a></li>
-  </ol>
+<!-- 目次と 01／02 の通し番号はやめた。2件しかないものに目録は要らないし、
+     番号を振ると「並んでいる項目」に見える。
+     先に絵を見せて、説明はそのあとに短く置く。順番を逆にした -->
+<section class="open col">
+  <h1 class="open__h">14名分を、一度に。<br>目の前の1人を、その場で。</h1>
+  <p class="open__p">2026年に手がけた2件です。規模のちがう仕事を、どちらもやっています。</p>
 </section>
 
-
-<section class="job col" id="job-niko" aria-labelledby="niko-t">
-  <div class="job__hd">
-    <p class="job__no">01</p>
-    <h2 class="job__t" id="niko-t">niko and &hellip;<span>であうにあう 2026 Autumn &amp; Winter／キャンペーンイラスト</span></h2>
-    <p class="job__p">博報堂Gravityが手掛ける「niko and …」のキャンペーン「であうにあう 2026 Autumn &amp; Winter」にて、14名分の人物イラストを制作。キャンペーン特設サイトに掲載されました。</p>
-    <dl class="job__meta">
-      <div><dt>クライアント</dt><dd>niko and &hellip;</dd></div>
-      <div><dt>代理店</dt><dd>博報堂Gravity</dd></div>
-      <div><dt>イラスト</dt><dd>NAOTO OTAKA</dd></div>
-      <div><dt>制作年</dt><dd>2026</dd></div>
-      <div><dt>掲載</dt><dd><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">キャンペーン特設サイト</a></dd></div>
-    </dl>
-  </div>
-
-  <figure class="kv">
+<section class="case" id="job-niko" aria-labelledby="niko-t">
+  <figure class="case__art case__art--kv">
     <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener" aria-label="キャンペーン特設サイトを開く">
     <img src="../naoto-works/work/niko-kv@1180w.webp"
          srcset="../naoto-works/work/niko-kv@590w.webp 590w, ../naoto-works/work/niko-kv@1180w.webp 1180w"
          sizes="(min-width:1180px) 1084px, 92vw" width="1180" height="769"
          alt="niko and … のキャンペーン「であうにあう」のキービジュアル" decoding="async">
     </a>
-    <figcaption>キャンペーン特設サイト（niko and &hellip;）より</figcaption>
   </figure>
-
-  <p class="go__p">イラストは1点ずつ、取材を受けたご本人の話と組みで掲載されています。
-    絵だけ切り出すと そのつながりが落ちるので、担当した14回ぶんは
-    <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
+  <div class="case__say col">
+    <h2 class="case__t" id="niko-t">niko and &hellip;　であうにあう</h2>
+    <p class="case__p">14名分の人物イラストを描きました。1点ずつ、取材を受けたご本人の話と
+      組みで載っています。絵だけ切り出すと そのつながりが落ちるので、
+      <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
+    <p class="case__cr">博報堂Gravity　／　2026 Autumn &amp; Winter　／　全14回</p>
+  </div>
 </section>
 
-
-<section class="job col" id="job-vii" aria-labelledby="vii-t">
-  <div class="job__hd">
-    <p class="job__no">02</p>
-    <h2 class="job__t" id="vii-t">MAISON DE VII. &times; NAOTO OTAKA<span>東京・代官山／ライブスケッチ</span></h2>
-    <p class="job__p">東京・代官山のヴィンテージショップにて、来場者をその場で描くライブスケッチを実施。人物それぞれのファッションや個性を捉え、目の前で一枚のイラストに仕上げました。</p>
-    <dl class="job__meta">
-      <div><dt>会場</dt><dd>MAISON DE VII.（東京都渋谷区猿楽町）</dd></div>
-      <div><dt>日付</dt><dd>2026.09.26</dd></div>
-      <div><dt>作画</dt><dd>NAOTO OTAKA</dd></div>
-      <div><dt>かたち</dt><dd>来場者のライブスケッチ（その場でお渡し）</dd></div>
-    </dl>
-  </div>
-
-  <div class="vii">
+<section class="case" id="job-vii" aria-labelledby="vii-t">
+  <div class="case__art vii col">
     <figure class="vii__poster">
       <img src="../naoto-works/work/vii-poster@1080w.webp"
            srcset="../naoto-works/work/vii-poster@540w.webp 540w, ../naoto-works/work/vii-poster@810w.webp 810w, ../naoto-works/work/vii-poster@1080w.webp 1080w"
@@ -351,12 +294,16 @@ img{display:block;max-width:100%;height:auto}
       </figure>
     </div>
   </div>
+  <div class="case__say col">
+    <h2 class="case__t" id="vii-t">MAISON DE VII. &times; NAOTO OTAKA</h2>
+    <p class="case__p">東京・代官山のヴィンテージショップで、来場者をその場で描いて、
+      その場でお渡しした一日。服や持ちものから その人らしさを拾って、一枚に仕上げます。</p>
+    <p class="case__cr">東京・代官山　／　2026.09.26　／　ライブスケッチ</p>
+  </div>
 </section>
 
-
-<section class="pv col" aria-labelledby="pv-t">
-  <div class="pv__h"><h2 id="pv-t">個人作品</h2></div>
-  <p class="pv__p">仕事のあいまに描いているもの。線と色の手ざわりを見ていただくために、数点だけ置いています。</p>
+<section class="coda col" aria-labelledby="pv-t">
+  <h2 class="coda__t" id="pv-t">仕事のあいまに描いているもの</h2>
   <div class="pv__row">
     <img src="../naoto-works/work/pv-scotland@420w.webp"
          srcset="../naoto-works/work/pv-scotland@210w.webp 210w, ../naoto-works/work/pv-scotland@420w.webp 420w"
@@ -379,9 +326,6 @@ img{display:block;max-width:100%;height:auto}
          alt="列に並ぶ人々の頭の上に思いがうかぶ、動くイラスト" loading="lazy" decoding="async">
   </div>
 </section>
-
-</main>
-
 <section class="next">
   <a href="../faq/">
     <span><span class="next__jp">ご依頼について</span></span>
