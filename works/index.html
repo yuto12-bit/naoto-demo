@@ -105,21 +105,63 @@ img{display:block;max-width:100%;height:auto}
 .crowd__k{margin-top:clamp(2rem,5.5vh,3rem);padding-bottom:.7rem;
   border-bottom:1.5px solid var(--ink-12);
   font-family:Anton,sans-serif;font-size:.6rem;letter-spacing:.24em;color:var(--vermil)}
+/* であうにあうの特設サイトを実際に測ると、絵は「スクロールに連れて
+   ずっと上へ流れている」。1枚ごとに速さが違う（大きいタイルは scroll の
+   -0.10 倍、小さいタイルは -0.20／-0.25 倍。スマホはその4割）。
+   ホバーで大きくなるのとは別の動きで、こちらが「浮き出る」の正体。
+   先方は lenis（JSのスムーススクロール）を使っているが、こちらは入れない。
+   素のスクロールを乗っ取る作りは、キーボード操作や読み上げの邪魔になる。
+   同じことは CSS のスクロール連動アニメーションだけで書ける */
 .crowd{--fh:clamp(146px,20vw,240px);margin-top:clamp(1.4rem,4vh,2.2rem);
+  /* 流す量。3種類を 3枚ごとに回す。特設サイトの実測値（scroll の -0.10〜-0.25倍）
+     から逆算すると 59〜147px になるが、向こうは絵が1枚ずつ離れて置いてあるのに対し
+     こちらは肩をならべて12枚詰めているので、いちばん速いので -0.11倍に抑えている。
+     ここを変えれば下の余白も段の間も一緒に動く */
+  --d1:28px;--d2:46px;--d3:64px;
+  /* 流れた絵が上の罫と下の番号行に当たらないよう、いちばん大きい流し量ぶん空ける。
+     これが無いと 35〜53px 食い込む */
+  padding-block:var(--d3);
   display:flex;flex-wrap:wrap;align-items:flex-end;
-  gap:clamp(1.5rem,4.5vh,2.6rem) clamp(1rem,2.6vw,2.1rem)}
+  /* 段の間も、同じ段の中の散らばり（--d3 と --d1 の差）ぶん余分にあける */
+  gap:clamp(2.4rem,6.5vh,4.4rem) clamp(1rem,2.6vw,2.1rem);
+  /* 特設サイトの figure に当たっている 1s のバネ。21%で1.163まで行き過ぎて
+     から戻る。この形をそのまま写している */
+  --spring:linear(0 0%,.2682 5%,.7242 10%,.9986 14%,1.1368 18%,1.163 21%,
+    1.1335 25%,1.0597 30%,1.0006 35%,.9734 42%,.9877 50%,1.004 60%,
+    1.0024 70%,.9993 85%,1 100%)}
 .crowd img{height:var(--fh);width:auto;max-width:none;
   /* 箱が無いので、影は絵の形そのものに落とす（box-shadow だと四角が出る）。
-     であうにあうの特設サイトと同じく、起き上がりは1秒かけてゆっくり。
      軸を足もとに置いているので、大きくなっても地面の線から浮かない */
   filter:drop-shadow(0 .34rem .3rem rgba(20,17,15,.2));
   transform-origin:50% 100%;
-  transition:transform 1s cubic-bezier(.2,.7,.25,1), filter 1s ease}
+  transition:transform 1s var(--spring), filter 1s ease}
 @media(hover:hover){
   .crowd img:hover{transform:scale(1.08);
     filter:drop-shadow(0 .8rem .7rem rgba(20,17,15,.26))}
 }
-@media(prefers-reduced-motion:reduce){.crowd img{transition:none}}
+
+/* 上へ流す本体。translate は transform とは別の性質なので、
+   ホバーの scale とぶつからずに重なる */
+@keyframes crowd-drift{
+  from{translate:0 var(--d)}
+  to{translate:0 calc(var(--d) * -1)}
+}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .crowd img{animation:crowd-drift linear both;animation-timeline:view()}
+  /* 速さは3種類を 3枚ごとに回す。段は4枚なので、段ごとに並びがずれて
+     となり同士が必ず違う速さになる。同じ段の絵は進み具合が同じなので、
+     画面のまんなかに来たとき足もとがちょうど一本の線にそろい、
+     画面に入るときと出ていくときだけ前後に散る */
+  .crowd img:nth-child(3n+1){--d:var(--d1)}
+  .crowd img:nth-child(3n+2){--d:var(--d2)}
+  .crowd img:nth-child(3n+3){--d:var(--d3)}
+ }
+}
+@media(prefers-reduced-motion:reduce){.crowd img{transition:none;animation:none}}
+/* スマホは特設サイトと同じく4割に落とす。絵が小さいので同じ量だと暴れる。
+   --d3 を下げると、上下の余白も一緒に縮む */
+@media(max-width:860px){.crowd{--d1:11px;--d2:18px;--d3:26px}}
 /* 1180px 以上は段の幅が 1084px で止まるので、高さも止めて4人ずつにそろえる */
 @media(min-width:1180px){.crowd{--fh:278px}}
 .crowd__no{margin-top:clamp(1.6rem,4.5vh,2.4rem);padding-top:.75rem;
