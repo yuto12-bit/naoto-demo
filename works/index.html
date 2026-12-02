@@ -16,24 +16,44 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- /@meta -->
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- Anton はページの組版には使わない。共有ヘッダー（site-header.css）が
+     Anton を指定していて自分では読み込まないので、落とすとこのページだけ
+     ヘッダーが代替書体になる。読み込みだけ残す -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@400&family=Yusei+Magic&display=swap" rel="stylesheet">
 <style>
 /* WORK：仕事を2つ、まとめて見せるページ。
    1点ずつ順に見せるのではなく、ひとつの仕事に属する絵をひとかたまりで置く。
    凝った動きは入れない。開いた瞬間に「何をした人か」が分かることだけを狙う */
-:root{--ink:#14110F;--ink-40:rgba(20,17,15,.4);--ink-20:rgba(20,17,15,.2);--ink-12:rgba(20,17,15,.12);
-  --paper:#E9E8E6;--vermil:#D3381C;
+/* 色は大高成の絵から実際に拾った（絵の画素を数えた結果）。
+   肌の暖色 #fde7c2 系が約55%、焼けた橙 #a93b14／#b6471a が16%、
+   淡い黄緑 #ebfab8 が6%、緑 #89ca89 が3%。
+   もとの灰色の紙 #E9E8E6 と鮮やかな朱 #D3381C は、本人の絵のどこにも無い色だった。
+   弱い文字は opacity で薄めず、この表の色で決める（薄めると紙の地が透けて濁る）*/
+:root{--ink:#1D1714;         /* 墨。黒よりわずかに茶を含ませる */
+  --sub:#6B5A4E;             /* 補足の文字 */
+  --faint:#9A8676;           /* 注記・キャプション */
+  --line:#C9B59B;            /* 罫。12%の灰ではなく紙に合う茶 */
+  --ink-40:rgba(29,23,20,.4);--ink-20:rgba(29,23,20,.2);--ink-12:#DCCBB3;
+  --paper:#F2E7D5;           /* 紙。絵の地の暖色に寄せる */
+  --burnt:#A93B14;           /* 本人が実際に使っている焼けた橙 */
+  --lime:#DCEFA6;--green:#79BC79;
+  --vermil:#A93B14;          /* 旧名。残っている参照を焼けた橙に向ける */
   --im-paper:url("../naoto-assets/tile/paper-white@512w.webp");
   --im-grain:url("../naoto-assets/overlay/photocopy-grain@420w.webp");
   --col:1084px;--pad:clamp(1.3rem,5vw,3rem)}
 *{box-sizing:border-box;margin:0;padding:0}
+/* 見出しと番号はフェルトペンの Yusei Magic。本文は Shippori Mincho。
+   Anton＋広い字間の小さいラテン語ラベルは全部やめた（このページだけで8か所あった）*/
 body{font-family:"Shippori Mincho",serif;color:var(--ink);
-  background:var(--paper) var(--im-paper) repeat;background-size:320px}
+  /* 紙のタイルは白地の画像なので、そのまま敷くと下の暖色を塗りつぶしてしまう。
+     乗算で重ねて、絵から拾った紙の色を透かす */
+  background:var(--paper) var(--im-paper) repeat;background-size:320px;
+  background-blend-mode:multiply}
 html,body{overflow-x:hidden;overflow-x:clip}
 html{scroll-behavior:smooth}
-/* 紙のざらつき。サイト全体で同じ膜をかけている */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95;
-  background:var(--im-grain) repeat;background-size:420px;opacity:.32;mix-blend-mode:multiply}
+/* 粒子の膜（photocopy-grain）はやめた。全面に質感の膜をかけるのは
+   「上品な編集デザイン」の型そのもので、しかも 111KB ある。
+   紙の地色とタイルだけで足りる */
 img{display:block;max-width:100%;height:auto}
 
 /* 区切りの罫は画面の端まで引き、中身だけ 1084px の段にそろえる。
@@ -47,38 +67,38 @@ img{display:block;max-width:100%;height:auto}
 
 /* ===== ページの頭 ===== */
 .lead{padding-block:clamp(2.2rem,7vh,4rem) clamp(2rem,6vh,3.2rem)}
-.lead__k{font-family:Anton,sans-serif;font-size:.7rem;letter-spacing:.34em;color:var(--vermil)}
-.lead h1{font-weight:800;font-size:clamp(1.7rem,5vw,2.9rem);line-height:1.35;margin-top:.75rem}
-.lead__p{margin:1rem 0 0;font-size:clamp(.85rem,1.5vw,.96rem);line-height:2;opacity:.78;max-width:32em}
+/* 「WORK」の小ラベルは消した。見出しの「これまでの仕事」が同じことを言っている */
+.lead h1{font-family:"Yusei Magic",sans-serif;font-weight:400;
+  font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.38;margin-top:0}
+.lead__p{margin:1rem 0 0;font-size:clamp(.88rem,1.5vw,.98rem);line-height:1.95;color:var(--sub);max-width:32em}
 
 /* 目次。このページの中身はこの2つ、と先に言ってしまう */
 .toc{list-style:none;margin-top:clamp(1.7rem,5vh,2.6rem);border-top:1.5px solid var(--ink-20)}
 .toc a{display:flex;align-items:baseline;gap:clamp(.9rem,3vw,2rem);
   padding:clamp(.85rem,2.4vh,1.15rem) 0;border-bottom:1.5px solid var(--ink-12);
   color:inherit;text-decoration:none;transition:color .2s ease}
-.toc__no{font-family:Anton,sans-serif;font-size:.8rem;letter-spacing:.14em;
-  color:var(--vermil);flex:none}
-.toc__t{font-weight:600;font-size:clamp(.98rem,2.1vw,1.18rem);line-height:1.5}
-.toc__t em{display:block;font-style:normal;font-size:.78em;opacity:.62;margin-top:.35em;
-  letter-spacing:.04em}
+.toc__no{font-family:"Yusei Magic",sans-serif;font-size:1.05rem;color:var(--burnt);flex:none}
+.toc__t{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1rem,2.2vw,1.24rem);line-height:1.55}
+.toc__t em{display:block;font-style:normal;font-family:"Shippori Mincho",serif;
+  font-size:.76em;color:var(--sub);margin-top:.4em}
 .toc a:hover,.toc a:focus-visible{color:var(--vermil)}
 
 /* ===== 仕事ひとつ分 ===== */
 .job{padding-block:clamp(2.4rem,7vh,4.4rem) clamp(2.8rem,8vh,5rem);
   border-top:4px solid var(--ink);scroll-margin-top:calc(var(--sh-h,62px) + .5rem)}
-.job__no{font-family:Anton,sans-serif;font-size:clamp(2.1rem,6.5vw,3.4rem);line-height:1;
-  color:var(--vermil);letter-spacing:.02em}
-.job__t{font-weight:800;font-size:clamp(1.3rem,3.6vw,2.1rem);line-height:1.4;margin-top:.45rem}
+.job__no{font-family:"Yusei Magic",sans-serif;font-size:clamp(2.6rem,8vw,4.6rem);line-height:.95;
+  color:var(--burnt)}
+.job__t{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1.45rem,4vw,2.35rem);line-height:1.42;margin-top:.3rem}
 .job__t span{display:block;font-weight:400;font-size:.52em;line-height:1.6;
-  letter-spacing:.06em;opacity:.66;margin-top:.8em}
+  color:var(--sub);margin-top:.8em}
 .job__p{margin-top:clamp(1.1rem,3vh,1.5rem);font-size:clamp(.86rem,1.5vw,.96rem);
   line-height:2.05;max-width:34em}
 .job__meta{margin-top:clamp(1.2rem,3.4vh,1.7rem);display:grid;gap:.5rem;
   font-size:clamp(.73rem,1.3vw,.82rem);line-height:1.7}
 .job__meta>div{display:flex;gap:.9rem}
-.job__meta dt{font-family:Anton,sans-serif;font-weight:400;font-size:.9em;letter-spacing:.12em;
+.job__meta dt{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:.92em;
   color:var(--vermil);min-width:6.6em;flex:none;padding-top:.15em}
-.job__meta dd{opacity:.84}
+.job__meta dd{color:var(--ink)}
 .job__meta a{color:inherit;text-decoration:none;
   border-bottom:1.5px solid var(--vermil);padding-bottom:.1em}
 .job__meta a:hover,.job__meta a:focus-visible{color:var(--vermil)}
@@ -95,41 +115,54 @@ img{display:block;max-width:100%;height:auto}
 
 /* 仕事の顔になる1枚 */
 .kv{margin-top:clamp(1.8rem,5vh,2.8rem)}
-.kv img{width:100%;max-width:900px;margin-inline:auto;
-  border:1px solid var(--ink-12);box-shadow:0 .5rem 1.5rem rgba(20,17,15,.13)}
-.kv figcaption{margin-top:.75rem;font-size:.7rem;letter-spacing:.05em;opacity:.5;text-align:center}
+/* 900px に収めず段いっぱい（1084px）まで使う。元が1180pxなので引き伸ばしにならない。
+   本文と同じ幅のものばかり並ぶと、全部が同じ調子に見える */
+.kv img{width:100%;max-width:none;
+  border:1px solid var(--line);box-shadow:0 .5rem 1.5rem rgba(29,23,20,.13)}
+.kv figcaption{margin-top:.75rem;font-size:.74rem;color:var(--faint);text-align:center}
 
 /* 絵は貼らず、載っている現物へ送る。1点ずつ取材相手の話と組みになっているので、
    切り出して並べると そのつながりが落ちる。番号から各回へ直接飛べるようにする
    （特設サイトは ?episode=7〜20 が大高成の担当。連番14回）*/
+/* 本文の右が丸ごと空いていたので、1000px 以上では番号を右に置いて
+   ひとかたまりに見せる。縦に積むだけだと右半分が死ぬ */
 .go{margin-top:clamp(2rem,5.5vh,3rem);padding-top:clamp(1.6rem,4vh,2.2rem);
-  border-top:1.5px solid var(--ink-12)}
-.go__p{margin:0;font-size:clamp(.85rem,1.5vw,.96rem);line-height:2;opacity:.78;max-width:32em}
+  border-top:1.5px solid var(--line)}
+@media(min-width:1000px){
+  .go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:clamp(2rem,5vw,4rem);align-items:start}
+  .go__p{grid-column:1}
+  .go__a{grid-column:1}
+  .go__k{grid-column:2;grid-row:1;margin-top:0}
+  .go__list{grid-column:2;grid-row:2;margin-top:clamp(.9rem,2.5vh,1.3rem);align-self:start}
+}
+.go__p{margin:0;font-size:clamp(.88rem,1.5vw,.98rem);line-height:1.95;color:var(--sub);max-width:32em}
 .go__a{margin:clamp(1.2rem,3vh,1.8rem) 0 0}
 .go__a a{display:inline-flex;align-items:center;gap:.7em;
   padding:.85em 1.5em;background:var(--vermil);color:var(--paper);
-  font-family:Anton,sans-serif;font-size:.72rem;letter-spacing:.14em;
+  font-family:"Yusei Magic",sans-serif;font-size:.95rem;
   text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
 /* 矢印は文字そのものを書く。CSS のエスケープ（u+2192）は、生成に使う
    ヒアドキュメントがバックスラッシュを1つに潰すと JS の8進エスケープに
    化けて制御文字が入る（実際に 0x11 が混入した）*/
 .go__a a::after{content:"→";font-size:1.1em;line-height:1}
-.go__a a:hover{transform:translateY(-2px);box-shadow:0 .5rem 1.1rem rgba(211,56,28,.3)}
+.go__a a:hover{transform:translateY(-2px);box-shadow:0 .5rem 1.1rem rgba(169,59,20,.32)}
 .go__a a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.go__a a{transition:none}}
-.go__k{margin:clamp(1.8rem,4.5vh,2.4rem) 0 0;font-family:Anton,sans-serif;
-  font-size:.58rem;letter-spacing:.2em;color:var(--vermil)}
+.go__k{margin:clamp(1.8rem,4.5vh,2.4rem) 0 0;font-family:"Yusei Magic",sans-serif;
+  font-size:.95rem;color:var(--burnt)}
 .go__k span{display:block;margin-top:.5em;font-family:"Shippori Mincho",serif;
-  font-size:.74rem;letter-spacing:.02em;color:var(--ink);opacity:.55}
+  font-size:.8rem;color:var(--sub)}
 /* 番号は押せることが分かる形にする。細い字のままだと指標に見えない */
 .go__list{margin:clamp(.9rem,2.5vh,1.3rem) 0 0;padding:0;list-style:none;
   display:flex;flex-wrap:wrap;gap:.5rem}
-.go__list a{display:block;padding:.5em .85em;
-  border:1px solid var(--ink-12);border-radius:2px;
-  font-family:Anton,sans-serif;font-size:.68rem;letter-spacing:.1em;
+/* 地は本人の絵から拾った淡い黄緑。このページで唯一の彩り */
+.go__list a{display:block;padding:.5em .9em;
+  background:var(--lime);border:1px solid var(--green);border-radius:2px;
+  font-family:"Yusei Magic",sans-serif;font-size:.85rem;
   color:var(--ink);text-decoration:none;
   transition:background .2s ease,border-color .2s ease,color .2s ease}
-.go__list a:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.go__list a:hover{background:var(--green);border-color:var(--ink);color:var(--ink)}
 .go__list a:focus-visible{outline:2px solid var(--vermil);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.go__list a{transition:none}}
 
@@ -150,13 +183,13 @@ img{display:block;max-width:100%;height:auto}
 }
 .flow figure{margin:0;position:relative}
 .flow figcaption{margin-top:.6rem;display:flex;align-items:baseline;gap:.45rem}
-.flow figcaption b{font-family:Anton,sans-serif;font-weight:400;font-size:.58rem;
+.flow figcaption b{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:.8rem;
   letter-spacing:.14em;color:var(--vermil);flex:none}
-.flow figcaption span{font-size:.74rem;opacity:.62}
+.flow figcaption span{font-size:.78rem;color:var(--sub)}
 /* 順番の矢印。節と節のあいだ（gap）のまんなかに置く */
 .flow figure+figure::before{content:"→";position:absolute;z-index:1;top:40%;
   left:calc(clamp(.7rem,1.8vw,1.3rem) / -2);transform:translate(-50%,-50%);
-  font-size:.78rem;opacity:.42}
+  font-size:.78rem;color:var(--faint)}
 @media(max-width:860px){
   .vii{grid-template-columns:1fr;gap:clamp(1.6rem,4vh,2.4rem)}
   .vii__poster img{max-width:420px;margin-inline:auto}
@@ -174,9 +207,9 @@ img{display:block;max-width:100%;height:auto}
 /* ===== 個人作品。下に小さく、名前も説明も付けない ===== */
 .pv{padding-block:clamp(2.4rem,7vh,4.2rem) clamp(2.4rem,7vh,4rem);border-top:4px solid var(--ink)}
 .pv__h{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
-.pv__h h2{font-weight:800;font-size:clamp(1rem,2.2vw,1.26rem)}
-.pv__h .en{font-family:Anton,sans-serif;font-size:.6rem;letter-spacing:.28em;color:var(--vermil)}
-.pv__p{margin:.85rem 0 0;font-size:.8rem;line-height:1.95;opacity:.6;max-width:28em}
+.pv__h h2{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1.08rem,2.3vw,1.36rem)}
+/* 「PERSONAL」も消した。見出しの「個人作品」で足りる */
+.pv__p{margin:.85rem 0 0;font-size:.84rem;line-height:1.95;color:var(--sub);max-width:28em}
 /* 机に並べた紙のように、1枚ずつ傾けて置く。傾きと高さのずれは
    マークアップ側の style="--r:…;--y:…" で与えている。
    紙の縁をつけるのは、地色のちがう絵（白地のGIFなど）が浮かないようにするため */
@@ -196,16 +229,16 @@ img{display:block;max-width:100%;height:auto}
   padding:clamp(3rem,9vh,5rem) var(--pad)}
 .next a{display:flex;align-items:center;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;
   max-width:var(--col);margin-inline:auto;color:inherit;text-decoration:none}
-.next__jp{font-weight:800;font-size:clamp(1.2rem,3.6vw,2.4rem);line-height:1.35}
-.next__en{display:block;font-family:Anton,sans-serif;font-size:.66rem;letter-spacing:.3em;
-  color:var(--vermil);margin-top:.8em}
+.next__jp{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1.3rem,3.8vw,2.6rem);line-height:1.35}
+/* 「FAQ」の小ラベルも消した。「ご依頼について」で足りる */
+.next__en{display:none}
 .next__arw{width:clamp(48px,7vw,92px);height:auto;flex:none;
   transition:transform .5s cubic-bezier(.2,.7,.25,1)}
 .next a:hover .next__arw{transform:translateX(14px)}
 
 .foot{position:relative;z-index:2;border-top:2px solid var(--ink-12);
   padding:clamp(1.4rem,4vh,2.4rem) var(--pad) clamp(2.4rem,6vh,4rem);
-  font-family:Anton,sans-serif;font-size:.6rem;letter-spacing:.2em;opacity:.55}
+  font-family:"Yusei Magic",sans-serif;font-size:.78rem;color:var(--sub)}
 .foot__in{max-width:var(--col);margin-inline:auto;
   display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .foot nav{display:flex;gap:1.4rem}
@@ -230,7 +263,7 @@ img{display:block;max-width:100%;height:auto}
 <main>
 
 <section class="lead col">
-  <p class="lead__k">WORK</p>
+  
   <h1>これまでの仕事</h1>
   <p class="lead__p">人を描く仕事をしています。2026年に手がけた2件を、どんな現場で、何を納めたのかが分かるようにまとめました。</p>
   <ol class="toc">
@@ -246,11 +279,11 @@ img{display:block;max-width:100%;height:auto}
     <h2 class="job__t" id="niko-t">niko and &hellip;<span>であうにあう 2026 Autumn &amp; Winter／キャンペーンイラスト</span></h2>
     <p class="job__p">博報堂Gravityが手掛ける「niko and …」のキャンペーン「であうにあう 2026 Autumn &amp; Winter」にて、14名分の人物イラストを制作。キャンペーン特設サイトに掲載されました。</p>
     <dl class="job__meta">
-      <div><dt>Client</dt><dd>niko and &hellip;</dd></div>
-      <div><dt>Agency</dt><dd>博報堂Gravity</dd></div>
-      <div><dt>Illustration</dt><dd>NAOTO OTAKA</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Published</dt><dd><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">キャンペーン特設サイト</a></dd></div>
+      <div><dt>クライアント</dt><dd>niko and &hellip;</dd></div>
+      <div><dt>代理店</dt><dd>博報堂Gravity</dd></div>
+      <div><dt>イラスト</dt><dd>NAOTO OTAKA</dd></div>
+      <div><dt>制作年</dt><dd>2026</dd></div>
+      <div><dt>掲載</dt><dd><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">キャンペーン特設サイト</a></dd></div>
     </dl>
   </div>
 
@@ -266,7 +299,7 @@ img{display:block;max-width:100%;height:auto}
     <p class="go__p">イラストは1点ずつ、取材を受けたご本人の話と組みで掲載されています。
       絵だけ切り出すと そのつながりが落ちるので、現物をご覧ください。</p>
     <p class="go__a"><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイトで見る</a></p>
-    <p class="go__k">EPISODE NO.<span>大高成が担当した14回。番号から各回へ飛べます</span></p>
+    <p class="go__k">掲載された回<span>大高成が担当した14回。番号から各回へ飛べます</span></p>
     <ol class="go__list">
       <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener">0019</a></li>
       <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=8" target="_blank" rel="noopener">0117</a></li>
@@ -293,10 +326,10 @@ img{display:block;max-width:100%;height:auto}
     <h2 class="job__t" id="vii-t">MAISON DE VII. &times; NAOTO OTAKA<span>東京・代官山／ライブスケッチ</span></h2>
     <p class="job__p">東京・代官山のヴィンテージショップにて、来場者をその場で描くライブスケッチを実施。人物それぞれのファッションや個性を捉え、目の前で一枚のイラストに仕上げました。</p>
     <dl class="job__meta">
-      <div><dt>Venue</dt><dd>MAISON DE VII.（東京都渋谷区猿楽町）</dd></div>
-      <div><dt>Date</dt><dd>2026.09.26</dd></div>
-      <div><dt>Drawing</dt><dd>NAOTO OTAKA</dd></div>
-      <div><dt>Format</dt><dd>来場者のライブスケッチ（その場でお渡し）</dd></div>
+      <div><dt>会場</dt><dd>MAISON DE VII.（東京都渋谷区猿楽町）</dd></div>
+      <div><dt>日付</dt><dd>2026.09.26</dd></div>
+      <div><dt>作画</dt><dd>NAOTO OTAKA</dd></div>
+      <div><dt>かたち</dt><dd>来場者のライブスケッチ（その場でお渡し）</dd></div>
     </dl>
   </div>
 
@@ -335,7 +368,7 @@ img{display:block;max-width:100%;height:auto}
 
 
 <section class="pv col" aria-labelledby="pv-t">
-  <div class="pv__h"><h2 id="pv-t">個人作品</h2><span class="en">PERSONAL</span></div>
+  <div class="pv__h"><h2 id="pv-t">個人作品</h2></div>
   <p class="pv__p">仕事のあいまに描いているもの。線と色の手ざわりを見ていただくために、数点だけ置いています。</p>
   <div class="pv__row">
     <img src="../naoto-works/work/pv-scotland@420w.webp"
@@ -364,7 +397,7 @@ img{display:block;max-width:100%;height:auto}
 
 <section class="next">
   <a href="../faq/">
-    <span><span class="next__jp">ご依頼について</span><span class="next__en">FAQ</span></span>
+    <span><span class="next__jp">ご依頼について</span></span>
     <svg class="next__arw" viewBox="0 0 600 200" aria-hidden="true">
       <path d="M0 66h380V0l220 100-220 100v-66H0z" fill="currentColor"/></svg>
   </a>
