@@ -94,7 +94,20 @@ img{display:block;max-width:100%;height:auto}
 }
 
 /* 仕事の顔になる1枚 */
-.kv{margin-top:clamp(1.8rem,5vh,2.8rem)}
+/* キービジュアルは画面に入ったところで止め、イラストがその上を通り過ぎる。
+   「このキャンペーンのために描いた絵」だと、並びそのもので分かるようにする。
+   止めるのは .stage（KV＋イラスト）の中だけ。イラストが終わると一緒に流れる。
+   sticky は親のどこかに overflow:hidden があると効かないので、
+   効いているかは必ず測って確かめること */
+.stage{position:relative}
+.kv{margin-top:clamp(1.8rem,5vh,2.8rem);
+  position:sticky;top:calc(var(--sh-h) + clamp(.8rem,2.5vh,1.6rem));
+  z-index:1}
+/* 手前を通すのはイラストだけ。ILLUSTRATIONS の見出しと罫は写真の後ろに回す
+   （手前だと、細い罫がモデルの顔を横切ってしまう）*/
+.crowd{position:relative;z-index:2}
+.crowd__k{position:relative;z-index:0}
+@media(prefers-reduced-motion:reduce){.kv{position:static}}
 .kv img{width:100%;max-width:900px;margin-inline:auto;
   border:1px solid var(--ink-12);box-shadow:0 .5rem 1.5rem rgba(20,17,15,.13)}
 .kv figcaption{margin-top:.75rem;font-size:.7rem;letter-spacing:.05em;opacity:.5;text-align:center}
@@ -313,6 +326,7 @@ img{display:block;max-width:100%;height:auto}
     </dl>
   </div>
 
+  <div class="stage">
   <figure class="kv">
     <img src="../naoto-works/work/niko-kv@1180w.webp"
          srcset="../naoto-works/work/niko-kv@590w.webp 590w, ../naoto-works/work/niko-kv@1180w.webp 1180w"
@@ -335,6 +349,7 @@ img{display:block;max-width:100%;height:auto}
     <img src="../naoto-works/work/niko-fig-0221@377w.webp" srcset="../naoto-works/work/niko-fig-0221@377w.webp 377w, ../naoto-works/work/niko-fig-0221@271w.webp 271w, ../naoto-works/work/niko-fig-0221@196w.webp 196w, ../naoto-works/work/niko-fig-0221@139w.webp 139w" sizes="(min-width:1180px) 189px, (min-width:861px) 13.2vw, 126px" width="915" height="1135" alt="下駄をはいて歩く人物イラスト" style="--t:0.78;--d:var(--d3);--gr:37;--gs:8;--c:2;--s:3;--mc:3;--z:3" loading="lazy" decoding="async">
     <img src="../naoto-works/work/niko-fig-0256@415w.webp" srcset="../naoto-works/work/niko-fig-0256@415w.webp 415w, ../naoto-works/work/niko-fig-0256@299w.webp 299w, ../naoto-works/work/niko-fig-0256@216w.webp 216w, ../naoto-works/work/niko-fig-0256@154w.webp 154w" sizes="(min-width:1180px) 207px, (min-width:861px) 14.5vw, 138px" width="855" height="1155" alt="スティックを両手に持つ人物イラスト" style="--t:0.933;--d:var(--d2);--gr:38;--gs:9;--c:8;--s:3;--mc:1;--z:2" loading="lazy" decoding="async">
     <img src="../naoto-works/work/niko-fig-0382@347w.webp" srcset="../naoto-works/work/niko-fig-0382@347w.webp 347w, ../naoto-works/work/niko-fig-0382@250w.webp 250w, ../naoto-works/work/niko-fig-0382@180w.webp 180w, ../naoto-works/work/niko-fig-0382@128w.webp 128w" sizes="(min-width:1180px) 174px, (min-width:861px) 12.1vw, 116px" width="802" height="1169" alt="のれんの前に立つ人物イラスト" style="--t:0.843;--d:var(--d3);--gr:41;--gs:8;--c:3;--s:2;--mc:4;--z:3" loading="lazy" decoding="async">
+  </div>
   </div>
   <p class="crowd__no">EPISODE NO. 0019 / 0117 / 0175 / 0214 / 0221 / 0247 /
     0256 / 0382 / 0441 / 0535 / 0554 / 0803</p>
