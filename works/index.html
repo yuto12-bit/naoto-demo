@@ -76,7 +76,7 @@ img{display:block;max-width:100%;height:auto}
 /* ===== 額装 =====
    「ただ載せているだけ」に見えるのをやめる。枠は box-shadow の輪で描く。
    border や outline と違って box-shadow は箱の外側に出るので、
-   枠の太さが段組みの計算に一切入らない（下の .prints の比が崩れない）。
+   枠の太さが段組みの計算に一切入らない（中身の幅や比が崩れない）。
    マットは % で取る。px で取ると、画面幅によって額の見え方が変わる */
 .fr{display:block;background:var(--mat);padding:3.2%;
   box-shadow:0 0 0 3px var(--frame),0 .55rem 1.4rem rgba(29,23,20,.3);
@@ -159,6 +159,14 @@ img{display:block;max-width:100%;height:auto}
   .fan__c:nth-child(3){width:84%;margin-left:-22%}
   .fan__c:nth-child(4){width:30%;margin-left:-22%;rotate:2.5deg;margin-top:1.4%}
 }
+/* 束の絵は、しばらく見ていると次の絵に入れ替わる（下の script）。
+   入れ替えは「同じ枠の上に、次の絵をうっすら重ねる」だけにすること。
+   先に消してから出すと、一瞬だけ枠の中が白く抜ける。
+   重ねる側は position:absolute なので、入れ替えで段組みは一切動かない */
+.fan__v{display:block;position:relative}
+.fan__x{position:absolute;inset:0;width:100%;height:100%;
+  opacity:0;transition:opacity .7s ease}
+.fan__x.is-in{opacity:1}
 @media(prefers-reduced-motion:reduce){.fan__c{transition:none}}
 
 /* ===== 絵のあとに来る言葉 ===== */
@@ -300,28 +308,31 @@ img{display:block;max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   .eps a,.eps a::after{transition:none}}
 
-/* ===== 代官山：その日の記録3枚。額に入れて置く =====
-   ポスターは上の壁に移した。ここに残るのは その日を裏づける写真だけ。
-   3枚とも同じタテ長（1100×1467）なので、左の1枚の高さと
-   右の2枚＋隙間の高さが そろう比を解いて列幅を決める。
-   額のマットを % で、隙間も % で取ると、この比は画面幅によらず成り立つ
-   （px の枠を混ぜると幅ごとに崩れる。だから枠は box-shadow で描いている）。
-   マット3.2%、隙間2% のとき 左:右 = 2.047:1 */
-/* 幅を決める箱と、段そろえ（.col）の箱を分ける。
-   .col は左右に大きな padding を持っているので、同じ要素に max-width を
-   かけると「padding込みの幅」が頭打ちになって、中身だけが潰れる。
-   720px にしたら写真が241pxになった。実際そうなった */
-.prints{margin-top:clamp(1.1rem,3vh,1.7rem)}
-.prints__in{width:min(100%,660px);
-  display:grid;grid-template-columns:2.047fr 1fr;gap:2%;align-content:start}
-.prints__i{margin:0}
-.prints__i:nth-child(1){grid-column:1;grid-row:1 / span 2}
-.prints__i:nth-child(2){grid-column:2;grid-row:1}
-.prints__i:nth-child(3){grid-column:2;grid-row:2}
-/* 右の2枚を1度ほど傾けていたが、額に入れたあとだと「歪んでいる」としか
-   見えなかった（枠が直線なので、ごく浅い傾きでも狂いとして目に付く）。
-   傾けるのはやめて、3枚ともまっすぐ・左右の端をそろえる。
-   「重ねて散らす」のは上の束（.fan）だけに残す */
+/* ===== 代官山：その日の記録3枚。1枚ずつ画面いっぱいに出す =====
+   上のポスターと同じ「1枚＝1画面」にそろえる。小さく3枚並べるのをやめて、
+   3枚を同じ場所に重ね、スクロールの進みに合わせて
+   2枚目・3枚目をうっすら重ねていく。
+   順は「描いている → 仕上がった一枚 → 受け取った人」。その日の順でもある。
+
+   重ねる側だけを透かすこと。2枚を半分ずつにすると、
+   入れ替わる一瞬だけ後ろの壁（濃い色）が透けて絵が濁る。
+   下の1枚は出したままなので、どの瞬間も絵が途切れない。
+
+   view() に未対応のブラウザと、動きを減らす設定のときは、
+   重ねずに縦に3枚並ぶ（この @supports の外が、そのときの並び）*/
+.reel{--reelw:min(92vw,540px,calc(72vh - 90px));background:var(--stage)}
+.reel__stick{display:grid;justify-items:center;gap:clamp(1rem,2.6vh,1.6rem);
+  /* 掛かっている間はヘッダーが上に重なるので、その高さを内側に取る */
+  padding-block:calc(var(--sh-h) + clamp(.8rem,2vh,1.4rem)) clamp(1.4rem,3vh,2.2rem)}
+.reel__stack{display:grid;gap:clamp(1.4rem,4vh,2.6rem);justify-items:center}
+.reel__i{position:relative;margin:0;width:var(--reelw)}
+/* 壁が濃いので額の影も濃くする。紙の上と同じ影だと、壁から浮かない */
+.reel__i .fr{box-shadow:0 0 0 3px var(--frame),0 1rem 2.6rem rgba(0,0,0,.55)}
+/* 何枚目を見ているかの印。掛け替わっている最中だと分かればよいので
+   文字は使わない（読み上げからも外す）*/
+.reel__dots{display:none;list-style:none;margin:0;padding:0;gap:.5rem}
+.reel__dots li{width:7px;height:7px;border-radius:50%;
+  background:rgba(239,227,206,.26)}
 
 /* ===== 個人作品。下に小さく、1点ずつの説明は付けない ===== */
 /* なおとさんの指定は「個人作品は下に小さく、キャプションなし」。
@@ -381,6 +392,20 @@ img{display:block;max-width:100%;height:auto}
    ここは読み込み時に1回だけ、真ん中から外へ順に配る。
    使うのは scale と opacity だけ。translate はめくる動きに空けておく */
 @keyframes deal{from{opacity:.3;scale:.93}to{opacity:1;scale:1}}
+
+/* 代官山の3枚。数字はスクロールの進み（下の .reel の説明を参照）。
+   35→45% で2枚目、55→65% で3枚目が重なる。
+   止まっている区間（0〜35／45〜55／65〜100）を必ず挟むこと。
+   挟まないと「ずっと何かが薄く動いている画面」になって、1枚も見られない */
+@keyframes ph2{0%,35%{opacity:0}45%,100%{opacity:1}}
+@keyframes ph3{0%,55%{opacity:0}65%,100%{opacity:1}}
+@keyframes dot-a{0%,35%{background-color:rgba(239,227,206,.92)}
+                 45%,100%{background-color:rgba(239,227,206,.26)}}
+@keyframes dot-b{0%,35%{background-color:rgba(239,227,206,.26)}
+                 45%,55%{background-color:rgba(239,227,206,.92)}
+                 65%,100%{background-color:rgba(239,227,206,.26)}}
+@keyframes dot-c{0%,55%{background-color:rgba(239,227,206,.26)}
+                 65%,100%{background-color:rgba(239,227,206,.92)}}
 @media(prefers-reduced-motion:no-preference){
   .fan__c{animation:deal .55s cubic-bezier(.2,.75,.25,1) both}
   .fan__c:nth-child(3){animation-delay:0s}
@@ -402,15 +427,40 @@ img{display:block;max-width:100%;height:auto}
        後から上書きしてしまい、スクロールでは動かないので動きが消える */
     /* 動かすのは壁の中の絵。壁そのものを動かすと、画面幅いっぱいの色が
        上下にずれて 地の紙が見えてしまう */
-    .stage--vii .stage__img,.prints__i,.pv__i{
+    .stage--vii .stage__img,.pv__i{
       animation:lift-2 linear both;animation-timeline:view();
       animation-range:entry 0% entry 100%}
     /* 持ち上がる距離を変えると奥行きが出る。ポスターは本人がデザインした
-       物なので いちばん動かさない。写真は裏づけの資料なので大きく動かす。
+       物なので いちばん動かさない。
        額そのものは動かさない（.fr の translate はホバーで使う）*/
     .stage--vii .stage__img{animation-name:lift-1}
-    .prints__i:nth-child(2),.prints__i:nth-child(3){animation-name:lift-3}
     .pv__i:nth-child(even){animation-name:lift-3}
+
+    /* ===== 代官山の3枚を1画面に重ねる =====
+       高さ300vh の入れ物を置いて、中の1画面ぶんを掛けたまま（sticky）にする。
+       進み具合は入れ物自身の view() から取る。
+       画面の高さ100vh に対して入れ物が300vh なので、
+       cover の全長は 400vh、掛かっている区間は 25%〜75%。
+       絵が入れ替わるのは その内側（35→45％ と 55→65％）に置くこと。
+       外に出すと、まだ動いている途中で壁ごと流れていく。
+       100svh で取るのは、スマホで上のバーが出ているときに
+       額が画面から はみ出さないようにするため */
+    .reel{--reelw:min(92vw,540px,calc(72svh - 90px));
+      height:300vh;view-timeline:--reel block}
+    .reel__stick{position:sticky;top:0;height:100svh;align-content:center}
+    /* スマホは指でスクロールする量が増えるので、掛けている長さを詰める。
+       入れ物の高さ H に対して、掛かっている区間は H/(H+100) まで。
+       260vh なら 27.8%〜72.2% で、入れ替えの 35〜65% はまだ内側 */
+    @media(max-width:700px){.reel{height:260vh}}
+    .reel__i{grid-area:1/1}
+    /* 画面ではなく、入れ物（.reel）の進み具合を時計にする。
+       1枚目は動かさない。ずっと出したままの土台 */
+    .reel__i:nth-child(2){z-index:2;animation:ph2 linear both;animation-timeline:--reel}
+    .reel__i:nth-child(3){z-index:3;animation:ph3 linear both;animation-timeline:--reel}
+    .reel__dots{display:flex}
+    .reel__dots li{animation:dot-a linear both;animation-timeline:--reel}
+    .reel__dots li:nth-child(2){animation-name:dot-b}
+    .reel__dots li:nth-child(3){animation-name:dot-c}
     /* スマホの個人作品は横に流す帯になる。帯そのものがスクロールの入れ物に
        なるので、中の view() は 画面ではなく その帯を基準にしてしまい、
        いつも「全部入っている」状態になって動かない。帯ごと持ち上げる */
@@ -470,38 +520,140 @@ img{display:block;max-width:100%;height:auto}
     </div>
     <!-- 並びは束の形で決まっている。真ん中（3番目）がいちばん大きいので、
          人数が多くて密度のある回を置く。両端は狭い画面では隠すので
-         lazy を付ける（display:none でも lazy が無いと落ちてくる）-->
+         lazy を付ける（display:none でも lazy が無いと落ちてくる）。
+
+         data-rot は、その枠が順に出す「次の絵」。
+         ［ファイル名, 回の番号, 回の題, 絵の説明］で、
+         入れ替わるときに 絵・行き先・読み上げの3つを一緒に差し替える。
+         絵だけ替えて href を残すと、別の回の絵を押したのに
+         前の回が開く。必ず4つ揃えること。
+         枠ごとに要る幅が違う（端380／中500／真ん中620）ので、
+         次の絵も その枠の幅で焼いてある。sizes は枠に付いたまま動かさない。
+         5枠 × それぞれ2〜3点 ＝ 担当した14回ぶん全部が、順に出る -->
     <div class="fan">
-      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=10" target="_blank" rel="noopener" aria-label="「便利よりも不便」の回を特設サイトで開きます（別のタブ）">
-        <img src="../naoto-works/work/niko-card-0214@380w.webp"
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=10" target="_blank" rel="noopener" aria-label="「便利よりも不便」の回を特設サイトで開きます（別のタブ）"
+         data-rot='[["niko-card-0175",9,"閉ざされた道で開いた小説","電車の座席の前で、本を開いて立つ人のイラスト"],["niko-card-0382",14,"私の名前は蕎麦屋さん","のれんの下で、エプロンをつけて立つ人のイラスト"]]'>
+        <span class="fan__v"><img src="../naoto-works/work/niko-card-0214@380w.webp"
              srcset="../naoto-works/work/niko-card-0214@380w.webp 380w, ../naoto-works/work/niko-card-0214@760w.webp 760w"
              sizes="min(328px, 23vw)" width="380" height="380"
-             alt="ネコの耳をつけた2人がピースをしているイラスト" loading="lazy" decoding="async"></a>
-      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=19" target="_blank" rel="noopener" aria-label="「大人になんてなってなかった」の回を特設サイトで開きます（別のタブ）">
-        <img src="../naoto-works/work/niko-card-1156@500w.webp"
+             alt="ネコの耳をつけた2人がピースをしているイラスト" loading="lazy" decoding="async"></span></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=19" target="_blank" rel="noopener" aria-label="「大人になんてなってなかった」の回を特設サイトで開きます（別のタブ）"
+         data-rot='[["niko-card-0117",8,"花に出会ったのは親と離れてからだった。","オレンジの花のそばに立つ人。頭の上に別の人の顔が浮かんでいるイラスト"],["niko-card-0247",12,"コンプレックスとチャームポイント","ボーダーの服の人が自分の口もとを指さし、横にハートが浮かぶイラスト"]]'>
+        <span class="fan__v"><img src="../naoto-works/work/niko-card-1156@500w.webp"
              srcset="../naoto-works/work/niko-card-1156@340w.webp 340w, ../naoto-works/work/niko-card-1156@500w.webp 500w, ../naoto-works/work/niko-card-1156@1000w.webp 1000w"
              sizes="(max-width:700px) 27vw, min(442px, 31vw)" width="500" height="500"
-             alt="向かいあう2人。ひとりが赤いハートを掲げているイラスト" decoding="async"></a>
-      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener" aria-label="「家族の個性は6人」の回を特設サイトで開きます（別のタブ）">
-        <img src="../naoto-works/work/niko-card-0019@620w.webp"
+             alt="向かいあう2人。ひとりが赤いハートを掲げているイラスト" decoding="async"></span></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener" aria-label="「家族の個性は6人」の回を特設サイトで開きます（別のタブ）"
+         data-rot='[["niko-card-0554",17,"いつも支えてくれたのは、いつものおじさんだった。","たくさんの自転車の前で、帽子をかぶった人と手を挙げる人が向かいあうイラスト"],["niko-card-0256",13,"心を叩いたのは、言葉じゃなくドラムだった","両手にドラムスティックを掲げる人。そばにマイクと傘とパレットが置かれたイラスト"]]'>
+        <span class="fan__v"><img src="../naoto-works/work/niko-card-0019@620w.webp"
              srcset="../naoto-works/work/niko-card-0019@320w.webp 320w, ../naoto-works/work/niko-card-0019@620w.webp 620w, ../naoto-works/work/niko-card-0019@1174w.webp 1174w"
              sizes="(max-width:700px) 79vw, min(576px, 40vw)" width="620" height="620"
-             alt="6人が肩を寄せあい、ひとりが手を挙げているイラスト" decoding="async"></a>
-      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=15" target="_blank" rel="noopener" aria-label="「出会いを起動した古いゲーム」の回を特設サイトで開きます（別のタブ）">
-        <img src="../naoto-works/work/niko-card-0441@500w.webp"
+             alt="6人が肩を寄せあい、ひとりが手を挙げているイラスト" decoding="async"></span></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=15" target="_blank" rel="noopener" aria-label="「出会いを起動した古いゲーム」の回を特設サイトで開きます（別のタブ）"
+         data-rot='[["niko-card-0803",18,"そっくりは思いこみ","よく似た服装の2人が並んで立っているイラスト"],["niko-card-1539",20,"元カレのロードバイク","黄色い自転車にまたがる人のイラスト"]]'>
+        <span class="fan__v"><img src="../naoto-works/work/niko-card-0441@500w.webp"
              srcset="../naoto-works/work/niko-card-0441@340w.webp 340w, ../naoto-works/work/niko-card-0441@500w.webp 500w, ../naoto-works/work/niko-card-0441@1000w.webp 1000w"
              sizes="(max-width:700px) 27vw, min(442px, 31vw)" width="500" height="500"
-             alt="ミシンと小さなカートリッジを手にした人のイラスト" decoding="async"></a>
-      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=16" target="_blank" rel="noopener" aria-label="「三つ個」の回を特設サイトで開きます（別のタブ）">
-        <img src="../naoto-works/work/niko-card-0535@380w.webp"
+             alt="ミシンと小さなカートリッジを手にした人のイラスト" decoding="async"></span></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=16" target="_blank" rel="noopener" aria-label="「三つ個」の回を特設サイトで開きます（別のタブ）"
+         data-rot='[["niko-card-0221",11,"下駄箱にあった下駄","下駄をはいて歩き、親指を立てている人のイラスト"]]'>
+        <span class="fan__v"><img src="../naoto-works/work/niko-card-0535@380w.webp"
              srcset="../naoto-works/work/niko-card-0535@380w.webp 380w, ../naoto-works/work/niko-card-0535@760w.webp 760w"
              sizes="min(328px, 23vw)" width="380" height="380"
-             alt="3人の後ろに3羽のひよこが並んでいるイラスト" loading="lazy" decoding="async"></a>
+             alt="3人の後ろに3羽のひよこが並んでいるイラスト" loading="lazy" decoding="async"></span></a>
     </div>
     <div class="col">
-      <p class="stage__n">1件目「であうにあう」で描いた14名分から5点。1枚おすと、その回が特設サイトで開きます。</p>
+      <p class="stage__n">1件目「であうにあう」で描いた14名分。1枚おすと、その回が特設サイトで開きます。</p>
     </div>
   </div>
+  <!-- 束の絵を順に入れ替える。
+       ・動きを減らす設定、通信を節約する設定のときは 何もしない（最初の5点のまま）
+       ・束が画面に入っている間だけ動く。裏のタブでは止める
+       ・触れている／キーボードで選んでいる枠は替えない。
+         押そうとしている絵が指の下で別の回に変わるのがいちばん困る
+       ・次の絵は、その時が来てから読む。開いた瞬間の重さは増えない
+       ・絵と href と読み上げは、重ね終わった同じ瞬間に まとめて差し替える -->
+  <script>(function(){
+  var fan=document.querySelector('.fan');
+  if(!fan||!window.matchMedia||!document.querySelector)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cn=navigator.connection;
+  if(cn&&(cn.saveData||/2g$/.test(cn.effectiveType||'')))return;
+  var DIR='../naoto-works/work/',EP='https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=',
+      FADE=700,WAIT=3400,slots=[],timer=null,live=false,hold=false,holdTo=0;
+  [].forEach.call(fan.querySelectorAll('.fan__c'),function(a){
+    var box=a.querySelector('.fan__v'),img=box&&box.querySelector('img'),add;
+    if(!img)return;
+    try{add=JSON.parse(a.getAttribute('data-rot')||'[]')}catch(e){return}
+    if(!add.length)return;
+    var ws=(img.getAttribute('srcset')||'').match(/@\d+w/g),
+        sw=(img.getAttribute('src')||'').match(/@(\d+)w/),
+        nm=(img.getAttribute('src')||'').match(/([^\/]+)@\d+w\.webp$/),
+        ep=(a.getAttribute('href')||'').match(/episode=(\d+)/),
+        ti=(a.getAttribute('aria-label')||'').match(/^「([\s\S]*?)」/);
+    if(!ws||!sw||!nm||!ep||!ti)return;
+    slots.push({a:a,box:box,img:img,i:0,sizes:img.getAttribute('sizes')||'',
+      sw:sw[1],ws:ws.map(function(s){return s.slice(1,-1)}),
+      list:[[nm[1],+ep[1],ti[1],img.getAttribute('alt')]].concat(add)});
+  });
+  if(slots.length<2)return;
+  var seq=[2,0,3,1,4],at=0;
+  function free(){return live&&!document.hidden&&!hold&&Date.now()>=holdTo}
+  function arm(){if(!timer&&live)timer=setTimeout(tick,WAIT)}
+  function off(){if(timer){clearTimeout(timer);timer=null}}
+  function tick(){
+    timer=null;
+    if(!free()){arm();return}
+    for(var n=0;n<seq.length;n++){
+      var s=slots[seq[(at+n)%seq.length]];
+      /* 狭い画面で隠している枠（両端）は飛ばす。読みにも行かない */
+      if(s&&s.a.offsetWidth>0){at=(at+n+1)%seq.length;turn(s);return}
+    }
+    arm();
+  }
+  function turn(s){
+    var e=s.list[(s.i+1)%s.list.length],im=document.createElement('img');
+    im.className='fan__x';im.decoding='async';im.alt=e[3];
+    im.setAttribute('width',s.sw);im.setAttribute('height',s.sw);
+    /* 重ねる側は絶対位置なので、先に入れても段組みは動かない。
+       sizes は srcset より先に入れること（後だと幅を見ずに選ぶ）*/
+    s.box.appendChild(im);
+    im.sizes=s.sizes;
+    im.srcset=s.ws.map(function(w){return DIR+e[0]+'@'+w+'w.webp '+w+'w'}).join(', ');
+    im.src=DIR+e[0]+'@'+s.sw+'w.webp';
+    function bad(){if(im.parentNode)im.parentNode.removeChild(im);arm()}
+    function ok(){
+      if(!im.parentNode)return;
+      requestAnimationFrame(function(){
+        im.className='fan__x is-in';
+        setTimeout(function(){
+          if(!im.parentNode)return;
+          /* ここは1回の処理の中で終わらせること。
+             途中で画面が描かれると、土台が無い一瞬ができる */
+          im.className='';
+          s.box.replaceChild(im,s.img);
+          s.img=im;s.i=(s.i+1)%s.list.length;
+          s.a.href=EP+e[1];
+          s.a.setAttribute('aria-label','「'+e[2]+'」の回を特設サイトで開きます（別のタブ）');
+          arm();
+        },FADE+80);
+      });
+    }
+    if(im.decode){im.decode().then(ok,bad)}else{im.onload=ok;im.onerror=bad}
+  }
+  if(window.IntersectionObserver){
+    new IntersectionObserver(function(es){
+      live=es[0].isIntersecting;if(live){arm()}else{off()}
+    },{threshold:.2}).observe(fan);
+  }else{live=true;arm()}
+  document.addEventListener('visibilitychange',function(){document.hidden?off():arm()});
+  fan.addEventListener('pointerenter',function(){hold=true});
+  fan.addEventListener('pointerleave',function(){hold=false;arm()});
+  fan.addEventListener('focusin',function(){hold=true});
+  fan.addEventListener('focusout',function(){hold=false;arm()});
+  /* 指で触れたときはホバーが残らないので、時間で止める */
+  fan.addEventListener('pointerdown',function(){holdTo=Date.now()+5000});
+  })();</script>
 
   <div class="case__say case__say--niko col">
     <div class="case__txt">
@@ -581,26 +733,34 @@ img{display:block;max-width:100%;height:auto}
       </dl>
     </div>
   </div>
-  <div class="prints col"><div class="prints__in">
-      <figure class="prints__i"><span class="fr">
-        <img src="../naoto-works/work/vii-draw@1100w.webp"
-             srcset="../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
-             sizes="min(407px, 56vw)" width="1100" height="1466"
-             alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
-      </span></figure>
-      <figure class="prints__i"><span class="fr">
-        <img src="../naoto-works/work/vii-piece@1100w.webp"
-             srcset="../naoto-works/work/vii-piece@360w.webp 360w, ../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
-             sizes="min(199px, 27vw)" width="1100" height="1467"
-             alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
-      </span></figure>
-      <figure class="prints__i"><span class="fr">
-        <img src="../naoto-works/work/vii-guest-b@1100w.webp"
-             srcset="../naoto-works/work/vii-guest-b@360w.webp 360w, ../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
-             sizes="min(199px, 27vw)" width="1100" height="1467"
-             alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
-      </span></figure>
-  </div>
+  <!-- その日の記録3枚。1枚ずつ、画面いっぱいの壁に掛ける。
+       3枚は同じ場所に重ねてあり、スクロールの進みで2枚目・3枚目が
+       うっすら重なる（CSS の .reel を参照）。
+       順は その日の順＝描いている／仕上がった一枚／受け取った人 -->
+  <div class="reel" data-sh-dark>
+    <div class="reel__stick">
+      <div class="reel__stack">
+        <figure class="reel__i"><span class="fr">
+          <img src="../naoto-works/work/vii-draw@550w.webp"
+               srcset="../naoto-works/work/vii-draw@360w.webp 360w, ../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@760w.webp 760w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
+               sizes="min(87vw, 506px, calc(68vh - 84px))" width="1100" height="1466"
+               alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
+        </span></figure>
+        <figure class="reel__i"><span class="fr">
+          <img src="../naoto-works/work/vii-piece@550w.webp"
+               srcset="../naoto-works/work/vii-piece@360w.webp 360w, ../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@760w.webp 760w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
+               sizes="min(87vw, 506px, calc(68vh - 84px))" width="1100" height="1467"
+               alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
+        </span></figure>
+        <figure class="reel__i"><span class="fr">
+          <img src="../naoto-works/work/vii-guest-b@550w.webp"
+               srcset="../naoto-works/work/vii-guest-b@360w.webp 360w, ../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@760w.webp 760w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
+               sizes="min(87vw, 506px, calc(68vh - 84px))" width="1100" height="1467"
+               alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
+        </span></figure>
+      </div>
+      <ul class="reel__dots" aria-hidden="true"><li></li><li></li><li></li></ul>
+    </div>
   </div>
 </section>
 
