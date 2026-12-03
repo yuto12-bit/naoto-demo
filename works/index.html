@@ -21,13 +21,14 @@
      ヘッダーが代替書体になる。読み込みだけ残す -->
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho:wght@400&family=Yusei+Magic&display=swap" rel="stylesheet">
 <style>
-/* WORK：仕事を2つ、まとめて見せるページ。
-   1点ずつ順に見せるのではなく、ひとつの仕事に属する絵をひとかたまりで置く。
-   凝った動きは入れない。開いた瞬間に「何をした人か」が分かることだけを狙う */
+/* WORK：仕事を2つ見せるページ。
+   開いた瞬間に出るのは「大高成が描いた絵」でなければならない。
+   前はここが niko and … のキービジュアル（先方が撮ったモデルの写真）で、
+   イラストレーターの実績ページなのに、最初の1画面に本人の線が1本も
+   出てこなかった。描いた絵そのものを、重ねた紙として最初に出す */
 /* 色は大高成の絵から実際に拾った（絵の画素を数えた結果）。
    肌の暖色 #fde7c2 系が約55%、焼けた橙 #a93b14／#b6471a が16%、
    淡い黄緑 #ebfab8 が6%、緑 #89ca89 が3%。
-   もとの灰色の紙 #E9E8E6 と鮮やかな朱 #D3381C は、本人の絵のどこにも無い色だった。
    弱い文字は opacity で薄めず、この表の色で決める（薄めると紙の地が透けて濁る）*/
 :root{--ink:#1D1714;         /* 墨。黒よりわずかに茶を含ませる */
   --sub:#6B5A4E;             /* 補足の文字 */
@@ -39,17 +40,17 @@
   --lime:#DCEFA6;--green:#79BC79;
   --vermil:#A93B14;          /* 旧名。残っている参照を焼けた橙に向ける */
   --wash:#E8D8BD;            /* 押している間の下地。紙より一段濃い */
+  --stage:#17120E;           /* 絵を掛ける壁。白い紙を浮かせるため墨より沈める */
+  --mat:#FAF5EA;             /* 額の中の台紙（マット）*/
+  --frame:#2B231A;           /* 額の枠 */
+  --stage-ink:#EFE3CE;       /* 壁の上に置く文字 */
   /* 外部サイトを開く印（斜め右上の矢印）。色は mask で下地から取るので、
      この中の stroke の色は何でもよい。# は %23 に書き換えること */
   --arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.3 11.7 11.7 4.3M5.6 4.3h6.1v6.1' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --im-paper:url("../naoto-assets/tile/paper-white@512w.webp");
-  /* --im-grain は消した。下のコメントのとおり粒子の膜はやめたのに
-     変数だけ残っていた。なおこの画像（111KB）は共有ヘッダーの
-     ページ切り替えの幕が今も読んでいる。全ページに効く話なので別件 */
   --col:1084px;--pad:clamp(1.3rem,5vw,3rem)}
 *{box-sizing:border-box;margin:0;padding:0}
-/* 見出しと番号はフェルトペンの Yusei Magic。本文は Shippori Mincho。
-   Anton＋広い字間の小さいラテン語ラベルは全部やめた（このページだけで8か所あった）*/
+/* 見出しと番号はフェルトペンの Yusei Magic。本文は Shippori Mincho */
 body{font-family:"Shippori Mincho",serif;color:var(--ink);
   /* 紙のタイルは白地の画像なので、そのまま敷くと下の暖色を塗りつぶしてしまう。
      乗算で重ねて、絵から拾った紙の色を透かす */
@@ -57,77 +58,107 @@ body{font-family:"Shippori Mincho",serif;color:var(--ink);
   background-blend-mode:multiply}
 html,body{overflow-x:hidden;overflow-x:clip}
 html{scroll-behavior:smooth}
-/* 粒子の膜（photocopy-grain）はやめた。全面に質感の膜をかけるのは
-   「上品な編集デザイン」の型そのもので、しかも 111KB ある。
-   紙の地色とタイルだけで足りる */
 img{display:block;max-width:100%;height:auto}
 
 /* 区切りの罫は画面の端まで引き、中身だけ 1084px の段にそろえる。
    段そろえは padding でやること。子に margin-inline:auto を使うと、
-   段より狭い箱（読みやすさのために幅を詰めた本文など）だけが
-   中央に寄って左端がそろわなくなる。
+   段より狭い箱だけが中央に寄って左端がそろわなくなる。
    .col に padding の短縮形を当てると左右の余白が消えるので、
-   節の上下は必ず padding-block で書くこと */
+   節の上下は必ず padding-block で書くこと。
+   壁（.stage）に padding-inline を足すのも同じ理由で駄目。
+   (100% - 1084px)/2 の 100% が変わって、狭い画面だけ左端が二重にずれる */
 .col{padding-inline:max(var(--pad),(100% - var(--col)) / 2)}
 .col>*{max-width:var(--col)}
 
-/* ===== 頭。見出し＋リード＋目次 ではなく、言い切りひとつ =====
-   2件しかないものに目次は要らない。番号を振ると「並んだ項目」に見える。
-   このページが言いたいのは「規模の仕事も、目の前の一人も、どちらもやる」
-   ということなので、それを先に言う */
-/* 頭は短く。ここは実績ではないので、画面を一枚ぶん使わせない。
-   前は文字だけで最初の1画面を使いきっていて、仕事が1件も見えないまま
-   スクロールさせていた。なおとさんの「2件を一目で」と逆のことをしていた。
-   仕事の題（.case__t）より小さくして、主役を譲る */
-.open{padding-block:clamp(1.1rem,3vh,1.8rem) clamp(.8rem,2vh,1.2rem)}
-.open__h{font-family:"Yusei Magic",sans-serif;font-weight:400;
-  font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.7;letter-spacing:.01em}
+/* ===== 額装 =====
+   「ただ載せているだけ」に見えるのをやめる。枠は box-shadow の輪で描く。
+   border や outline と違って box-shadow は箱の外側に出るので、
+   枠の太さが段組みの計算に一切入らない（下の .prints の比が崩れない）。
+   マットは % で取る。px で取ると、画面幅によって額の見え方が変わる */
+.fr{display:block;background:var(--mat);padding:3.2%;
+  box-shadow:0 0 0 3px var(--frame),0 .55rem 1.4rem rgba(29,23,20,.3);
+  transition:translate .3s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease}
+.fr img{width:100%;box-shadow:0 0 0 1px rgba(29,23,20,.16)}
+/* 壁に掛かった額を少し手前に浮かせる。触れる機械だけに出す */
+@media(hover:hover){
+  .fr:hover{translate:0 -6px;
+    box-shadow:0 0 0 3px var(--frame),0 1rem 2.2rem rgba(29,23,20,.38)}
+}
+@media(prefers-reduced-motion:reduce){.fr{transition:none}}
 
-/* ===== 仕事ひとつ分 =====
-   絵を先に、説明をあとに置く。もとは 番号→題→副題→説明→クレジット→絵 の順で、
-   見る人が絵にたどり着くまでに文字を5つ超えなければならなかった */
-/* 帯が節の先頭に来るので、上の余白は取らない。罫のすぐ下から色が始まって、
-   「ここから次の仕事」が一目で分かる */
+/* ===== 仕事ひとつ分 ===== */
+/* 壁が節の先頭に来るので、上の余白は取らない */
 .case{padding-block:0 clamp(2.4rem,8vh,4.6rem)}
 .case+.case{border-top:1.5px solid var(--line)}
-/* 絵は本文の段（1084px）より外へ出す。原寸を超えて引き伸ばさない。
-   画面が原寸より狭いときは端まで届くので、そこで段の囲いが切れる */
-.case__art{margin:0}
 
-/* ===== 帯。仕事ひとつを、画面の端から端まででドンと出す =====
-   引き伸ばしはしない。なおとさんの言う「画質の荒いものがあると企業側の
-   懸念になる」が全部で、niko のキービジュアルは原寸1180px、先方のサイトも
-   動画（1280×854）しか持っていないので、これ以上大きい元は存在しない。
-   そこで 絵の四隅の色を実際に拾って（画素を読んだ：niko #F0F0F0 ／
-   代官山 #181755、四隅も縁の中点も全部同じ色）、同じ色の地を画面幅いっぱいに
-   敷き、絵は原寸までで真ん中に置く。横に同じ色が続くので
-   「画面いっぱいの一枚」に見える。1画素も引き伸ばしていないし、切ってもいない。
-   .case には左右の padding が無いので、この figure はそのまま画面幅になる */
-.band{margin:0;display:flex;justify-content:center;align-items:center;
+/* ===== 壁。仕事ひとつを、画面の端から端まででドンと出す ===== */
+.stage{position:relative;
+  padding-block:clamp(1.2rem,3vh,2.1rem) clamp(1.6rem,3.8vh,2.8rem)}
+/* 1件目は、本人が描いた絵そのものを重ねて出す。
+   地は墨より沈めた色。白い紙がここで初めて「紙」として浮く */
+.stage--niko{background:var(--stage)}
+/* 壁は画面のてっぺんから敷く。共有ヘッダーの空き（.sh-gap）は使わず、
+   同じ高さを壁の中の余白として取る。
+   こうしないと、いちばん上だけヘッダーが紙の上に乗ることになり、
+   data-sh-dark で紙色に反転した文字が紙に沈んで読めなくなる
+   （実際そうなった。紙色の文字が紙色の帯の上に出ていた）*/
+.sh-gap{display:none}
+.stage--niko{padding-top:calc(var(--sh-h) + clamp(1rem,2.6vh,1.9rem))}
+/* 2件目は本人がデザインしたポスター。地の色は絵の縁の画素そのもの
+   （四隅も縁の中点も #181755 で同じだった）。横に同じ色が続くので
+   画面いっぱいの一枚に見える。1画素も引き伸ばしていないし切ってもいない */
+.stage--vii{background:#181755;display:flex;justify-content:center;align-items:center;
   padding-block:clamp(1.9rem,3.6vh,3rem)}
-/* 帯の色は絵の縁の画素そのもの。niko は左の列が平均242、右が240だったので
-   その間を取った（差2／255は目に見えない）。
-   なお元の niko-kv には左端に1列だけ灰色（#979797）が残っていて、
-   帯にしたとたん 縦線として見えた。2列落として焼き直した（1178×769）*/
-.band--niko{background:#F0F0F0}
-.band--vii{background:#181755}
-.band>a{display:block;max-width:100%;line-height:0}
-.band__img{width:auto;height:auto;max-width:100%;border:0;box-shadow:none}
-/* 絵が画面に収まりきるように、高さでも止める。
-   スクロールしないと全体が見えない絵は「一目で」ではない */
-.band--niko .band__img{max-width:1178px;max-height:min(78vh,769px)}
-.band--vii .band__img{max-width:min(92vw,760px);max-height:min(82vh,1497px)}
-/* 帯の上下の余白は、持ち上がる動き（最大29px）が地の外へ出ないための幅でもある。
-   地の色は絵の縁と同じなので、余白があっても境目は見えない */
-.case__art--kv a{transition:opacity .3s ease}
-.case__art--kv a:hover{opacity:.92}
-.case__art--kv a:focus-visible{outline:2px solid var(--burnt);outline-offset:-6px}
-@media(prefers-reduced-motion:reduce){.case__art--kv a{transition:none}}
-/* 絵のあとに来る言葉。段の幅に戻す */
-.case__say{margin-top:clamp(1.3rem,3.4vh,2rem)}
+.stage__img{width:auto;height:auto;max-width:min(92vw,760px);
+  max-height:min(82vh,1497px)}
+/* 壁の上の一行。ページ全体の言い切りをここに置く */
+.stage__h{font-family:"Yusei Magic",sans-serif;font-weight:400;color:var(--stage-ink);
+  font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.7;letter-spacing:.02em}
+.stage__n{margin-top:clamp(.9rem,2.4vh,1.4rem);color:#B7A78F;
+  font-size:clamp(.74rem,1.2vw,.82rem);line-height:1.8}
+
+/* ===== 重ねた紙（めくる） =====
+   14回のうち5点を、配ったカードのように重ねて置く。
+   1枚ずつ切り離して並べると「絵だけ取り出した見本」になってしまうので、
+   束ねたまま出して、1枚ずつ元の回へ送る。
+   幅の計算：26+34+44+34+26=164%。4か所で 16% ずつ食い込ませて 100% に収める。
+   高さは真ん中の正方形そのもの。縦のずらしは margin-top（%は親の横幅に対して）。
+   translate は空けておくこと。重なりを持ち上げる動きに使う */
+.fan{width:min(96vw,1380px,calc(220vh - 480px));
+  margin:clamp(.9rem,2.2vh,1.5rem) auto 0;
+  display:flex;justify-content:center;align-items:flex-start}
+.fan__c{display:block;flex:none;position:relative;background:#fff;padding:1.15%;
+  box-shadow:0 .9rem 2.2rem rgba(0,0,0,.5);
+  transition:translate .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease}
+.fan__c img{width:100%}
+.fan__c:nth-child(1){width:26%;rotate:-7deg;margin-top:2.2%;z-index:1}
+.fan__c:nth-child(2){width:34%;margin-left:-16%;rotate:-3.6deg;margin-top:.7%;z-index:2}
+.fan__c:nth-child(3){width:44%;margin-left:-16%;z-index:3}
+.fan__c:nth-child(4){width:34%;margin-left:-16%;rotate:3.6deg;margin-top:.7%;z-index:2}
+.fan__c:nth-child(5){width:26%;margin-left:-16%;rotate:7deg;margin-top:2.2%;z-index:1}
+/* めくる。触れた1枚が手前に出て、下の紙から浮く */
+@media(hover:hover){
+  .fan__c:hover{translate:0 -1.8rem;z-index:6;
+    box-shadow:0 1.6rem 3.2rem rgba(0,0,0,.6)}
+}
+.fan__c:active{translate:0 -1rem;z-index:6}
+.fan__c:focus-visible{outline:3px solid var(--burnt);outline-offset:5px;z-index:7}
+/* スマホは3枚。両端は後ろから少し覗くだけにして、真ん中を大きく取る。
+   30+84+30=144%、2か所で 22% ずつ。傾きも浅くする
+   （深く倒すと画面の外へ角が出る。96vw の余り8pxに収まる範囲で決めた）*/
+@media(max-width:700px){
+  .fan__c:nth-child(1),.fan__c:nth-child(5){display:none}
+  .fan__c:nth-child(2){width:30%;margin-left:0;rotate:-2.5deg;margin-top:1.4%}
+  .fan__c:nth-child(3){width:84%;margin-left:-22%}
+  .fan__c:nth-child(4){width:30%;margin-left:-22%;rotate:2.5deg;margin-top:1.4%}
+}
+@media(prefers-reduced-motion:reduce){.fan__c{transition:none}}
+
+/* ===== 絵のあとに来る言葉 ===== */
+.case__say{margin-top:clamp(1.3rem,3.4vh,2rem);display:grid;
+  gap:clamp(1.3rem,3vw,2.6rem)}
 /* 先方の名前を大きく出す。ディレクターが見るのは一瞬なので、
-   「どこの仕事か」が離れていても読めることを優先した。
-   前は本文より一回り大きいだけで、絵の説明書きに見えていた */
+   「どこの仕事か」が離れていても読めることを優先した */
 .case__t{font-family:"Yusei Magic",sans-serif;font-weight:400;
   font-size:clamp(1.65rem,4.4vw,2.9rem);line-height:1.32;letter-spacing:.005em}
 .case__p{margin-top:clamp(.8rem,2.2vh,1.1rem);color:var(--sub);
@@ -140,22 +171,40 @@ img{display:block;max-width:100%;height:auto}
 .case__p a:hover{background-size:100% .5em}
 .case__p a:focus-visible{outline:2px solid var(--burnt);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.case__p a{transition:none}}
-/* クレジットは表に組まず、1行で流す */
 .case__cr{margin-top:clamp(.7rem,2vh,1rem);color:var(--faint);
   font-size:clamp(.74rem,1.2vw,.82rem);line-height:1.8}
 
+/* ===== 掲載先のカード =====
+   先方のキービジュアル（モデルの写真）は本人の絵ではないので、
+   最初の1画面から外して、ここに「どこに載っているか」の証拠として小さく置く。
+   消さないのは、niko and … の名前と座組みが一目で伝わるのがこれだから */
+.sitecard{display:block;width:min(100%,300px);text-decoration:none;color:var(--sub)}
+.sitecard__t{position:relative;display:block;margin-top:.7rem;padding-right:1.4em;
+  font-family:"Yusei Magic",sans-serif;font-size:.8rem;line-height:1.5;
+  transition:color .18s ease}
+.sitecard__t::after{content:"";position:absolute;right:.2em;top:50%;
+  width:.8em;height:.8em;margin-top:-.4em;background-color:currentColor;
+  -webkit-mask:var(--arw) center/contain no-repeat;
+          mask:var(--arw) center/contain no-repeat;
+  transition:translate .18s ease}
+.sitecard:hover .sitecard__t{color:var(--burnt)}
+.sitecard:hover .sitecard__t::after{translate:.18em -.18em}
+.sitecard:focus-visible{outline:3px solid var(--burnt);outline-offset:5px}
+@media(min-width:861px){
+  .case__say--niko{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+  .sitecard{margin-top:.5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .sitecard__t,.sitecard__t::after{transition:none}}
+
 /* ===== 担当した14回 =====
-   箱に番号を入れて並べるのではなく、題名のある行として読ませる。
-   番号だけでは押す理由にならない。各回の題名が、何を描いた回かを示す */
-/* スマホで「押したら飛べる」ことが伝わっていなかった。実測したら行の高さが
+   スマホで「押したら飛べる」ことが伝わっていなかった。実測したら行の高さが
    38px、行間が0pxで、14行のうち13行が web.dev の最小タップ領域 48px を
-   下回っていた（推奨の8px間隔も無し）。Baymard の調査でも、モバイルの28%が
-   「押せること」と「行き先」を伝えられていないとされている。
-   NN/g は「見慣れたリンクの形から離れすぎるな」。
+   下回っていた。Baymard の調査でも、モバイルの28%が「押せること」と
+   「行き先」を伝えられていないとされている。
    → ①行を56px以上 ②行間8px ③右端に外部リンクの矢印 ④押している間の下地色
    （スマホにホバーは無いので :active を必ず書く）⑤直前に行き先を文で言う */
-/* padding の短縮形は使わない。.col の padding-inline（段そろえ）が消えて
-   行が画面の端から始まってしまう。実際にそうなった */
+/* padding の短縮形は使わない。.col の padding-inline（段そろえ）が消える */
 .eps__lead{margin-top:clamp(1.3rem,3.6vh,1.8rem);color:var(--sub);
   font-size:clamp(.8rem,1.3vw,.88rem);line-height:1.85}
 .eps{list-style:none;margin:clamp(.7rem,2vh,1rem) 0 0;padding-block:0;
@@ -169,7 +218,7 @@ img{display:block;max-width:100%;height:auto}
 /* 行の右端の矢印。「>」の山形だと サイトの中の次ページに見えるので、
    外部サイトを開くときの定番である 斜め右上の矢印にする。
    CSS の content に文字を入れると読み上げに拾われることがあるので、
-   文字ではなく図形（SVGの型抜き）で描く。色は mask なので下地の色で決まる */
+   文字ではなく図形（SVGの型抜き）で描く */
 .eps a::after{content:"";position:absolute;right:.5em;top:50%;
   width:.78em;height:.78em;margin-top:-.39em;background-color:var(--faint);
   -webkit-mask:var(--arw) center/contain no-repeat;
@@ -188,114 +237,93 @@ img{display:block;max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   .eps a,.eps a::after{transition:none}}
 
-/* ===== 結び。仕事ではないので、静かに置く ===== */
-.coda{padding-block:clamp(2rem,6vh,3.4rem) clamp(2.4rem,7vh,4rem);
-  border-top:1.5px solid var(--line)}
-.coda__t{font-family:"Yusei Magic",sans-serif;font-weight:400;
-  font-size:clamp(1rem,2.2vw,1.3rem);line-height:1.5;color:var(--sub)}
-
-/* ===== 代官山：帯のあとに置く「その日の記録」3枚 =====
-   ポスターは上の帯（.band--vii）に移した。ここに残るのは その日を裏づける
-   写真だけ。作品ではないので、題と本文のあとに小さく置く。
-   組みは1つだけにした。前は幅ごとに3通り（12列／3等分／左右2段）持っていて、
-   しかも 600px の指定を 860px より前に書いていたせいで、
-   いちばん狭いときの指定が一度も効いていなかった。
-   3枚とも同じタテ長（1100×1467＝0.75）なので、左右の段の高さがそろう比は
-   左:右 = 2.11:1（隙間8pxのとき）。この1組でどの幅でも成り立つ */
+/* ===== 代官山：その日の記録3枚。額に入れて置く =====
+   ポスターは上の壁に移した。ここに残るのは その日を裏づける写真だけ。
+   作品ではないので、題と本文のあとに小さく置く。
+   3枚とも同じタテ長（1100×1467）なので、左の1枚の高さと
+   右の2枚＋隙間の高さが そろう比を解いて列幅を決める。
+   額のマットを % で、隙間も % で取ると、この比は画面幅によらず成り立つ
+   （px の枠を混ぜると幅ごとに崩れる。だから枠は box-shadow で描いている）。
+   マット3.2%、隙間2% のとき 左:右 = 2.047:1 */
 /* 幅を決める箱と、段そろえ（.col）の箱を分ける。
    .col は左右に大きな padding を持っているので、同じ要素に max-width を
    かけると「padding込みの幅」が頭打ちになって、中身だけが潰れる。
    720px にしたら写真が241pxになった。実際そうなった */
-.flow{margin-top:clamp(1.1rem,3vh,1.7rem)}
-.flow__in{width:min(100%,640px);
-  display:grid;grid-template-columns:2.11fr 1fr;gap:8px;align-content:start}
-.flow figure{margin:0}
-.flow figure:nth-child(1){grid-column:1;grid-row:1 / span 2}
-.flow figure:nth-child(2){grid-column:2;grid-row:1}
-.flow figure:nth-child(3){grid-column:2;grid-row:2}
-.flow img{width:100%;border:1px solid var(--line);
-  box-shadow:0 .5rem 1.3rem rgba(29,23,20,.22)}
-/* 横の2枚だけ わずかに傾ける。切らない・覆わないまま「方眼に貼った」
-   感じを外す。1度ちょっとなので角のはみ出しは2px程度（計算して決めた）。
+.prints{margin-top:clamp(1.1rem,3vh,1.7rem)}
+.prints__in{width:min(100%,660px);
+  display:grid;grid-template-columns:2.047fr 1fr;gap:2%;align-content:start}
+.prints__i{margin:0}
+.prints__i:nth-child(1){grid-column:1;grid-row:1 / span 2}
+.prints__i:nth-child(2){grid-column:2;grid-row:1}
+.prints__i:nth-child(3){grid-column:2;grid-row:2}
+/* 横の2枚だけ わずかに傾ける。棚に立てかけた感じを出す。
    傾けるのは transform ではなく rotate プロパティ。
    スクロールのずれ（translate）と別々に効かせたいので */
-.flow figure:nth-child(2){rotate:-1.1deg}
-.flow figure:nth-child(3){rotate:.9deg}
+.prints__i:nth-child(2) .fr{rotate:-1.1deg}
+.prints__i:nth-child(3) .fr{rotate:.9deg}
 
 /* ===== 個人作品。下に小さく、名前も説明も付けない ===== */
-.pv{padding-block:clamp(2.4rem,7vh,4.2rem) clamp(2.4rem,7vh,4rem);border-top:4px solid var(--ink)}
-/* 「PERSONAL」も消した。見出しの「個人作品」で足りる */
-/* 机に並べた紙のように、1枚ずつ傾けて置く。傾きと高さのずれは
-   マークアップ側の で与えている。
-   紙の縁をつけるのは、地色のちがう絵（白地のGIFなど）が浮かないようにするため */
-/* 同じ高さで横一列に並べるのをやめた。大きさを大きく変えて重ねる。
-   列数で幅を決めるので、たて横比のちがいがそのまま効いて高さもばらける。
-   傾きはマークアップ側の --r。重なりは負のマージン（親の横幅に対する%）*/
 /* なおとさんの指定は「個人作品は下に小さく、キャプションなし」。
-   大きく重ねていたのは指定と逆だった（285〜464px まで大きくしていた）。
-   高さをそろえると、横幅は絵のかたちのままなので並びは自然にばらける。
-   重ねない・傾けない・切らない（外部の実例でも、作品は全体を見せるのが共通）*/
-.pv__row{margin-top:clamp(1.4rem,4vh,2rem);display:flex;flex-wrap:wrap;
-  align-items:flex-end;gap:clamp(.8rem,2.2vw,1.5rem)}
-.pv__row img{height:clamp(96px,10.5vw,148px);width:auto;max-width:none;
-  border:1px solid var(--line);
-  transition:transform .3s ease,box-shadow .3s ease}
-/* ホバーはホバーできる機械だけに出す。タッチだと指を離したあとも
-   ホバーの状態が残って、1枚だけ大きいままになる */
-@media(hover:hover){
-  .pv__row img:hover{transform:scale(1.04);
-    box-shadow:0 .8rem 1.7rem rgba(20,17,15,.2)}
-}
-@media(prefers-reduced-motion:reduce){.pv__row img{transition:none}}
+   大きさはそのままに、1枚ずつ額に入れて壁に掛ける。
+   額に入れると、同じ小ささでも「置いた」ではなく「掛けた」になる */
+/* 下の余白は、額が持ち上がる距離（最大 lift-3 = 4rem = 64px）より
+   必ず大きく取る。足りないと、画面に入る前の額が下の「ご依頼について」に
+   食い込む（実測で5px 食い込んでいた）*/
+.coda{padding-block:clamp(2rem,6vh,3.4rem) clamp(4.4rem,7vh,5.2rem);
+  border-top:1.5px solid var(--line)}
+.coda__t{font-family:"Yusei Magic",sans-serif;font-weight:400;
+  font-size:clamp(1rem,2.2vw,1.3rem);line-height:1.5;color:var(--sub)}
+.pv__row{margin-top:clamp(1.6rem,4.4vh,2.3rem);display:flex;flex-wrap:wrap;
+  align-items:flex-end;gap:clamp(1rem,2.6vw,1.8rem)}
+.pv__i{margin:0}
+/* 額は高さが決まっているので、ここだけマットを px で取る（% は横幅に対して
+   効くので、幅が絵のかたちで決まるこの列では使えない）*/
+.pv__row .fr{padding:9px}
+.pv__row img{height:clamp(96px,10.5vw,148px);width:auto;max-width:none}
 /* スマホ。5枚が2段に折り返して、右下にぽっかり空きが残っていた。
-   しかも高さ96pxでは何が描いてあるか読めない（なおとさんの指定は
-   「下に小さく」だが、読めない大きさは小さいのではなく ただ潰れている）。
+   しかも高さ96pxでは何が描いてあるか読めない。
    横に流す1本の帯にして、1枚を150pxまで上げる。
    2枚目が右端で切れて見えるので「まだ続く」ことが指で分かる */
 @media(max-width:700px){
   .pv__row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
     scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);
     scrollbar-width:none;
-    /* 段の外まで出して画面の端まで流す。左端だけ本文とそろえる */
+    /* 段の外まで出して画面の端まで流す。左端だけ本文とそろえる。
+       額の枠（box-shadow 3px）と影がはみ出すぶんの余白も取る */
     margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);
-    padding-bottom:.5rem}
+    padding-block:.4rem 1.1rem}
   .pv__row::-webkit-scrollbar{display:none}
-  .pv__row img{height:150px;flex:none;scroll-snap-align:start}
+  .pv__i{flex:none;scroll-snap-align:start}
+  .pv__row img{height:150px}
 }
 
 /* ===== 動き。ホバーではなくスクロールで出す =====
    であうにあうの特設サイトを実測した結果、絵はスクロール量に対して一定の割合
    （-0.10〜-0.25倍）で上へずれていく。ホバーでの拡大ではない。
    同じ仕組みを CSS の view() タイムラインで作る（JSは使わない）。
-   ずれる量は節の余白より小さく取って、上下の要素と重ならない範囲に収める。
-   下の rem の値は、スクロールを刻んで交差を測った結果 */
-/* 上下に行き来する連続のずれ（+X→-X）は最初こう書いたが、2つ問題が出た。
-   ①ページの終わりに近い要素は、下に残りの長さが足りず タイムラインが
-     終わりまで進まない。進んだところで止まるので、置いた位置から
-     ずれたまま落ち着いてしまう（個人作品の列で実際にそうなった）
-   ②上下に並んだ要素の速さを変えると、隙間が詰まって重なる。
-     .flow の中は隙間が8〜14pxしか無いので、差が20pxあれば必ず当たる
-   → 「下から持ち上がって、置いた位置でぴたりと止まる」形にした。
-   止まる位置は常に組んだ位置そのもの＝ずれが残らない。
-   奥行きは、持ち上がる距離を要素ごとに変えて出す。
-   並びが上の要素より下の要素の距離を大きくしておけば、
-   進み具合の差で隙間が詰まることは起きない（下の方が余計に下がるため）*/
+   「下から持ち上がって、置いた位置でぴたりと止まる」形にしてある。
+   上下に行き来する連続のずれ（+X→-X）は、ページの終わりに近い要素だと
+   タイムラインが最後まで進まず、ずれが残ったまま落ち着いてしまう。
+   奥行きは距離の差で出す。並びが下にある要素ほど距離を大きくしておけば、
+   進み具合の差で隙間が詰まって重なることは起きない */
 @keyframes rise{from{translate:0 1.5rem;opacity:0}to{translate:0 0;opacity:1}}
 /* 絵は透けさせない。読み込んだ瞬間に半分消えている時間を作らないため、
-   絵の動きは位置だけ（画面に半分入った状態で開くと、透過は目に付く）*/
+   絵の動きは位置だけ */
 @keyframes lift-1{from{translate:0 1.2rem}to{translate:0 0}}
 @keyframes lift-2{from{translate:0 2.4rem}to{translate:0 0}}
 @keyframes lift-3{from{translate:0 4rem}to{translate:0 0}}
 
-/* 1枚目のキービジュアルだけは、スクロールでは動かせない。
-   開いた時点で画面に入りきっているので、view() の entry が
-   スクロールする前に終わっていて 進みようがない（実測：390px幅では
-   ページの端から端までずっと 0px、1440px幅でも 19→8px しか動かなかった）。
-   ここは読み込み時に1回だけ持ち上げる。透過は .55 から。
-   0 から出すと、いちばん見せたい絵が一瞬消えることになる */
-@keyframes hero-in{from{translate:0 1.8rem;opacity:.55}to{translate:0 0;opacity:1}}
+/* 重ねた紙は、開いた時点で画面に入りきっている。
+   view() の entry はスクロールする前に終わっているので、
+   スクロールでは一生動かない（実測：390px幅ではページの端から端まで0px）。
+   ここは読み込み時に1回だけ、真ん中から外へ順に配る。
+   使うのは scale と opacity だけ。translate はめくる動きに空けておく */
+@keyframes deal{from{opacity:.3;scale:.93}to{opacity:1;scale:1}}
 @media(prefers-reduced-motion:no-preference){
-  .case__art--kv a{animation:hero-in .85s cubic-bezier(.2,.75,.25,1) both}
+  .fan__c{animation:deal .55s cubic-bezier(.2,.75,.25,1) both}
+  .fan__c:nth-child(3){animation-delay:0s}
+  .fan__c:nth-child(2),.fan__c:nth-child(4){animation-delay:.1s}
+  .fan__c:nth-child(1),.fan__c:nth-child(5){animation-delay:.2s}
 }
 
 /* @supports で必ず囲うこと。animation-timeline に未対応のブラウザでは
@@ -303,29 +331,29 @@ img{display:block;max-width:100%;height:auto}
    ずれた位置で止まる（Firefox は既定でまだ未対応）*/
 @supports (animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
-    .case__t,.case__p,.case__cr,.eps__lead,.eps li,.coda__t{
+    .case__t,.case__p,.case__cr,.sitecard,.eps__lead,.eps li,.coda__t{
       animation:rise linear both;animation-timeline:view();
       animation-range:entry 6% entry 94%}
     /* 14行は1行ずつ自分のタイムラインを持つので、順ぐりに出てくる。
        JS でずらす必要は無い */
-    /* キービジュアルはここに入れない。上の hero-in（読み込み時1回）を
+    /* 重ねた紙はここに入れない。上の deal（読み込み時1回）を
        後から上書きしてしまい、スクロールでは動かないので動きが消える */
-    /* 動かすのは帯の中の絵。帯そのものを動かすと、画面幅いっぱいの色が
-       上下にずれて 地の紙が見えてしまう。帯の上下の余白（30〜48px）は
-       持ち上がる量（最大29px）より大きく取ってある */
-    .band--vii .band__img,.flow figure,.pv__row img{
+    /* 動かすのは壁の中の絵。壁そのものを動かすと、画面幅いっぱいの色が
+       上下にずれて 地の紙が見えてしまう */
+    .stage--vii .stage__img,.prints__i,.pv__i{
       animation:lift-2 linear both;animation-timeline:view();
       animation-range:entry 0% entry 100%}
     /* 持ち上がる距離を変えると奥行きが出る。ポスターは本人がデザインした
-       物なので いちばん動かさない。写真は裏づけの資料なので大きく動かす */
-    .band--vii .band__img{animation-name:lift-1}
-    .flow figure:nth-child(2),.flow figure:nth-child(3){animation-name:lift-3}
-    .pv__row img:nth-child(even){animation-name:lift-3}
+       物なので いちばん動かさない。写真は裏づけの資料なので大きく動かす。
+       額そのものは動かさない（.fr の translate はホバーで使う）*/
+    .stage--vii .stage__img{animation-name:lift-1}
+    .prints__i:nth-child(2),.prints__i:nth-child(3){animation-name:lift-3}
+    .pv__i:nth-child(even){animation-name:lift-3}
     /* スマホの個人作品は横に流す帯になる。帯そのものがスクロールの入れ物に
-       なるので、中の img の view() は 画面ではなく その帯を基準にしてしまい、
+       なるので、中の view() は 画面ではなく その帯を基準にしてしまい、
        いつも「全部入っている」状態になって動かない。帯ごと持ち上げる */
     @media(max-width:700px){
-      .pv__row img{animation:none}
+      .pv__i{animation:none}
       .pv__row{animation:lift-2 linear both;animation-timeline:view();
         animation-range:entry 0% entry 100%}
     }
@@ -338,7 +366,6 @@ img{display:block;max-width:100%;height:auto}
 .next a{display:flex;align-items:center;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;
   max-width:var(--col);margin-inline:auto;color:inherit;text-decoration:none}
 .next__jp{font-family:"Yusei Magic",sans-serif;font-weight:400;font-size:clamp(1.3rem,3.8vw,2.6rem);line-height:1.35}
-/* 「FAQ」の小ラベルも消した。「ご依頼について」で足りる */
 .next__en{display:none}
 .next__arw{width:clamp(48px,7vw,92px);height:auto;flex:none;
   transition:transform .5s cubic-bezier(.2,.7,.25,1)}
@@ -370,35 +397,65 @@ img{display:block;max-width:100%;height:auto}
 
 <main>
 
-<!-- 目次と 01／02 の通し番号はやめた。2件しかないものに目録は要らないし、
-     番号を振ると「並んでいる項目」に見える。
-     先に絵を見せて、説明はそのあとに短く置く。順番を逆にした -->
-<!-- 頭は1行だけ。ここで画面を使うと、仕事が1件も見えないまま
-     スクロールさせることになる。年は各仕事のクレジットに入っているので、
-     「2026年に手がけた2件です」の一文は落とした -->
-<section class="open col">
-  <h1 class="open__h">14名分を、一度に。目の前の1人を、その場で。</h1>
-</section>
-
+<!-- 1件目。最初の1画面は、先方のキービジュアルではなく
+     本人が描いた絵そのものにする。data-sh-dark は共有ヘッダーの仕掛けで、
+     濃い面に重なっているあいだヘッダーの文字を紙色に反転させる -->
 <section class="case" id="job-niko" aria-labelledby="niko-t">
-  <figure class="case__art case__art--kv band band--niko">
-    <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener" aria-label="キャンペーン特設サイトを開く">
-    <img class="band__img" src="../naoto-works/work/niko-kv@1178w.webp"
-         srcset="../naoto-works/work/niko-kv@589w.webp 589w, ../naoto-works/work/niko-kv@1178w.webp 1180w"
-         sizes="min(100vw, 1178px, 119vh)" width="1178" height="769"
-         alt="niko and … のキャンペーン「であうにあう」のキービジュアル" decoding="async">
-    </a>
-  </figure>
-  <div class="case__say col">
-    <h2 class="case__t" id="niko-t">niko and &hellip;　であうにあう</h2>
-    <p class="case__p">14名分の人物イラストを描きました。1点ずつ、取材を受けたご本人の話と
-      組みで載っています。絵だけ切り出すと そのつながりが落ちるので、
-      <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
-    <p class="case__cr">博報堂Gravity　／　2026 Autumn &amp; Winter　／　全14回</p>
+  <div class="stage stage--niko" data-sh-dark>
+    <div class="col">
+      <h1 class="stage__h">14名分を、一度に。目の前の1人を、その場で。</h1>
+    </div>
+    <div class="fan">
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=10" target="_blank" rel="noopener" aria-label="「便利よりも不便」の回を特設サイトで開きます（別のタブ）">
+        <img src="../naoto-works/work/niko-card-0214@380w.webp"
+             srcset="../naoto-works/work/niko-card-0214@380w.webp 380w, ../naoto-works/work/niko-card-0214@760w.webp 760w"
+             sizes="min(365px, 26vw)" width="380" height="380"
+             alt="ネコの耳をつけた2人がピースをしているイラスト" loading="lazy" decoding="async"></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=19" target="_blank" rel="noopener" aria-label="「大人になんてなってなかった」の回を特設サイトで開きます（別のタブ）">
+        <img src="../naoto-works/work/niko-card-1156@500w.webp"
+             srcset="../naoto-works/work/niko-card-1156@330w.webp 330w, ../naoto-works/work/niko-card-1156@500w.webp 500w, ../naoto-works/work/niko-card-1156@1000w.webp 1000w"
+             sizes="(max-width:700px) 28vw, min(465px, 33vw)" width="500" height="500"
+             alt="向かいあう2人。ひとりが赤いハートを掲げているイラスト" decoding="async"></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener" aria-label="「家族の個性は6人」の回を特設サイトで開きます（別のタブ）">
+        <img src="../naoto-works/work/niko-card-0019@620w.webp"
+             srcset="../naoto-works/work/niko-card-0019@620w.webp 620w, ../naoto-works/work/niko-card-0019@1240w.webp 1240w"
+             sizes="(max-width:700px) 79vw, min(576px, 41vw)" width="620" height="620"
+             alt="6人が肩を寄せあい、ひとりが手を挙げているイラスト" decoding="async"></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=15" target="_blank" rel="noopener" aria-label="「出会いを起動した古いゲーム」の回を特設サイトで開きます（別のタブ）">
+        <img src="../naoto-works/work/niko-card-0441@500w.webp"
+             srcset="../naoto-works/work/niko-card-0441@330w.webp 330w, ../naoto-works/work/niko-card-0441@500w.webp 500w, ../naoto-works/work/niko-card-0441@1000w.webp 1000w"
+             sizes="(max-width:700px) 28vw, min(465px, 33vw)" width="500" height="500"
+             alt="ミシンと小さなカートリッジを手にした人のイラスト" decoding="async"></a>
+      <a class="fan__c" href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=16" target="_blank" rel="noopener" aria-label="「三つ個」の回を特設サイトで開きます（別のタブ）">
+        <img src="../naoto-works/work/niko-card-0535@380w.webp"
+             srcset="../naoto-works/work/niko-card-0535@380w.webp 380w, ../naoto-works/work/niko-card-0535@760w.webp 760w"
+             sizes="min(365px, 26vw)" width="380" height="380"
+             alt="3人の後ろに3羽のひよこが並んでいるイラスト" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="col">
+      <p class="stage__n">全14回のうち5点。1枚おすと、その回が特設サイトで開きます。</p>
+    </div>
   </div>
+
+  <div class="case__say case__say--niko col">
+    <div class="case__txt">
+      <h2 class="case__t" id="niko-t">niko and &hellip;　であうにあう</h2>
+      <p class="case__p">14名分の人物イラストを描きました。1点ずつ、取材を受けたご本人の話と
+        組みで載っています。絵だけ切り出すと そのつながりが落ちるので、
+        <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
+      <p class="case__cr">博報堂Gravity　／　2026 Autumn &amp; Winter　／　全14回</p>
+    </div>
+    <a class="sitecard" href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">
+      <span class="fr"><img src="../naoto-works/work/niko-kv@589w.webp"
+             srcset="../naoto-works/work/niko-kv@589w.webp 589w, ../naoto-works/work/niko-kv@1178w.webp 1178w"
+             sizes="min(281px, 70vw)" width="1178" height="769"
+             alt="であうにあう特設サイトのキービジュアル" loading="lazy" decoding="async"></span>
+      <span class="sitecard__t">特設サイトを開く</span>
+    </a>
+  </div>
+
   <!-- 担当した14回へ、1回ずつ直接飛べるようにする。
        ここを消すと、このページから大高成の絵に辿り着く道が無くなる。
-       箱に番号を入れて並べるのはやめ、題名のある「行」として読ませる。
        行き先を先に文で言う。スマホでは見た目だけでは伝わらなかった -->
   <p class="eps__lead col">下の14行が、大高成が描いた回です。おすとその回の絵が
     特設サイトで開きます（別のタブ）。</p>
@@ -421,37 +478,39 @@ img{display:block;max-width:100%;height:auto}
 </section>
 
 <section class="case" id="job-vii" aria-labelledby="vii-t">
-  <figure class="case__art band band--vii vii__poster">
-    <img class="band__img" src="../naoto-works/work/vii-poster@1080w.webp"
+  <figure class="stage stage--vii" data-sh-dark>
+    <img class="stage__img" src="../naoto-works/work/vii-poster@1080w.webp"
          srcset="../naoto-works/work/vii-poster@540w.webp 540w, ../naoto-works/work/vii-poster@810w.webp 810w, ../naoto-works/work/vii-poster@1080w.webp 1080w"
          sizes="min(90vw, 760px, 59vh)" width="1080" height="1497"
          alt="MAISON DE VII. &times; NAOTO OTAKA ライブスケッチの告知ポスター" decoding="async">
   </figure>
   <div class="case__say col">
-    <h2 class="case__t" id="vii-t">MAISON DE VII. &times; NAOTO OTAKA</h2>
-    <p class="case__p">東京・代官山のヴィンテージショップで、来場者をその場で描いて、
-      その場でお渡しした一日。服や持ちものから その人らしさを拾って、一枚に仕上げます。</p>
-    <p class="case__cr">東京・代官山　／　2026.09.26　／　ライブスケッチ</p>
+    <div class="case__txt">
+      <h2 class="case__t" id="vii-t">MAISON DE VII. &times; NAOTO OTAKA</h2>
+      <p class="case__p">東京・代官山のヴィンテージショップで、来場者をその場で描いて、
+        その場でお渡しした一日。服や持ちものから その人らしさを拾って、一枚に仕上げます。</p>
+      <p class="case__cr">東京・代官山　／　2026.09.26　／　ライブスケッチ</p>
+    </div>
   </div>
-  <div class="flow col"><div class="flow__in">
-      <figure>
+  <div class="prints col"><div class="prints__in">
+      <figure class="prints__i"><span class="fr">
         <img src="../naoto-works/work/vii-draw@1100w.webp"
              srcset="../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
-             sizes="min(429px, 60vw)" width="1100" height="1466"
+             sizes="min(407px, 56vw)" width="1100" height="1466"
              alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
-      </figure>
-      <figure>
+      </span></figure>
+      <figure class="prints__i"><span class="fr">
         <img src="../naoto-works/work/vii-piece@1100w.webp"
              srcset="../naoto-works/work/vii-piece@360w.webp 360w, ../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
-             sizes="min(203px, 29vw)" width="1100" height="1467"
+             sizes="min(199px, 27vw)" width="1100" height="1467"
              alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
-      </figure>
-      <figure>
+      </span></figure>
+      <figure class="prints__i"><span class="fr">
         <img src="../naoto-works/work/vii-guest-b@1100w.webp"
              srcset="../naoto-works/work/vii-guest-b@360w.webp 360w, ../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
-             sizes="min(203px, 29vw)" width="1100" height="1467"
+             sizes="min(199px, 27vw)" width="1100" height="1467"
              alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
-      </figure>
+      </span></figure>
   </div>
   </div>
 </section>
@@ -459,25 +518,35 @@ img{display:block;max-width:100%;height:auto}
 <section class="coda col" aria-labelledby="pv-t">
   <h2 class="coda__t" id="pv-t">仕事のあいまに描いているもの</h2>
   <div class="pv__row">
-    <img src="../naoto-works/work/pv-scotland@420w.webp"
-         srcset="../naoto-works/work/pv-scotland@210w.webp 210w, ../naoto-works/work/pv-scotland@420w.webp 420w"
+    <figure class="pv__i"><span class="fr">
+      <img src="../naoto-works/work/pv-scotland@420w.webp"
+         srcset="../naoto-works/work/pv-scotland@210w.webp 210w, ../naoto-works/work/pv-scotland@260w.webp 260w, ../naoto-works/work/pv-scotland@420w.webp 420w"
          sizes="(min-width:1410px) 118px, (min-width:915px) 8.4vw, (min-width:701px) 77px, 120px" width="420" height="525"
          alt="バグパイプを吹く人のイラストを街の写真に重ねた一枚" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-table@720w.webp"
-         srcset="../naoto-works/work/pv-table@360w.webp 360w, ../naoto-works/work/pv-table@720w.webp 720w"
+    </span></figure>
+    <figure class="pv__i"><span class="fr">
+      <img src="../naoto-works/work/pv-table@720w.webp"
+         srcset="../naoto-works/work/pv-table@360w.webp 360w, ../naoto-works/work/pv-table@440w.webp 440w, ../naoto-works/work/pv-table@720w.webp 720w"
          sizes="(min-width:1410px) 210px, (min-width:915px) 14.9vw, (min-width:701px) 136px, 213px" width="720" height="507"
          alt="料理の並ぶ大きなテーブルを囲む人々のイラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-cross@360w.webp"
-         srcset="../naoto-works/work/pv-cross@180w.webp 180w, ../naoto-works/work/pv-cross@360w.webp 360w"
+    </span></figure>
+    <figure class="pv__i"><span class="fr">
+      <img src="../naoto-works/work/pv-cross@360w.webp"
+         srcset="../naoto-works/work/pv-cross@180w.webp 180w, ../naoto-works/work/pv-cross@230w.webp 230w, ../naoto-works/work/pv-cross@360w.webp 360w"
          sizes="(min-width:1410px) 105px, (min-width:915px) 7.4vw, (min-width:701px) 68px, 106px" width="360" height="509"
          alt="横断歩道をひとりで渡る人のイラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-parasol@720w.webp"
-         srcset="../naoto-works/work/pv-parasol@360w.webp 360w, ../naoto-works/work/pv-parasol@720w.webp 720w"
+    </span></figure>
+    <figure class="pv__i"><span class="fr">
+      <img src="../naoto-works/work/pv-parasol@720w.webp"
+         srcset="../naoto-works/work/pv-parasol@360w.webp 360w, ../naoto-works/work/pv-parasol@440w.webp 440w, ../naoto-works/work/pv-parasol@720w.webp 720w"
          sizes="(min-width:1410px) 209px, (min-width:915px) 14.8vw, (min-width:701px) 136px, 212px" width="720" height="509"
          alt="石壁の前に並ぶパラソルと腰かける人のイラスト" loading="lazy" decoding="async">
-    <img src="../naoto-works/work/pv-queue@240w.gif"
+    </span></figure>
+    <figure class="pv__i"><span class="fr">
+      <img src="../naoto-works/work/pv-queue@240w.gif"
          width="240" height="212"
          alt="列に並ぶ人々の頭の上に思いがうかぶ、動くイラスト" loading="lazy" decoding="async">
+    </span></figure>
   </div>
 </section>
 <section class="next">
