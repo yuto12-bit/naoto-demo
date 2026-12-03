@@ -38,8 +38,14 @@
   --burnt:#A93B14;           /* 本人が実際に使っている焼けた橙 */
   --lime:#DCEFA6;--green:#79BC79;
   --vermil:#A93B14;          /* 旧名。残っている参照を焼けた橙に向ける */
+  --wash:#E8D8BD;            /* 押している間の下地。紙より一段濃い */
+  /* 外部サイトを開く印（斜め右上の矢印）。色は mask で下地から取るので、
+     この中の stroke の色は何でもよい。# は %23 に書き換えること */
+  --arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.3 11.7 11.7 4.3M5.6 4.3h6.1v6.1' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --im-paper:url("../naoto-assets/tile/paper-white@512w.webp");
-  --im-grain:url("../naoto-assets/overlay/photocopy-grain@420w.webp");
+  /* --im-grain は消した。下のコメントのとおり粒子の膜はやめたのに
+     変数だけ残っていた。なおこの画像（111KB）は共有ヘッダーの
+     ページ切り替えの幕が今も読んでいる。全ページに効く話なので別件 */
   --col:1084px;--pad:clamp(1.3rem,5vw,3rem)}
 *{box-sizing:border-box;margin:0;padding:0}
 /* 見出しと番号はフェルトペンの Yusei Magic。本文は Shippori Mincho。
@@ -111,22 +117,46 @@ img{display:block;max-width:100%;height:auto}
 /* ===== 担当した14回 =====
    箱に番号を入れて並べるのではなく、題名のある行として読ませる。
    番号だけでは押す理由にならない。各回の題名が、何を描いた回かを示す */
+/* スマホで「押したら飛べる」ことが伝わっていなかった。実測したら行の高さが
+   38px、行間が0pxで、14行のうち13行が web.dev の最小タップ領域 48px を
+   下回っていた（推奨の8px間隔も無し）。Baymard の調査でも、モバイルの28%が
+   「押せること」と「行き先」を伝えられていないとされている。
+   NN/g は「見慣れたリンクの形から離れすぎるな」。
+   → ①行を56px以上 ②行間8px ③右端に外部リンクの矢印 ④押している間の下地色
+   （スマホにホバーは無いので :active を必ず書く）⑤直前に行き先を文で言う */
 /* padding の短縮形は使わない。.col の padding-inline（段そろえ）が消えて
    行が画面の端から始まってしまう。実際にそうなった */
-.eps{list-style:none;margin:clamp(1.4rem,4vh,2rem) 0 0;padding-block:0;
+.eps__lead{margin-top:clamp(1.3rem,3.6vh,1.8rem);color:var(--sub);
+  font-size:clamp(.8rem,1.3vw,.88rem);line-height:1.85}
+.eps{list-style:none;margin:clamp(.7rem,2vh,1rem) 0 0;padding-block:0;
   columns:2;column-gap:clamp(1.6rem,4vw,3.2rem)}
-.eps li{break-inside:avoid}
-.eps a{display:flex;gap:.9em;align-items:baseline;
-  padding:.5em 0;border-bottom:1px solid var(--line);
-  color:inherit;text-decoration:none;transition:color .2s ease}
-.eps a:hover{color:var(--burnt)}
+.eps li{break-inside:avoid;margin-bottom:8px}
+.eps a{position:relative;display:flex;gap:.8em;align-items:center;
+  min-height:56px;padding-block:.6em;padding-right:2.2em;
+  border-bottom:1px solid var(--line);
+  color:inherit;text-decoration:none;
+  transition:color .18s ease,background-color .18s ease,padding-left .18s ease}
+/* 行の右端の矢印。「>」の山形だと サイトの中の次ページに見えるので、
+   外部サイトを開くときの定番である 斜め右上の矢印にする。
+   CSS の content に文字を入れると読み上げに拾われることがあるので、
+   文字ではなく図形（SVGの型抜き）で描く。色は mask なので下地の色で決まる */
+.eps a::after{content:"";position:absolute;right:.5em;top:50%;
+  width:.78em;height:.78em;margin-top:-.39em;background-color:var(--faint);
+  -webkit-mask:var(--arw) center/contain no-repeat;
+          mask:var(--arw) center/contain no-repeat;
+  transition:translate .18s ease,background-color .18s ease}
+.eps a:hover,.eps a:active{color:var(--burnt);background-color:var(--wash);
+  padding-left:.5em}
+.eps a:hover::after,.eps a:active::after{background-color:var(--burnt);
+  translate:.18em -.18em}
 .eps a:focus-visible{outline:2px solid var(--burnt);outline-offset:2px}
 .eps__no{font-family:"Yusei Magic",sans-serif;font-size:.78rem;
   color:var(--faint);flex:none;letter-spacing:.02em}
-.eps a:hover .eps__no{color:var(--burnt)}
-.eps__t{font-size:clamp(.82rem,1.4vw,.92rem);line-height:1.6}
+.eps a:hover .eps__no,.eps a:active .eps__no{color:var(--burnt)}
+.eps__t{font-size:clamp(.86rem,1.4vw,.95rem);line-height:1.55}
 @media(max-width:700px){.eps{columns:1}}
-@media(prefers-reduced-motion:reduce){.eps a{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .eps a,.eps a::after{transition:none}}
 
 /* ===== 結び。仕事ではないので、静かに置く ===== */
 .coda{padding-block:clamp(2rem,6vh,3.4rem) clamp(2.4rem,7vh,4rem);
@@ -176,11 +206,16 @@ img{display:block;max-width:100%;height:auto}
 /* 白フチは重ねるためのものだった。重ねないので細い罫に戻す */
 .flow img{border:1px solid var(--line);
   box-shadow:0 .5rem 1.3rem rgba(29,23,20,.22)}
-@media(max-width:600px){
-  /* さらに狭いと3枚横は小さすぎるので、1枚目を上に大きく、残り2枚を下に */
-  .flow{grid-template-columns:1fr 1fr}
-  .flow figure:nth-child(1){grid-column:1 / -1}
-}
+/* 下段の2枚だけ わずかに傾ける。切らない・覆わないまま「方眼に貼った」
+   感じを外す。1度ちょっとなので角のはみ出しは2px程度（計算して決めた）。
+   傾けるのは transform ではなく rotate プロパティ。
+   スクロールのずれ（translate）と別々に効かせたいので */
+.flow figure:nth-child(2){rotate:-1.1deg}
+.flow figure:nth-child(3){rotate:.9deg}
+/* ここに あった max-width:600px の指定は消した。下の max-width:860px の
+   指定より前に書いてあったので、幅390pxでは後ろの860px側に上書きされて
+   一度も効いていなかった（3枚が横一列のまま小さくなっていた）。
+   狭い画面の指定は ファイルの後ろに置くこと */
 @media(max-width:860px){
   /* 横に並べる幅が無いので、ポスターを上に大きく、写真は下に3枚。
      重ねない（作品を覆わない）*/
@@ -189,9 +224,17 @@ img{display:block;max-width:100%;height:auto}
     grid-template-columns:repeat(3,1fr)}
   .flow figure:nth-child(1){grid-column:auto}
 }
+/* スマホ。3枚を等分で横に並べると1枚113pxで、何が写っているか読めなかった。
+   ポスターを画面幅いっぱいの扉にして、写真は「描いているところ」を大きく、
+   残り2枚をその横に積む。3枚ともタテ長（1100×1467＝0.75）なので、
+   左右の段の高さがそろう比は 左:右 = 2.11:1（隙間8pxで計算した） */
 @media(max-width:600px){
-
-  /* 重なりの指定は上の grid-area 側で持っている */
+  .vii__poster{grid-column:1 / -1}
+  .flow{grid-template-columns:2.11fr 1fr;gap:8px;
+    margin-top:clamp(.7rem,2.2vh,1.1rem)}
+  .flow figure:nth-child(1){grid-column:1;grid-row:1 / span 2}
+  .flow figure:nth-child(2){grid-column:2;grid-row:1}
+  .flow figure:nth-child(3){grid-column:2;grid-row:2}
 }
 
 /* ===== 個人作品。下に小さく、名前も説明も付けない ===== */
@@ -211,12 +254,95 @@ img{display:block;max-width:100%;height:auto}
   align-items:flex-end;gap:clamp(.8rem,2.2vw,1.5rem)}
 .pv__row img{height:clamp(96px,10.5vw,148px);width:auto;max-width:none;
   border:1px solid var(--line);
-  transition:transform .3s ease}
-@media(hover:hover){}
+  transition:transform .3s ease,box-shadow .3s ease}
+/* ホバーはホバーできる機械だけに出す。タッチだと指を離したあとも
+   ホバーの状態が残って、1枚だけ大きいままになる */
+@media(hover:hover){
+  .pv__row img:hover{transform:scale(1.04);
+    box-shadow:0 .8rem 1.7rem rgba(20,17,15,.2)}
+}
 @media(prefers-reduced-motion:reduce){.pv__row img{transition:none}}
-.pv__row img:hover{transform:rotate(0deg) scale(1.03);
-  box-shadow:0 .8rem 1.7rem rgba(20,17,15,.2)}
-@media(prefers-reduced-motion:reduce){.pv__row img{transition:none}}
+/* スマホ。5枚が2段に折り返して、右下にぽっかり空きが残っていた。
+   しかも高さ96pxでは何が描いてあるか読めない（なおとさんの指定は
+   「下に小さく」だが、読めない大きさは小さいのではなく ただ潰れている）。
+   横に流す1本の帯にして、1枚を150pxまで上げる。
+   2枚目が右端で切れて見えるので「まだ続く」ことが指で分かる */
+@media(max-width:700px){
+  .pv__row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);
+    scrollbar-width:none;
+    /* 段の外まで出して画面の端まで流す。左端だけ本文とそろえる */
+    margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);
+    padding-bottom:.5rem}
+  .pv__row::-webkit-scrollbar{display:none}
+  .pv__row img{height:150px;flex:none;scroll-snap-align:start}
+}
+
+/* ===== 動き。ホバーではなくスクロールで出す =====
+   であうにあうの特設サイトを実測した結果、絵はスクロール量に対して一定の割合
+   （-0.10〜-0.25倍）で上へずれていく。ホバーでの拡大ではない。
+   同じ仕組みを CSS の view() タイムラインで作る（JSは使わない）。
+   ずれる量は節の余白より小さく取って、上下の要素と重ならない範囲に収める。
+   下の rem の値は、スクロールを刻んで交差を測った結果 */
+/* 上下に行き来する連続のずれ（+X→-X）は最初こう書いたが、2つ問題が出た。
+   ①ページの終わりに近い要素は、下に残りの長さが足りず タイムラインが
+     終わりまで進まない。進んだところで止まるので、置いた位置から
+     ずれたまま落ち着いてしまう（個人作品の列で実際にそうなった）
+   ②上下に並んだ要素の速さを変えると、隙間が詰まって重なる。
+     .flow の中は隙間が8〜14pxしか無いので、差が20pxあれば必ず当たる
+   → 「下から持ち上がって、置いた位置でぴたりと止まる」形にした。
+   止まる位置は常に組んだ位置そのもの＝ずれが残らない。
+   奥行きは、持ち上がる距離を要素ごとに変えて出す。
+   並びが上の要素より下の要素の距離を大きくしておけば、
+   進み具合の差で隙間が詰まることは起きない（下の方が余計に下がるため）*/
+@keyframes rise{from{translate:0 1.5rem;opacity:0}to{translate:0 0;opacity:1}}
+/* 絵は透けさせない。読み込んだ瞬間に半分消えている時間を作らないため、
+   絵の動きは位置だけ（画面に半分入った状態で開くと、透過は目に付く）*/
+@keyframes lift-1{from{translate:0 1.2rem}to{translate:0 0}}
+@keyframes lift-2{from{translate:0 2.4rem}to{translate:0 0}}
+@keyframes lift-3{from{translate:0 4rem}to{translate:0 0}}
+
+/* 1枚目のキービジュアルだけは、スクロールでは動かせない。
+   開いた時点で画面に入りきっているので、view() の entry が
+   スクロールする前に終わっていて 進みようがない（実測：390px幅では
+   ページの端から端までずっと 0px、1440px幅でも 19→8px しか動かなかった）。
+   ここは読み込み時に1回だけ持ち上げる。透過は .55 から。
+   0 から出すと、いちばん見せたい絵が一瞬消えることになる */
+@keyframes hero-in{from{translate:0 1.8rem;opacity:.55}to{translate:0 0;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .case__art--kv a{animation:hero-in .85s cubic-bezier(.2,.75,.25,1) both}
+}
+
+/* @supports で必ず囲うこと。animation-timeline に未対応のブラウザでは
+   animation-name だけが効いてしまい、1回再生されて
+   ずれた位置で止まる（Firefox は既定でまだ未対応）*/
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .case__t,.case__p,.case__cr,.eps__lead,.eps li,.coda__t{
+      animation:rise linear both;animation-timeline:view();
+      animation-range:entry 6% entry 94%}
+    /* 14行は1行ずつ自分のタイムラインを持つので、順ぐりに出てくる。
+       JS でずらす必要は無い */
+    /* キービジュアルはここに入れない。上の hero-in（読み込み時1回）を
+       後から上書きしてしまい、スクロールでは動かないので動きが消える */
+    .vii__poster,.flow figure,.pv__row img{
+      animation:lift-2 linear both;animation-timeline:view();
+      animation-range:entry 0% entry 100%}
+    /* 持ち上がる距離を変えると奥行きが出る。ポスターは本人がデザインした
+       物なので いちばん動かさない。写真は裏づけの資料なので大きく動かす */
+    .vii__poster{animation-name:lift-1}
+    .flow figure:nth-child(2),.flow figure:nth-child(3){animation-name:lift-3}
+    .pv__row img:nth-child(even){animation-name:lift-3}
+    /* スマホの個人作品は横に流す帯になる。帯そのものがスクロールの入れ物に
+       なるので、中の img の view() は 画面ではなく その帯を基準にしてしまい、
+       いつも「全部入っている」状態になって動かない。帯ごと持ち上げる */
+    @media(max-width:700px){
+      .pv__row img{animation:none}
+      .pv__row{animation:lift-2 linear both;animation-timeline:view();
+        animation-range:entry 0% entry 100%}
+    }
+  }
+}
 
 /* ===== 次へ ===== */
 .next{position:relative;z-index:2;border-top:4px solid var(--ink);
@@ -282,7 +408,10 @@ img{display:block;max-width:100%;height:auto}
   </div>
   <!-- 担当した14回へ、1回ずつ直接飛べるようにする。
        ここを消すと、このページから大高成の絵に辿り着く道が無くなる。
-       箱に番号を入れて並べるのはやめ、題名のある「行」として読ませる -->
+       箱に番号を入れて並べるのはやめ、題名のある「行」として読ませる。
+       行き先を先に文で言う。スマホでは見た目だけでは伝わらなかった -->
+  <p class="eps__lead col">下の14行が、大高成が描いた回です。おすとその回の絵が
+    特設サイトで開きます（別のタブ）。</p>
   <ul class="eps col">
       <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener"><span class="eps__no">0019</span><span class="eps__t">家族の個性は6人</span></a></li>
       <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=8" target="_blank" rel="noopener"><span class="eps__no">0117</span><span class="eps__t">花に出会ったのは親と離れてからだった。</span></a></li>
@@ -306,26 +435,26 @@ img{display:block;max-width:100%;height:auto}
     <figure class="vii__poster">
       <img src="../naoto-works/work/vii-poster@1080w.webp"
            srcset="../naoto-works/work/vii-poster@540w.webp 540w, ../naoto-works/work/vii-poster@810w.webp 810w, ../naoto-works/work/vii-poster@1080w.webp 1080w"
-           sizes="(min-width:1180px) 452px, (min-width:861px) 38vw, 62vw" width="1080" height="1497"
+           sizes="(min-width:1180px) 452px, (min-width:861px) 38vw, (min-width:601px) 68vw, 90vw" width="1080" height="1497"
            alt="MAISON DE VII. &times; NAOTO OTAKA ライブスケッチの告知ポスター" loading="lazy" decoding="async">
     </figure>
     <div class="flow">
       <figure>
         <img src="../naoto-works/work/vii-draw@1100w.webp"
              srcset="../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
-             sizes="(min-width:1180px) 452px, (min-width:861px) 38vw, 52vw" width="1100" height="1466"
+             sizes="(min-width:1180px) 452px, (min-width:861px) 38vw, (min-width:601px) 30vw, 60vw" width="1100" height="1466"
              alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
       </figure>
       <figure>
         <img src="../naoto-works/work/vii-piece@1100w.webp"
-             srcset="../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
-             sizes="(min-width:1180px) 181px, (min-width:861px) 15vw, 45vw" width="1100" height="1467"
+             srcset="../naoto-works/work/vii-piece@360w.webp 360w, ../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
+             sizes="(min-width:1180px) 181px, (min-width:861px) 15vw, (min-width:601px) 30vw, 29vw" width="1100" height="1467"
              alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
       </figure>
       <figure>
         <img src="../naoto-works/work/vii-guest-b@1100w.webp"
-             srcset="../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
-             sizes="(min-width:1180px) 271px, (min-width:861px) 23vw, 52vw" width="1100" height="1467"
+             srcset="../naoto-works/work/vii-guest-b@360w.webp 360w, ../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
+             sizes="(min-width:1180px) 271px, (min-width:861px) 23vw, (min-width:601px) 30vw, 29vw" width="1100" height="1467"
              alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
       </figure>
     </div>
