@@ -261,10 +261,10 @@ body .sh--solid::before{
   transform-origin:50% 50%;
   translate:calc(-50% + var(--x)) calc(var(--y) + var(--lift,0px));
   scale:var(--s);rotate:var(--r);
-  transition:translate .62s cubic-bezier(.3,.72,.25,1),
-             scale .62s cubic-bezier(.3,.72,.25,1),
-             rotate .62s cubic-bezier(.3,.72,.25,1),
-             opacity .34s linear,box-shadow .3s ease}
+  transition:translate .5s cubic-bezier(.3,.72,.25,1),
+             scale .5s cubic-bezier(.3,.72,.25,1),
+             rotate .5s cubic-bezier(.3,.72,.25,1),
+             opacity .28s linear,box-shadow .26s ease}
 .fan__v{display:block;position:relative}
 .fan__c img{width:100%}
 .fan__c[data-pos="0"]{--x:-84.1%;--y:-15.5%;--s:.591;--r:-7deg;z-index:1}
@@ -814,7 +814,7 @@ body .sh--solid::before{
   var DIR='../naoto-works/work/',
       EP='https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=',
       SIZES=base.getAttribute('sizes')||'',SW=sw[1],
-      OUT=360,WAIT=4000,
+      OUT=280,HOLD=130,WAIT=1900,
       at=5,timer=null,live=false,hold=false,holdTo=0,busy=false;
   function free(){return live&&!document.hidden&&!hold&&!busy&&Date.now()>=holdTo}
   function arm(){if(!timer&&live)timer=setTimeout(tick,WAIT)}
@@ -852,11 +852,16 @@ body .sh--solid::before{
         /* ここで場所を確定させてから動きを戻すこと。
            この1行が無いと、左の外から右の外まで画面を横切って走る */
         void a.offsetWidth;
-        /* ③右の外から束の右端へ、うっすら出てくる */
         a.classList.remove('is-jump');
-        a.classList.remove('is-enter');
-        a.classList.remove('is-gone');
-        at++;busy=false;arm();
+        /* ③消えたまま少し置いてから出す。
+           消えている時間が1コマしか無いと、速くしたとき
+           「左で薄くなった札が、次のコマには右で薄く出ている」
+           ＝横切ったように見えることがある（実測で5回拾った）*/
+        setTimeout(function(){
+          a.classList.remove('is-enter');
+          a.classList.remove('is-gone');
+          at++;busy=false;arm();
+        },HOLD);
       },OUT+20);
     }
     if(im.decode){im.decode().then(go,bad)}else{im.onload=go;im.onerror=bad}
