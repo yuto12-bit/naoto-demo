@@ -337,7 +337,8 @@ body .sh--solid::before{
    「誰の仕事か」と「どこに載ったか」が離れていた */
 .sitecard{display:block;width:min(100%,380px);
   margin-top:clamp(1.1rem,3vh,1.6rem);text-decoration:none;color:var(--sub)}
-.sitecard__t{position:relative;display:block;margin-top:.7rem;padding-right:1.4em;
+.sitecard__t{position:relative;display:inline-block;max-width:100%;
+  margin-top:.7rem;padding-right:1.4em;
   font-size:.78rem;line-height:1.6;transition:color .18s ease}
 .sitecard__t::after{content:"";position:absolute;right:.2em;top:.55em;
   width:.8em;height:.8em;background-color:currentColor;
@@ -347,6 +348,22 @@ body .sh--solid::before{
 .sitecard:hover .sitecard__t{color:var(--burnt)}
 .sitecard:hover .sitecard__t::after{translate:.18em -.18em}
 .sitecard:focus-visible{outline:3px solid var(--burnt);outline-offset:5px}
+/* 広い画面では2段にする。左に文、右にモデルの画像。
+   画像を左に置くと、文の左端が右へずれて ページ全体の左ぞろえ（178px）が崩れる。
+   並びは HTML のまま（本文→画像→クレジット）で、
+   .case__txt を display:contents にして中身をそのまま段に流す。
+   狭い画面では1列に戻るので、画像はクレジットの真上に来る */
+@media(min-width:861px){
+  .case__say--niko{display:grid;align-items:start;
+    grid-template-columns:minmax(0,1fr) clamp(300px,28vw,380px);
+    gap:0 clamp(2rem,4vw,3.4rem)}
+  .case__say--niko .case__txt{display:contents}
+  .case__say--niko .case__t{grid-column:1;grid-row:1}
+  .case__say--niko .case__p{grid-column:1;grid-row:2}
+  .case__say--niko .meta{grid-column:1;grid-row:3}
+  .case__say--niko .sitecard{grid-column:2;grid-row:1 / span 3;
+    width:100%;margin-top:.4rem}
+}
 @media(prefers-reduced-motion:reduce){
   .sitecard__t,.sitecard__t::after{transition:none}}
 
@@ -848,7 +865,7 @@ body .sh--solid::before{
       <a class="sitecard" href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">
         <span class="fr"><img src="../naoto-works/work/niko-kv@589w.webp"
                srcset="../naoto-works/work/niko-kv@380w.webp 380w, ../naoto-works/work/niko-kv@589w.webp 589w, ../naoto-works/work/niko-kv@1178w.webp 1178w"
-               sizes="min(356px, 84vw)" width="1178" height="769"
+               sizes="(min-width:861px) min(356px, 27vw), min(356px, 84vw)" width="1178" height="769"
                alt="であうにあう特設サイトのキービジュアル" loading="lazy" decoding="async"></span>
         <span class="sitecard__t">キャンペーン特設サイト（niko and &hellip;）より</span>
       </a>
