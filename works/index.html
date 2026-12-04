@@ -528,7 +528,10 @@ body .sh--solid::before{
    食い込む（実測で5px 食い込んでいた）*/
 /* 節の切れ目に罫は引かない。境目は濃い面の切り口と余白で付ける。
    上の壁の切り口から ここまで約126px あるので、線が無くても切れている */
-.coda{padding-block:clamp(2.6rem,7vh,4rem) clamp(4.4rem,7vh,5.2rem)}
+.coda{padding-block:clamp(2.6rem,7vh,4rem) clamp(4.4rem,7vh,5.2rem);
+  /* 帯のスクロールの時計を、この節のどこからでも参照できるようにする。
+     兄弟だけでは Chrome が名前を見つけられず、棒が端で固まっていた */
+  timeline-scope:--pv}
 .coda__t{font-family:"Yusei Magic",sans-serif;font-weight:400;
   font-size:clamp(1.08rem,2.3vw,1.36rem);line-height:1.5}
 .coda__p{margin-top:.85rem;color:var(--sub);
@@ -536,6 +539,8 @@ body .sh--solid::before{
 .pv__row{margin-top:clamp(1.6rem,4.4vh,2.3rem);display:flex;flex-wrap:wrap;
   align-items:flex-end;gap:clamp(1rem,2.6vw,1.8rem)}
 .pv__i{margin:0}
+/* 横に流れるのは狭い画面だけ。広い画面は折り返すので出さない */
+.pv__hint{display:none}
 /* 額は高さが決まっているので、ここだけマットを px で取る（% は横幅に対して
    効くので、幅が絵のかたちで決まるこの列では使えない）*/
 .pv__row .fr{padding:9px}
@@ -554,6 +559,35 @@ body .sh--solid::before{
   .pv__row::-webkit-scrollbar{display:none}
   .pv__i{flex:none;scroll-snap-align:start}
   .pv__row img{height:150px}
+  /* 横に流れていることが分かるようにする。
+     中身1017pxに対して画面は360〜430px＝3分の1強しか見えていない。
+     画面の端で切れているだけでは伝わらなかった。
+     棒は帯の「次の兄弟」に置くこと。名前を付けたスクロールの時計は、
+     その要素の子孫と、あとに続く兄弟からしか見えない */
+  .pv__row{scroll-timeline:--pv inline}
+  .pv__hint{display:flex;align-items:center;gap:.9em;margin-top:.25rem;
+    font-size:.78rem;color:var(--sub);line-height:1.6;letter-spacing:.02em}
+  .pv__hint b{font-weight:400;flex:none}
+  .pv__bar{position:relative;flex:1;height:3px;border-radius:2px;
+    background:var(--ink-12);overflow:hidden}
+  .pv__bar i{position:absolute;top:0;bottom:0;left:0;width:38%;
+    border-radius:2px;background:var(--sub)}
+}
+/* つまみの幅は「見えている割合」に合わせる（中身1017pxに対する画面の幅）。
+   390pxなら 390/1017＝38%。端まで行くと自分の幅の (100-38)/38 ＝ 163% 進む。
+   画面が広いほど見えている割合も増えるので、560px以上は太くする */
+@keyframes pvbar{from{translate:0}to{translate:163%}}
+@keyframes pvbar-w{from{translate:0}to{translate:72%}}
+@media(min-width:560px) and (max-width:700px){
+  .pv__bar i{width:58%}
+}
+@supports (animation-timeline:scroll()){
+  @media(max-width:700px){
+    .pv__bar i{animation:pvbar linear both;animation-timeline:--pv}
+  }
+  @media(min-width:560px) and (max-width:700px){
+    .pv__bar i{animation-name:pvbar-w}
+  }
 }
 
 /* ===== 動き。ホバーではなくスクロールで出す =====
@@ -1015,6 +1049,7 @@ body .sh--solid::before{
          alt="列に並ぶ人々の頭の上に思いがうかぶ、動くイラスト" loading="lazy" decoding="async">
     </span></figure>
   </div>
+  <p class="pv__hint" aria-hidden="true"><b>よこにスライド</b><span class="pv__bar"><i></i></span></p>
 </section>
 <section class="next">
   <a href="../faq/">
