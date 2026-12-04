@@ -337,16 +337,6 @@ body .sh--solid::before{
    「誰の仕事か」と「どこに載ったか」が離れていた */
 .sitecard{display:block;width:min(100%,380px);
   margin-top:clamp(1.1rem,3vh,1.6rem);text-decoration:none;color:var(--sub)}
-.sitecard__t{position:relative;display:inline-block;max-width:100%;
-  margin-top:.7rem;padding-right:1.4em;
-  font-size:.78rem;line-height:1.6;transition:color .18s ease}
-.sitecard__t::after{content:"";position:absolute;right:.2em;top:.55em;
-  width:.8em;height:.8em;background-color:currentColor;
-  -webkit-mask:var(--arw) center/contain no-repeat;
-          mask:var(--arw) center/contain no-repeat;
-  transition:translate .18s ease}
-.sitecard:hover .sitecard__t{color:var(--burnt)}
-.sitecard:hover .sitecard__t::after{translate:.18em -.18em}
 .sitecard:focus-visible{outline:3px solid var(--burnt);outline-offset:5px}
 /* 広い画面では2段にする。左に文、右にモデルの画像。
    画像を左に置くと、文の左端が右へずれて ページ全体の左ぞろえ（178px）が崩れる。
@@ -364,8 +354,6 @@ body .sh--solid::before{
   .case__say--niko .sitecard{grid-column:2;grid-row:1 / span 3;
     width:100%;margin-top:.4rem}
 }
-@media(prefers-reduced-motion:reduce){
-  .sitecard__t,.sitecard__t::after{transition:none}}
 
 /* ===== 担当した14回 =====
    スマホで「押したら飛べる」ことが伝わっていなかった。実測したら行の高さが
@@ -383,8 +371,6 @@ body .sh--solid::before{
 .eps__intro{margin-top:clamp(1.4rem,3.6vh,1.9rem)}
 .eps__lead{color:var(--sub);
   font-size:clamp(.82rem,1.35vw,.9rem);line-height:1.9;max-width:38em}
-.eps__lead--in{margin-top:.7rem;color:var(--faint);font-size:.8rem}
-@media(max-width:700px){.eps__lead--in{margin-top:1rem}}
 
 /* ===== 14行は、狭い画面では途中まで =====
    スマホだと14行で画面3つ分になり、その先（代官山の仕事）まで指が届かない。
@@ -896,12 +882,11 @@ body .sh--solid::before{
       <!-- 先方のキービジュアル（モデルの写真）。本人の絵ではないので
            最初の1画面には出さない。「どこに載っているか」の証拠として、
            クライアント・代理店の表の真上に置く -->
-      <a class="sitecard" href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">
+      <a class="sitecard" href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener" aria-label="であうにあう特設サイトを開きます（別のタブ）">
         <span class="fr"><img src="../naoto-works/work/niko-kv@589w.webp"
                srcset="../naoto-works/work/niko-kv@380w.webp 380w, ../naoto-works/work/niko-kv@589w.webp 589w, ../naoto-works/work/niko-kv@1178w.webp 1178w"
                sizes="(min-width:861px) min(356px, 27vw), min(356px, 84vw)" width="1178" height="769"
                alt="であうにあう特設サイトのキービジュアル" loading="lazy" decoding="async"></span>
-        <span class="sitecard__t">キャンペーン特設サイト（niko and &hellip;）より</span>
       </a>
       <dl class="meta">
         <div><dt>クライアント</dt><dd>niko and &hellip;</dd></div>
@@ -920,11 +905,10 @@ body .sh--solid::before{
     <p class="eps__lead">イラストは1点ずつ、取材を受けたご本人の話と組みで掲載されています。
       絵だけ切り出すと そのつながりが落ちるので、担当した14回ぶんは
       <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
-    <p class="eps__lead eps__lead--in">担当した14回です。おすと、その回が別のタブで開きます。</p>
   </div>
   <div class="eps__box col">
     <details class="eps__wrap" open>
-      <summary class="eps__more"><span class="is-shut">14回ぜんぶ見る</span><span class="is-open">とじる</span></summary>
+      <summary class="eps__more"><span class="is-shut">すべて見る</span><span class="is-open">とじる</span></summary>
     </details>
   <ul class="eps">
       <li><a href="https://www.nikoand.jp/2026_campaign/deauniau2026/?episode=7" target="_blank" rel="noopener"><span class="eps__no">0019</span><span class="eps__t">家族の個性は6人</span></a></li>
