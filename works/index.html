@@ -126,14 +126,13 @@ img{display:block;max-width:100%;height:auto}
   -webkit-mask-size:480px 24px,100% calc(100% - 48px),480px 24px;
           mask-size:480px 24px,100% calc(100% - 48px),480px 24px;
   -webkit-mask-position:0 0,0 24px,0 100%;mask-position:0 0,0 24px,0 100%}
-/* 切り口に厚みを出す。紙の側から光が回り込んだぶん、縁の内側をわずかに起こす。
-   型で切られる側に置いてあるので、明かりも波の形どおりに付いてくる */
-.cut-b::after,.cut-tb::after{content:"";position:absolute;left:0;right:0;bottom:0;
-  height:28px;pointer-events:none;z-index:-1;
-  background:linear-gradient(to top,rgba(242,231,213,.14),rgba(242,231,213,0))}
-.cut-tb::before{content:"";position:absolute;left:0;right:0;top:0;
-  height:28px;pointer-events:none;z-index:-1;
-  background:linear-gradient(to bottom,rgba(242,231,213,.14),rgba(242,231,213,0))}
+/* 切り口に厚みを出す明かりは、擬似要素では作らないこと。
+   z-index:-1 の擬似要素は「負の重なり」の層に入るので、
+   エンジンによっては型（mask）の外側で描かれる。そうなると
+   28px・横いっぱい・まっすぐな縁のクリームの帯が、
+   境目ごとに白い直線として出る（手元の Chrome では出ず、実機で出た）。
+   明かりが要るなら、面の background-image に重ねること。
+   背景なら必ず型に切られるので、縁からはみ出しようがない */
 
 /* 共有ヘッダーの帯も、少し下げると紙色のべたになって、濃い面の上に
    定規の線を1本引く（site-header.css の .sh::before ＝ 地＋border-bottom 1.5px
