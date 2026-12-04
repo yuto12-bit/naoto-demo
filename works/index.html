@@ -222,8 +222,6 @@ body .sh--solid::before{
   font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.4;letter-spacing:.01em}
 .stage__lead{margin-top:clamp(.6rem,1.6vh,.9rem);color:var(--stage-sub);
   font-size:clamp(.84rem,1.4vw,.95rem);line-height:1.9;max-width:36em}
-.stage__n{margin-top:clamp(.9rem,2.4vh,1.3rem);color:var(--stage-sub);
-  font-size:clamp(.74rem,1.2vw,.82rem);line-height:1.8}
 
 /* ===== 重ねた紙（回る） =====
    14回のうち5枚を、配ったカードのように重ねて置く。
@@ -244,8 +242,10 @@ body .sh--solid::before{
    ・たて 上ぞろえなので小さい札ほど中心が上に来る（-9.8% / -15.5%）
    高さは真ん中の正方形そのもの＝幅の0.44倍。
 
-   画面の高さでも止める。上の見出し・リード・下の注記で 284px 使うので、
-   0.44W + 284 ≤ 画面の高さ → W ≤ 2.27(高さ-284) */
+   画面の高さでも止める。上の見出し・リードと、下の壁の余白で約280px 使うので、
+   0.44W + 280 ≤ 画面の高さ → W ≤ 2.27(高さ-280)。
+   束の下にあった注記は消した。そのぶん、いまは壁の下端（切り口）まで
+   折り返しの上に収まる。式はそのままでよい（11サイズで実測した）*/
 .fan{position:relative;width:min(96vw,1380px,calc(227vh - 645px));
   aspect-ratio:100 / 44;
   margin:clamp(.9rem,2.2vh,1.5rem) auto 0}
@@ -309,15 +309,15 @@ body .sh--solid::before{
 /* 本文の中の行き先。箱で囲わず、下線の太さで押せることを示す。
    新しく文を足したら、必ずこの並びにも足すこと。
    足し忘れると、そこだけ既定の青い下線のまま出る（実際に出た）*/
-.case__p a,.meta a,.eps__lead a{color:var(--ink);text-decoration:none;
+.case__p a,.meta a{color:var(--ink);text-decoration:none;
   background-image:linear-gradient(var(--burnt),var(--burnt));
   background-repeat:no-repeat;background-position:0 100%;background-size:100% 2px;
   padding-bottom:.1em;transition:background-size .2s ease}
-.case__p a:hover,.meta a:hover,.eps__lead a:hover{background-size:100% .5em}
-.case__p a:focus-visible,.meta a:focus-visible,.eps__lead a:focus-visible{
+.case__p a:hover,.meta a:hover{background-size:100% .5em}
+.case__p a:focus-visible,.meta a:focus-visible{
   outline:2px solid var(--burnt);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){
-  .case__p a,.meta a,.eps__lead a{transition:none}}
+  .case__p a,.meta a{transition:none}}
 
 /* ===== クレジット。なおとさん側の項目立てをそのまま表に組む =====
    1行に流すと「クライアント」「代理店」「イラスト」の区別が消える。
@@ -337,6 +337,16 @@ body .sh--solid::before{
    「誰の仕事か」と「どこに載ったか」が離れていた */
 .sitecard{display:block;width:min(100%,380px);
   margin-top:clamp(1.1rem,3vh,1.6rem);text-decoration:none;color:var(--sub)}
+.sitecard__t{position:relative;display:inline-block;max-width:100%;
+  margin-top:.7rem;padding-right:1.4em;
+  font-size:.78rem;line-height:1.6;transition:color .18s ease}
+.sitecard__t::after{content:"";position:absolute;right:.2em;top:.55em;
+  width:.8em;height:.8em;background-color:currentColor;
+  -webkit-mask:var(--arw) center/contain no-repeat;
+          mask:var(--arw) center/contain no-repeat;
+  transition:translate .18s ease}
+.sitecard:hover .sitecard__t{color:var(--burnt)}
+.sitecard:hover .sitecard__t::after{translate:.18em -.18em}
 .sitecard:focus-visible{outline:3px solid var(--burnt);outline-offset:5px}
 /* 広い画面では2段にする。左に文、右にモデルの画像。
    画像を左に置くと、文の左端が右へずれて ページ全体の左ぞろえ（178px）が崩れる。
@@ -363,14 +373,6 @@ body .sh--solid::before{
    → ①行を56px以上 ②行間8px ③右端に外部リンクの矢印 ④押している間の下地色
    （スマホにホバーは無いので :active を必ず書く）⑤直前に行き先を文で言う */
 /* padding の短縮形は使わない。.col の padding-inline（段そろえ）が消える */
-/* 読み幅を詰める max-width は、段そろえ（.col）と同じ要素に書かないこと。
-   .col は左右に大きな padding を持っていて、border-box では
-   max-width が「padding込みの幅」を頭打ちにする。
-   38em を .col 自身に書いたら、本文が 191px の細い柱になった。実際そうなった。
-   段そろえの箱（.eps__intro）と、読み幅の箱（.eps__lead）を分ける */
-.eps__intro{margin-top:clamp(1.4rem,3.6vh,1.9rem)}
-.eps__lead{color:var(--sub);
-  font-size:clamp(.82rem,1.35vw,.9rem);line-height:1.9;max-width:38em}
 
 /* ===== 14行は、狭い画面では途中まで =====
    スマホだと14行で画面3つ分になり、その先（代官山の仕事）まで指が届かない。
@@ -382,7 +384,7 @@ body .sh--solid::before{
    つまみ（details）は DOM では一覧の前に置くこと。
    CSS は前の兄弟しか見られないので、[open] で一覧を切り替えるには
    つまみが先に無いといけない。見た目の上下は order で入れ替える */
-.eps__box{display:flex;flex-direction:column}
+.eps__box{margin-top:clamp(1.6rem,4vh,2.4rem);display:flex;flex-direction:column}
 .eps__box .eps{order:1}
 .eps__wrap{order:2}
 @media(max-width:700px){
@@ -415,6 +417,7 @@ body .sh--solid::before{
   .eps__wrap[open] .eps__more{background:none}
 }
 @media(prefers-reduced-motion:reduce){
+  .sitecard__t,.sitecard__t::after{transition:none}
   .eps__more,.eps__more::after{transition:none}}
 .eps{list-style:none;margin:clamp(.7rem,2vh,1rem) 0 0;padding-block:0;
   columns:2;column-gap:clamp(1.6rem,4vw,3.2rem)}
@@ -634,7 +637,7 @@ body .sh--solid::before{
    ずれた位置で止まる（Firefox は既定でまだ未対応）*/
 @supports (animation-timeline:view()){
   @media(prefers-reduced-motion:no-preference){
-    .case__t,.case__p,.meta,.sitecard,.eps__lead,.eps li,.coda__t,.coda__p{
+    .case__t,.case__p,.meta,.sitecard,.eps li,.coda__t,.coda__p{
       animation:rise linear both;animation-timeline:view();
       animation-range:entry 6% entry 94%}
     /* 14行は1行ずつ自分のタイムラインを持つので、順ぐりに出てくる。
@@ -781,9 +784,6 @@ body .sh--solid::before{
              sizes="min(43vw, 608px)" width="620" height="620"
              alt="3人の後ろに3羽のひよこが並んでいるイラスト" decoding="async"></span></a>
     </div>
-    <div class="col">
-      <p class="stage__n">1件目「であうにあう」で描いた14名分。1枚おすと、その回が特設サイトで開きます。</p>
-    </div>
   </div>
   <!-- 束をひと目盛り回す。
        ①いちばん左（data-pos=0）を消しながら、残り4枚を1つずつ左へ送る
@@ -887,11 +887,12 @@ body .sh--solid::before{
       <!-- 先方のキービジュアル（モデルの写真）。本人の絵ではないので
            最初の1画面には出さない。「どこに載っているか」の証拠として、
            クライアント・代理店の表の真上に置く -->
-      <a class="sitecard" href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener" aria-label="であうにあう特設サイトを開きます（別のタブ）">
+      <a class="sitecard" href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">
         <span class="fr"><img src="../naoto-works/work/niko-kv@589w.webp"
                srcset="../naoto-works/work/niko-kv@380w.webp 380w, ../naoto-works/work/niko-kv@589w.webp 589w, ../naoto-works/work/niko-kv@1178w.webp 1178w"
                sizes="(min-width:861px) min(356px, 27vw), min(356px, 84vw)" width="1178" height="769"
                alt="であうにあう特設サイトのキービジュアル" loading="lazy" decoding="async"></span>
+        <span class="sitecard__t">キャンペーン特設サイト（niko and &hellip;）より</span>
       </a>
       <dl class="meta">
         <div><dt>クライアント</dt><dd>niko and &hellip;</dd></div>
@@ -904,13 +905,7 @@ body .sh--solid::before{
   </div>
 
   <!-- 担当した14回へ、1回ずつ直接飛べるようにする。
-       ここを消すと、このページから大高成の絵に辿り着く道が無くなる。
-       行き先を先に文で言う。スマホでは見た目だけでは伝わらなかった -->
-  <div class="eps__intro col">
-    <p class="eps__lead">イラストは1点ずつ、取材を受けたご本人の話と組みで掲載されています。
-      絵だけ切り出すと そのつながりが落ちるので、担当した14回ぶんは
-      <a href="https://www.nikoand.jp/2026_campaign/deauniau2026/" target="_blank" rel="noopener">特設サイト</a>でご覧ください。</p>
-  </div>
+       ここを消すと、このページから大高成の絵に辿り着く道が無くなる -->
   <div class="eps__box col">
     <details class="eps__wrap" open>
       <summary class="eps__more"><span class="is-shut">すべて見る</span><span class="is-open">とじる</span></summary>
