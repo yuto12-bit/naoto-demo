@@ -217,11 +217,11 @@ body .sh--solid::before{
   padding-block:calc(clamp(1.9rem,3.6vh,3rem) + 24px)}
 .stage__img{width:auto;height:auto;max-width:min(92vw,760px);
   max-height:min(82vh,1497px)}
-/* ページの頭。何のページかを、ひねらずに言う */
-.stage__h{font-family:"Yusei Magic",sans-serif;font-weight:400;color:var(--stage-ink);
-  font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.4;letter-spacing:.01em}
-.stage__lead{margin-top:clamp(.6rem,1.6vh,.9rem);color:var(--stage-sub);
-  font-size:clamp(.84rem,1.4vw,.95rem);line-height:1.9;max-width:36em}
+/* ページの名前。画面には出さないが、1つだけ残す。
+   h1 が無いと、このページの見出しが h2（仕事の名前）から始まってしまい、
+   読み上げと検索から見て「何のページか」が無くなる */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* ===== 重ねた紙（回る） =====
    14回のうち5枚を、配ったカードのように重ねて置く。
@@ -242,11 +242,11 @@ body .sh--solid::before{
    ・たて 上ぞろえなので小さい札ほど中心が上に来る（-9.8% / -15.5%）
    高さは真ん中の正方形そのもの＝幅の0.44倍。
 
-   画面の高さでも止める。上の見出し・リードと、下の壁の余白で約280px 使うので、
-   0.44W + 280 ≤ 画面の高さ → W ≤ 2.27(高さ-280)。
-   束の下にあった注記は消した。そのぶん、いまは壁の下端（切り口）まで
-   折り返しの上に収まる。式はそのままでよい（11サイズで実測した）*/
-.fan{position:relative;width:min(96vw,1380px,calc(227vh - 645px));
+   画面の高さでも止める。壁の中は 上の余白（ヘッダー＋少し）約85px と
+   下の余白58px だけになったので、0.44W + 143 ≤ 画面の高さ
+   → W ≤ 2.27(高さ-143)。見出し・リード・注記を外したぶん、
+   ほとんどの画面で 96vw か 1380px の頭打ちまで大きく取れる */
+.fan{position:relative;width:min(96vw,1380px,calc(227vh - 330px));
   aspect-ratio:100 / 44;
   margin:clamp(.9rem,2.2vh,1.5rem) auto 0}
 /* 束の足もとに落ちる影。壁に貼ってあるのではなく、置いてあるように見せる。
@@ -738,10 +738,7 @@ body .sh--solid::before{
      濃い面に重なっているあいだヘッダーの文字を紙色に反転させる -->
 <section class="case" id="job-niko" aria-labelledby="niko-t">
   <div class="stage stage--niko cut-b" data-sh-dark>
-    <div class="col">
-      <h1 class="stage__h">これまでの仕事</h1>
-      <p class="stage__lead">人を描く仕事をしています。2026年に手がけた2件を、どんな現場で、何を納めたのかが分かるようにまとめました。</p>
-    </div>
+    <h1 class="vh">これまでの仕事</h1>
     <!-- 束は回る。data-pos が出る場所（0=いちばん左 … 4=いちばん右、
          2が真ん中＝前）。ひと目盛りごとに全員の data-pos がひとつ減り、
          0になった1枚は消えて 4へ戻り、そこで次の絵に入れ替わる。
