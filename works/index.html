@@ -50,6 +50,13 @@
   /* 外部サイトを開く印（斜め右上の矢印）。色は mask で下地から取るので、
      この中の stroke の色は何でもよい。# は %23 に書き換えること */
   --arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.3 11.7 11.7 4.3M5.6 4.3h6.1v6.1' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* 濃い面（壁・ポスター）の端を「手で切った紙の縁」にする型。
+     480px でぴったり繰り返す波（480の倍音だけで作ってあるので継ぎ目が出ない）。
+     振れ幅9.6px。直線を何かで隠すのではなく、面そのものを切るので、
+     面の色も明かりも そのまま縁まで付いてくる。# は %23 に書き換えること。
+     作り直すときは scratchpad/cut.js */
+  --cut-t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 20' preserveAspectRatio='none'%3E%3Cpath d='M0 13.384C0.8 13.4 3.3 13.6 5.0 13.4C6.7 13.2 8.3 12.8 10.0 12.4C11.7 12.0 13.3 11.5 15.0 11.1C16.7 10.7 18.3 10.3 20.0 10.1C21.7 9.9 23.3 9.8 25.0 9.7C26.7 9.7 28.3 9.7 30.0 9.6C31.7 9.6 33.3 9.6 35.0 9.5C36.7 9.5 38.3 9.4 40.0 9.4C41.7 9.4 43.3 9.4 45.0 9.6C46.7 9.8 48.3 10.1 50.0 10.4C51.7 10.7 53.3 11.2 55.0 11.5C56.7 11.8 58.3 12.1 60.0 12.3C61.7 12.4 63.3 12.5 65.0 12.4C66.7 12.4 68.3 12.2 70.0 12.0C71.7 11.9 73.3 11.7 75.0 11.5C76.7 11.4 78.3 11.3 80.0 11.2C81.7 11.1 83.3 11.1 85.0 11.0C86.7 10.9 88.3 10.7 90.0 10.5C91.7 10.4 93.3 10.1 95.0 9.8C96.7 9.6 98.3 9.3 100.0 9.0C101.7 8.8 103.3 8.5 105.0 8.3C106.7 8.1 108.3 7.9 110.0 7.8C111.7 7.6 113.3 7.4 115.0 7.2C116.7 7.1 118.3 6.9 120.0 6.8C121.7 6.8 123.3 6.8 125.0 7.0C126.7 7.2 128.3 7.6 130.0 8.1C131.7 8.6 133.3 9.3 135.0 9.9C136.7 10.5 138.3 11.2 140.0 11.6C141.7 12.0 143.3 12.2 145.0 12.3C146.7 12.3 148.3 12.0 150.0 11.8C151.7 11.5 153.3 11.0 155.0 10.8C156.7 10.5 158.3 10.2 160.0 10.2C161.7 10.2 163.3 10.3 165.0 10.6C166.7 10.8 168.3 11.3 170.0 11.7C171.7 12.0 173.3 12.5 175.0 12.7C176.7 13.0 178.3 13.2 180.0 13.2C181.7 13.3 183.3 13.2 185.0 13.1C186.7 13.0 188.3 12.8 190.0 12.7C191.7 12.5 193.3 12.3 195.0 12.2C196.7 12.0 198.3 11.8 200.0 11.7C201.7 11.5 203.3 11.3 205.0 11.2C206.7 11.1 208.3 11.0 210.0 11.0C211.7 11.0 213.3 11.1 215.0 11.1C216.7 11.2 218.3 11.3 220.0 11.3C221.7 11.3 223.3 11.3 225.0 11.2C226.7 11.0 228.3 10.7 230.0 10.3C231.7 9.9 233.3 9.4 235.0 9.0C236.7 8.6 238.3 8.1 240.0 7.9C241.7 7.7 243.3 7.7 245.0 7.8C246.7 8.0 248.3 8.4 250.0 8.7C251.7 9.1 253.3 9.6 255.0 9.9C256.7 10.3 258.3 10.6 260.0 10.8C261.7 11.0 263.3 11.0 265.0 11.0C266.7 11.0 268.3 11.0 270.0 10.9C271.7 10.9 273.3 10.9 275.0 10.9C276.7 10.9 278.3 10.9 280.0 10.8C281.7 10.8 283.3 10.7 285.0 10.4C286.7 10.2 288.3 9.8 290.0 9.5C291.7 9.1 293.3 8.6 295.0 8.2C296.7 7.8 298.3 7.4 300.0 7.2C301.7 7.0 303.3 6.9 305.0 6.9C306.7 6.9 308.3 7.1 310.0 7.2C311.7 7.3 313.3 7.4 315.0 7.5C316.7 7.6 318.3 7.6 320.0 7.7C321.7 7.7 323.3 7.7 325.0 7.8C326.7 7.9 328.3 8.0 330.0 8.2C331.7 8.3 333.3 8.6 335.0 8.8C336.7 9.1 338.3 9.4 340.0 9.6C341.7 9.8 343.3 10.1 345.0 10.3C346.7 10.5 348.3 10.7 350.0 10.8C351.7 11.0 353.3 11.2 355.0 11.4C356.7 11.6 358.3 11.8 360.0 11.8C361.7 11.9 363.3 11.9 365.0 11.8C366.7 11.6 368.3 11.2 370.0 10.8C371.7 10.3 373.3 9.6 375.0 9.1C376.7 8.6 378.3 7.9 380.0 7.5C381.7 7.2 383.3 7.0 385.0 7.0C386.7 7.0 388.3 7.3 390.0 7.6C391.7 7.9 393.3 8.5 395.0 8.8C396.7 9.2 398.3 9.5 400.0 9.6C401.7 9.7 403.3 9.6 405.0 9.4C406.7 9.2 408.3 8.8 410.0 8.5C411.7 8.2 413.3 7.8 415.0 7.6C416.7 7.4 418.3 7.3 420.0 7.3C421.7 7.3 423.3 7.4 425.0 7.6C426.7 7.7 428.3 7.9 430.0 8.2C431.7 8.4 433.3 8.6 435.0 8.8C436.7 9.0 438.3 9.2 440.0 9.4C441.7 9.6 443.3 9.8 445.0 10.0C446.7 10.1 448.3 10.2 450.0 10.3C451.7 10.3 453.3 10.2 455.0 10.2C456.7 10.2 458.3 10.0 460.0 10.0C461.7 10.1 463.3 10.1 465.0 10.2C466.7 10.4 468.3 10.7 470.0 11.1C471.7 11.5 473.3 12.0 475.0 12.4C476.7 12.8 479.2 13.2 480.0 13.4L480 20L0 20Z' fill='%23fff'/%3E%3C/svg%3E");
+  --cut-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 20' preserveAspectRatio='none'%3E%3Cg transform='translate(0 20) scale(1 -1)'%3E%3Cpath d='M0 13.384C0.8 13.4 3.3 13.6 5.0 13.4C6.7 13.2 8.3 12.8 10.0 12.4C11.7 12.0 13.3 11.5 15.0 11.1C16.7 10.7 18.3 10.3 20.0 10.1C21.7 9.9 23.3 9.8 25.0 9.7C26.7 9.7 28.3 9.7 30.0 9.6C31.7 9.6 33.3 9.6 35.0 9.5C36.7 9.5 38.3 9.4 40.0 9.4C41.7 9.4 43.3 9.4 45.0 9.6C46.7 9.8 48.3 10.1 50.0 10.4C51.7 10.7 53.3 11.2 55.0 11.5C56.7 11.8 58.3 12.1 60.0 12.3C61.7 12.4 63.3 12.5 65.0 12.4C66.7 12.4 68.3 12.2 70.0 12.0C71.7 11.9 73.3 11.7 75.0 11.5C76.7 11.4 78.3 11.3 80.0 11.2C81.7 11.1 83.3 11.1 85.0 11.0C86.7 10.9 88.3 10.7 90.0 10.5C91.7 10.4 93.3 10.1 95.0 9.8C96.7 9.6 98.3 9.3 100.0 9.0C101.7 8.8 103.3 8.5 105.0 8.3C106.7 8.1 108.3 7.9 110.0 7.8C111.7 7.6 113.3 7.4 115.0 7.2C116.7 7.1 118.3 6.9 120.0 6.8C121.7 6.8 123.3 6.8 125.0 7.0C126.7 7.2 128.3 7.6 130.0 8.1C131.7 8.6 133.3 9.3 135.0 9.9C136.7 10.5 138.3 11.2 140.0 11.6C141.7 12.0 143.3 12.2 145.0 12.3C146.7 12.3 148.3 12.0 150.0 11.8C151.7 11.5 153.3 11.0 155.0 10.8C156.7 10.5 158.3 10.2 160.0 10.2C161.7 10.2 163.3 10.3 165.0 10.6C166.7 10.8 168.3 11.3 170.0 11.7C171.7 12.0 173.3 12.5 175.0 12.7C176.7 13.0 178.3 13.2 180.0 13.2C181.7 13.3 183.3 13.2 185.0 13.1C186.7 13.0 188.3 12.8 190.0 12.7C191.7 12.5 193.3 12.3 195.0 12.2C196.7 12.0 198.3 11.8 200.0 11.7C201.7 11.5 203.3 11.3 205.0 11.2C206.7 11.1 208.3 11.0 210.0 11.0C211.7 11.0 213.3 11.1 215.0 11.1C216.7 11.2 218.3 11.3 220.0 11.3C221.7 11.3 223.3 11.3 225.0 11.2C226.7 11.0 228.3 10.7 230.0 10.3C231.7 9.9 233.3 9.4 235.0 9.0C236.7 8.6 238.3 8.1 240.0 7.9C241.7 7.7 243.3 7.7 245.0 7.8C246.7 8.0 248.3 8.4 250.0 8.7C251.7 9.1 253.3 9.6 255.0 9.9C256.7 10.3 258.3 10.6 260.0 10.8C261.7 11.0 263.3 11.0 265.0 11.0C266.7 11.0 268.3 11.0 270.0 10.9C271.7 10.9 273.3 10.9 275.0 10.9C276.7 10.9 278.3 10.9 280.0 10.8C281.7 10.8 283.3 10.7 285.0 10.4C286.7 10.2 288.3 9.8 290.0 9.5C291.7 9.1 293.3 8.6 295.0 8.2C296.7 7.8 298.3 7.4 300.0 7.2C301.7 7.0 303.3 6.9 305.0 6.9C306.7 6.9 308.3 7.1 310.0 7.2C311.7 7.3 313.3 7.4 315.0 7.5C316.7 7.6 318.3 7.6 320.0 7.7C321.7 7.7 323.3 7.7 325.0 7.8C326.7 7.9 328.3 8.0 330.0 8.2C331.7 8.3 333.3 8.6 335.0 8.8C336.7 9.1 338.3 9.4 340.0 9.6C341.7 9.8 343.3 10.1 345.0 10.3C346.7 10.5 348.3 10.7 350.0 10.8C351.7 11.0 353.3 11.2 355.0 11.4C356.7 11.6 358.3 11.8 360.0 11.8C361.7 11.9 363.3 11.9 365.0 11.8C366.7 11.6 368.3 11.2 370.0 10.8C371.7 10.3 373.3 9.6 375.0 9.1C376.7 8.6 378.3 7.9 380.0 7.5C381.7 7.2 383.3 7.0 385.0 7.0C386.7 7.0 388.3 7.3 390.0 7.6C391.7 7.9 393.3 8.5 395.0 8.8C396.7 9.2 398.3 9.5 400.0 9.6C401.7 9.7 403.3 9.6 405.0 9.4C406.7 9.2 408.3 8.8 410.0 8.5C411.7 8.2 413.3 7.8 415.0 7.6C416.7 7.4 418.3 7.3 420.0 7.3C421.7 7.3 423.3 7.4 425.0 7.6C426.7 7.7 428.3 7.9 430.0 8.2C431.7 8.4 433.3 8.6 435.0 8.8C436.7 9.0 438.3 9.2 440.0 9.4C441.7 9.6 443.3 9.8 445.0 10.0C446.7 10.1 448.3 10.2 450.0 10.3C451.7 10.3 453.3 10.2 455.0 10.2C456.7 10.2 458.3 10.0 460.0 10.0C461.7 10.1 463.3 10.1 465.0 10.2C466.7 10.4 468.3 10.7 470.0 11.1C471.7 11.5 473.3 12.0 475.0 12.4C476.7 12.8 479.2 13.2 480.0 13.4L480 20L0 20Z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E");
   --im-paper:url("../naoto-assets/tile/paper-white@512w.webp");
   --col:1084px;--pad:clamp(1.3rem,5vw,3rem)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -89,14 +96,56 @@ img{display:block;max-width:100%;height:auto}
 }
 @media(prefers-reduced-motion:reduce){.fr{transition:none}}
 
+
+/* ===== 紙と濃い面の境目 =====
+   いちばん雑に見えていたのは、画面いっぱいの濃い面が定規で引いたように
+   ぷつりと終わって、いきなり紙になるところ
+   （実測：クリーム #DDD2C0 と 墨 #17120E が1pxで隣りあっていた）。
+   濃い面を「紙の上に置いた、手で切った一枚」として扱う。
+
+   型（mask）は面そのものに掛けること。縁だけ別の帯を重ねて隠そうとすると、
+   紙の地は画素ごとに #CCC3B2〜#E7DDCA と振れている（タイルの目）ので、
+   べた塗りの帯が「のっぺりした継ぎ足し」として浮く。
+   面を切れば、面の色も下からの明かりも そのまま縁まで付いてくる。
+
+   型は3枚を足し合わせる：上の縁／まんなか（べた）／下の縁。
+   かならず重ならないように置くこと。重ねると、足し合わせ方の既定値が
+   ブラウザごとに違うので結果が変わる。
+   いちばん上の壁は、上が紙ではなく画面の端なので下だけ切る */
+.cut-b,.cut-tb{
+  -webkit-mask-repeat:no-repeat,repeat-x;mask-repeat:no-repeat,repeat-x;
+  -webkit-mask-image:linear-gradient(#000,#000),var(--cut-b);
+          mask-image:linear-gradient(#000,#000),var(--cut-b);
+  -webkit-mask-size:100% calc(100% - 20px),480px 20px;
+          mask-size:100% calc(100% - 20px),480px 20px;
+  -webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%}
+.cut-tb{
+  -webkit-mask-repeat:repeat-x,no-repeat,repeat-x;mask-repeat:repeat-x,no-repeat,repeat-x;
+  -webkit-mask-image:var(--cut-t),linear-gradient(#000,#000),var(--cut-b);
+          mask-image:var(--cut-t),linear-gradient(#000,#000),var(--cut-b);
+  -webkit-mask-size:480px 20px,100% calc(100% - 40px),480px 20px;
+          mask-size:480px 20px,100% calc(100% - 40px),480px 20px;
+  -webkit-mask-position:0 0,0 20px,0 100%;mask-position:0 0,0 20px,0 100%}
+/* 切り口に厚みを出す。紙の側から光が回り込んだぶん、縁の内側をわずかに起こす。
+   型で切られる側に置いてあるので、明かりも波の形どおりに付いてくる */
+.cut-b::after,.cut-tb::after{content:"";position:absolute;left:0;right:0;bottom:0;
+  height:28px;pointer-events:none;z-index:-1;
+  background:linear-gradient(to top,rgba(242,231,213,.14),rgba(242,231,213,0))}
+.cut-tb::before{content:"";position:absolute;left:0;right:0;top:0;
+  height:28px;pointer-events:none;z-index:-1;
+  background:linear-gradient(to bottom,rgba(242,231,213,.14),rgba(242,231,213,0))}
+
 /* ===== 仕事ひとつ分 ===== */
 /* 壁が節の先頭に来るので、上の余白は取らない */
 .case{padding-block:0 clamp(2.4rem,8vh,4.6rem)}
-.case+.case{border-top:1.5px solid var(--line)}
+/* 節の罫は引かない。次の節は濃い面（切り口）から始まるので、
+   その20px上に細い線が1本だけ残って「切り忘れ」に見えた
+   （実測：ポスター上端の1px上が #C9B59B ちょうど）。
+   節の切れ目は、面そのものと前の節の下余白で足りている */
 
 /* ===== 壁。仕事ひとつを、画面の端から端まででドンと出す ===== */
 .stage{position:relative;
-  padding-block:clamp(1.2rem,3vh,2.1rem) clamp(1.6rem,3.8vh,2.8rem)}
+  padding-block:clamp(1.2rem,3vh,2.1rem) calc(clamp(1.6rem,3.8vh,2.8rem) + 20px)}
 /* 壁は塗りつぶしの黒にしない。白い紙を5枚も掛けるので、
    地が平らだと「黒い帯に貼った」ようにしか見えなかった。
    ①束の後ろに当たる明かり ②下のほうに本人の焼けた橙 ③紙の目
@@ -124,7 +173,7 @@ img{display:block;max-width:100%;height:auto}
    （四隅も縁の中点も #181755 で同じだった）。横に同じ色が続くので
    画面いっぱいの一枚に見える。1画素も引き伸ばしていないし切ってもいない */
 .stage--vii{background:#181755;display:flex;justify-content:center;align-items:center;
-  padding-block:clamp(1.9rem,3.6vh,3rem)}
+  padding-block:calc(clamp(1.9rem,3.6vh,3rem) + 20px)}
 .stage__img{width:auto;height:auto;max-width:min(92vw,760px);
   max-height:min(82vh,1497px)}
 /* ページの頭。何のページかを、ひねらずに言う */
@@ -204,7 +253,7 @@ img{display:block;max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){.fan__c{transition:none}}
 
 /* ===== 絵のあとに来る言葉 ===== */
-.case__say{margin-top:clamp(1.3rem,3.4vh,2rem);display:grid;
+.case__say{margin-top:clamp(2.2rem,5vh,3.2rem);display:grid;
   gap:clamp(1.3rem,3vw,2.6rem)}
 /* 先方の名前を大きく出す。ディレクターが見るのは一瞬なので、
    「どこの仕事か」が離れていても読めることを優先した */
@@ -368,7 +417,8 @@ img{display:block;max-width:100%;height:auto}
 /* 絵の高さの決め方：上から ヘッダー62 ＋ 見出し ＋ 額 ＋ 説明 ＋ 印 で
    1画面に収める。額の高さは幅の1.3123倍（マット3.2%ぶん込み）なので
    幅 ≒ 0.762 ×（画面の高さ − 文字まわり約200px）→ 70vh - 160px */
-.reel{--reelw:min(92vw,560px,calc(70vh - 160px));
+.reel{position:relative;margin-top:clamp(2.4rem,6vh,3.8rem);
+  --reelw:min(92vw,560px,calc(70vh - 180px));
   /* 壁は塗りつぶしの黒にしない。FVと同じ組み立てにして、1枚のページに見せる。
      明かりは弱く、四隅は沈めたまま。強く当てると壁ぜんぶが茶色い面になって、
      額が壁から浮かなくなる */
@@ -382,7 +432,7 @@ img{display:block;max-width:100%;height:auto}
   background-blend-mode:normal,normal,multiply}
 .reel__stick{display:grid;justify-items:center;align-content:center;
   /* 掛かっている間はヘッダーが上に重なるので、その高さを内側に取る */
-  padding-block:calc(var(--sh-h) + clamp(.6rem,1.6vh,1.1rem)) clamp(1.2rem,2.6vh,1.9rem)}
+  padding-block:calc(var(--sh-h) + clamp(.6rem,1.6vh,1.1rem)) calc(clamp(1.2rem,2.6vh,1.9rem) + 20px)}
 /* 名札・絵・説明・印の左端をそろえる。
    それぞれを真ん中ぞろえにすると、行ごとに左端が動いて落ち着かない */
 .reel__in{width:var(--reelw);display:grid;justify-items:start;
@@ -530,7 +580,7 @@ img{display:block;max-width:100%;height:auto}
        外に出すと、まだ動いている途中で壁ごと流れていく。
        100svh で取るのは、スマホで上のバーが出ているときに
        額が画面から はみ出さないようにするため */
-    .reel{--reelw:min(92vw,500px,calc(70svh - 160px));
+    .reel{--reelw:min(92vw,500px,calc(70svh - 180px));
       height:300vh;view-timeline:--reel block}
     .reel__stick{position:sticky;top:0;height:100svh;align-content:center}
     /* スマホは指でスクロールする量が増えるので、掛けている長さを詰める。
@@ -602,7 +652,7 @@ img{display:block;max-width:100%;height:auto}
      本人が描いた絵そのものにする。data-sh-dark は共有ヘッダーの仕掛けで、
      濃い面に重なっているあいだヘッダーの文字を紙色に反転させる -->
 <section class="case" id="job-niko" aria-labelledby="niko-t">
-  <div class="stage stage--niko" data-sh-dark>
+  <div class="stage stage--niko cut-b" data-sh-dark>
     <div class="col">
       <h1 class="stage__h">これまでの仕事</h1>
       <p class="stage__lead">人を描く仕事をしています。2026年に手がけた2件を、どんな現場で、何を納めたのかが分かるようにまとめました。</p>
@@ -808,7 +858,7 @@ img{display:block;max-width:100%;height:auto}
 </section>
 
 <section class="case" id="job-vii" aria-labelledby="vii-t">
-  <figure class="stage stage--vii" data-sh-dark>
+  <figure class="stage stage--vii cut-tb" data-sh-dark>
     <img class="stage__img" src="../naoto-works/work/vii-poster@1080w.webp"
          srcset="../naoto-works/work/vii-poster@540w.webp 540w, ../naoto-works/work/vii-poster@810w.webp 810w, ../naoto-works/work/vii-poster@1080w.webp 1080w"
          sizes="min(90vw, 760px, 59vh)" width="1080" height="1497"
@@ -830,7 +880,7 @@ img{display:block;max-width:100%;height:auto}
        3枚は同じ場所に重ねてあり、スクロールの進みで2枚目・3枚目が
        うっすら重なる（CSS の .reel を参照）。
        順は その日の順＝描いている／仕上がった一枚／受け取った人 -->
-  <div class="reel" data-sh-dark>
+  <div class="reel cut-tb" data-sh-dark>
     <div class="reel__stick">
       <div class="reel__in">
       <p class="reel__label">その日の記録</p>
@@ -839,7 +889,7 @@ img{display:block;max-width:100%;height:auto}
           <span class="fr">
             <img src="../naoto-works/work/vii-draw@550w.webp"
                  srcset="../naoto-works/work/vii-draw@360w.webp 360w, ../naoto-works/work/vii-draw@550w.webp 550w, ../naoto-works/work/vii-draw@760w.webp 760w, ../naoto-works/work/vii-draw@1100w.webp 1100w"
-                 sizes="min(87vw, 525px, calc(66vh - 149px))" width="1100" height="1466"
+                 sizes="min(87vw, 525px, calc(66vh - 168px))" width="1100" height="1466"
                  alt="マーカーを並べ、店内でその場で描く大高成" loading="lazy" decoding="async">
           </span>
           <figcaption class="reel__cap"><b>01</b>店内にマーカーを並べて、その場で描く</figcaption>
@@ -848,7 +898,7 @@ img{display:block;max-width:100%;height:auto}
           <span class="fr">
             <img src="../naoto-works/work/vii-piece@550w.webp"
                  srcset="../naoto-works/work/vii-piece@360w.webp 360w, ../naoto-works/work/vii-piece@550w.webp 550w, ../naoto-works/work/vii-piece@760w.webp 760w, ../naoto-works/work/vii-piece@1100w.webp 1100w"
-                 sizes="min(87vw, 525px, calc(66vh - 149px))" width="1100" height="1467"
+                 sizes="min(87vw, 525px, calc(66vh - 168px))" width="1100" height="1467"
                  alt="その場で仕上げた一枚の人物イラスト" loading="lazy" decoding="async">
           </span>
           <figcaption class="reel__cap"><b>02</b>仕上がった一枚。その場でお渡しする</figcaption>
@@ -857,7 +907,7 @@ img{display:block;max-width:100%;height:auto}
           <span class="fr">
             <img src="../naoto-works/work/vii-guest-b@550w.webp"
                  srcset="../naoto-works/work/vii-guest-b@360w.webp 360w, ../naoto-works/work/vii-guest-b@550w.webp 550w, ../naoto-works/work/vii-guest-b@760w.webp 760w, ../naoto-works/work/vii-guest-b@1100w.webp 1100w"
-                 sizes="min(87vw, 525px, calc(66vh - 149px))" width="1100" height="1467"
+                 sizes="min(87vw, 525px, calc(66vh - 168px))" width="1100" height="1467"
                  alt="描きあがったイラストを手にした来場者と大高成" loading="lazy" decoding="async">
           </span>
           <figcaption class="reel__cap"><b>03</b>受け取った方と、描いた本人</figcaption>
