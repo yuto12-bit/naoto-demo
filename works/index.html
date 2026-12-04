@@ -135,6 +135,25 @@ img{display:block;max-width:100%;height:auto}
   height:28px;pointer-events:none;z-index:-1;
   background:linear-gradient(to bottom,rgba(242,231,213,.14),rgba(242,231,213,0))}
 
+/* 共有ヘッダーの帯も、少し下げると紙色のべたになって、濃い面の上に
+   定規の線を1本引く（site-header.css の .sh::before ＝ 地＋border-bottom 1.5px
+   ＋下に落ちる影）。スマホは濃い面が画面を占めるので、
+   セクションごとにこの線が横切って いちばん目につく。
+   帯にも同じ切り口を当てる。
+   ・型は帯（::before）だけに掛けること。.sh に掛けると文字まで切れる
+   ・帯は61〜66pxしかないので、切り口は半分の12pxに潰して使う
+     （--cut-b は preserveAspectRatio:none。mask-size で潰せば振れ幅も半分）
+   ・border-bottom と影は切り口より外なので、型といっしょに消える
+   site-header.css は5ページ共通なので触らない。ここだけの上書きにする
+   （body を足して、共有CSSより細かい指定にしてある）*/
+body .sh--solid::before{
+  -webkit-mask-repeat:no-repeat,repeat-x;mask-repeat:no-repeat,repeat-x;
+  -webkit-mask-image:linear-gradient(#000,#000),var(--cut-b);
+          mask-image:linear-gradient(#000,#000),var(--cut-b);
+  -webkit-mask-size:100% calc(100% - 12px),480px 12px;
+          mask-size:100% calc(100% - 12px),480px 12px;
+  -webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%}
+
 /* ===== 仕事ひとつ分 ===== */
 /* 壁が節の先頭に来るので、上の余白は取らない */
 .case{padding-block:0 clamp(2.4rem,8vh,4.6rem)}
