@@ -126,13 +126,17 @@ img{display:block;max-width:100%;height:auto}
   -webkit-mask-size:480px 24px,100% calc(100% - 48px),480px 24px;
           mask-size:480px 24px,100% calc(100% - 48px),480px 24px;
   -webkit-mask-position:0 0,0 24px,0 100%;mask-position:0 0,0 24px,0 100%}
-/* 切り口に厚みを出す明かりは、擬似要素では作らないこと。
-   z-index:-1 の擬似要素は「負の重なり」の層に入るので、
-   エンジンによっては型（mask）の外側で描かれる。そうなると
-   28px・横いっぱい・まっすぐな縁のクリームの帯が、
-   境目ごとに白い直線として出る（手元の Chrome では出ず、実機で出た）。
-   明かりが要るなら、面の background-image に重ねること。
-   背景なら必ず型に切られるので、縁からはみ出しようがない */
+/* 切り口に厚みを出す明かりは、**面の background-image** に重ねること。
+   擬似要素では作らない。z-index:-1 の擬似要素は「負の重なり」の層に入るので、
+   エンジンによっては型（mask）の外側で描かれ、
+   横いっぱい・まっすぐな縁のクリームの帯が境目ごとに白い直線として出る
+   （手元の Chrome では出ず、実機で出た）。背景なら必ず型に切られる。
+
+   濃さは「切り口が通るところで一定」にすること。
+   切り口は面の端から 6.5〜17.5px のあいだを波打つので、
+   端から18pxまでを同じ濃さにしておけば、縁の明るさが波のどこでも同じになる。
+   そこから44pxまでかけて消す＝厚み。消えきるところは一定の距離だが、
+   濃さ0へのなだらかな終わりなので線にはならない */
 
 /* 共有ヘッダーの帯も、少し下げると紙色のべたになって、濃い面の上に
    定規の線を1本引く（site-header.css の .sh::before ＝ 地＋border-bottom 1.5px
@@ -187,12 +191,13 @@ body .sh--solid::before{
    body と同じ multiply で掛けること。追加の読み込みも無い */
 .stage--niko{background-color:var(--stage);
   background-image:
+    linear-gradient(to top,rgba(242,231,213,.09) 0 18px,rgba(242,231,213,0) 44px),
     radial-gradient(56% 46% at 50% 52%,rgba(242,231,213,.20),rgba(242,231,213,0) 74%),
     radial-gradient(94% 54% at 50% 106%,rgba(169,59,20,.58),rgba(169,59,20,0) 74%),
     var(--im-paper);
-  background-size:auto,auto,320px;
-  background-repeat:no-repeat,no-repeat,repeat;
-  background-blend-mode:normal,normal,multiply}
+  background-size:auto,auto,auto,320px;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat;
+  background-blend-mode:normal,normal,normal,multiply}
 /* 壁は画面のてっぺんから敷く。共有ヘッダーの空き（.sh-gap）は使わず、
    同じ高さを壁の内側の余白として取る。
    こうしないと、いちばん上だけヘッダーが紙の上に乗ることになり、
@@ -203,7 +208,12 @@ body .sh--solid::before{
 /* 2件目は本人がデザインしたポスター。地の色は絵の縁の画素そのもの
    （四隅も縁の中点も #181755 で同じだった）。横に同じ色が続くので
    画面いっぱいの一枚に見える。1画素も引き伸ばしていないし切ってもいない */
-.stage--vii{background:#181755;display:flex;justify-content:center;align-items:center;
+.stage--vii{background-color:#181755;
+  background-image:
+    linear-gradient(to bottom,rgba(242,231,213,.09) 0 18px,rgba(242,231,213,0) 44px),
+    linear-gradient(to top,rgba(242,231,213,.09) 0 18px,rgba(242,231,213,0) 44px);
+  background-repeat:no-repeat,no-repeat;
+  display:flex;justify-content:center;align-items:center;
   padding-block:calc(clamp(1.9rem,3.6vh,3rem) + 24px)}
 .stage__img{width:auto;height:auto;max-width:min(92vw,760px);
   max-height:min(82vh,1497px)}
@@ -455,12 +465,14 @@ body .sh--solid::before{
      額が壁から浮かなくなる */
   background-color:var(--stage);
   background-image:
+    linear-gradient(to bottom,rgba(242,231,213,.09) 0 18px,rgba(242,231,213,0) 44px),
+    linear-gradient(to top,rgba(242,231,213,.09) 0 18px,rgba(242,231,213,0) 44px),
     radial-gradient(50% 44% at 50% 44%,rgba(242,231,213,.17),rgba(242,231,213,0) 72%),
     radial-gradient(92% 48% at 50% 108%,rgba(169,59,20,.46),rgba(169,59,20,0) 72%),
     var(--im-paper);
-  background-size:auto,auto,320px;
-  background-repeat:no-repeat,no-repeat,repeat;
-  background-blend-mode:normal,normal,multiply}
+  background-size:auto,auto,auto,auto,320px;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat;
+  background-blend-mode:normal,normal,normal,normal,multiply}
 .reel__stick{display:grid;justify-items:center;align-content:center;
   /* 掛かっている間はヘッダーが上に重なるので、その高さを内側に取る */
   padding-block:calc(var(--sh-h) + clamp(.6rem,1.6vh,1.1rem)) calc(clamp(1.2rem,2.6vh,1.9rem) + 24px)}
