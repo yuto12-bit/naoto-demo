@@ -142,10 +142,23 @@ img{display:block;max-width:100%;height:auto}
    ・型は帯（::before）だけに掛けること。.sh に掛けると文字まで切れる
    ・帯は61〜66pxしかないので、切り口は半分の12pxに潰して使う
      （--cut-b は preserveAspectRatio:none。mask-size で潰せば振れ幅も半分）
-   ・border-bottom と影は切り口より外なので、型といっしょに消える
+   ・border-bottom と影は切り口より外なので、型といっしょに消える。
+     ただし消しっぱなしにすると、紙のページでは帯と紙がほぼ同色なので
+     ヘッダーの下端が無くなって、文字が本文に浮いて乗る。
+     縁は「背景のグラデーション」として描き直すこと。
+     背景なら型に切られるので、縁が波の形どおりに付いてくる。
+     擬似要素で足してはいけない（負の重なりは型の外で描かれることがある）
    site-header.css は5ページ共通なので触らない。ここだけの上書きにする
    （body を足して、共有CSSより細かい指定にしてある）*/
 body .sh--solid::before{
+  /* 下から10pxは一定の濃さ。切り口（下から3〜9px）が通るのはこの中なので、
+     縁の濃さが波のどこでも同じになる。そこから30pxかけて消す＝帯の厚みと影 */
+  background-image:
+    linear-gradient(to top,rgba(20,17,15,.22) 0 10px,rgba(20,17,15,0) 30px),
+    var(--im-paper);
+  background-size:auto,320px;
+  background-repeat:no-repeat,repeat;
+  background-blend-mode:normal,multiply;
   -webkit-mask-repeat:no-repeat,repeat-x;mask-repeat:no-repeat,repeat-x;
   -webkit-mask-image:linear-gradient(#000,#000),var(--cut-b);
           mask-image:linear-gradient(#000,#000),var(--cut-b);
